@@ -1,0 +1,83 @@
+{
+  "data": {
+    "loads": [
+      [38229],
+      [85484],
+      [66960],
+      [90472],
+      [49040],
+      [113068],
+      [17399],
+      [95024],
+      [34743],
+      [60030],
+      [40054],
+      [157727],
+      [158613],
+      [63712],
+      [59172],
+      [150608],
+      [126958],
+      [119221],
+      [162836],
+      [122284],
+      [82880],
+      [130131],
+      [163096],
+      [159836]
+    ],
+    "tol": 2
+  },
+  "domain": "energy",
+  "id": "energy/uci-peak-24-infeasible",
+  "provenance": {
+    "dataset": "qtl-energy",
+    "day": "2014-06-13",
+    "family": "uci-peak-24",
+    "files": ["data/uci_2014_clients.csv", "data/uci_peakday_hourly.csv"],
+    "licence": "CC-BY-4.0",
+    "rows": ["MT_002", "MT_010", "MT_020", "MT_028", "MT_033", "MT_041", "MT_048", "MT_054", "MT_060", "MT_071", "MT_077", "MT_085", "MT_097", "MT_129", "MT_140", "MT_156", "MT_167", "MT_176", "MT_230", "MT_249", "MT_270", "MT_285", "MT_302", "MT_311"],
+    "rung": "infeasible",
+    "selection": "UCI clients complete in 2014 (no zero or missing 15-min reading except the 4 DST labels 2014-03-30 01:00-01:45); design load = maximum hourly demand on the system-peak day 2014-06-13; small pool = design load <= median (104 clients); N=24 clients at positions floor(i*104/24), i=0..23, of the pool sorted by id",
+    "source": "UCI ElectricityLoadDiagrams20112014",
+    "times": ["2014-06-13 (daily maximum of hourly demand)"],
+    "tolerance_rule": "one watt below the proven optimum"
+  },
+  "reference": {
+    "baselines": {
+      "greedy": {
+        "metric": 14327,
+        "rule": "largest daily energy first, each to the phase minimising the worst hourly imbalance",
+        "witness": [-1, -1, 1, 1, 0, -1, 1, 1, 0, 0, -1, 0, 1, -1, 1, -1, 1, 0, 0, 0, 0, -1, -1, 1]
+      },
+      "round_robin": {
+        "metric": 62666,
+        "rule": "load i (in row order) on phase i mod 3 (A, B, C, A, ...)",
+        "witness": [-1, 0, 1, -1, 0, 1, -1, 0, 1, -1, 0, 1, -1, 0, 1, -1, 0, 1, -1, 0, 1, -1, 0, 1]
+      }
+    },
+    "deterministic_time": 14.311,
+    "feasible": false,
+    "lower_bound": 3,
+    "method": "cp-sat",
+    "notes": "No phase plan meets tol = 2 W: CP-SAT proved infeasibility directly on this instance; the sibling '-opt' instance holds a witness with 3 W.",
+    "optimal": true,
+    "proof": "CP-SAT returned INFEASIBLE for: exists plan with max_t (max - min) <= 2 W",
+    "seconds": 5.74,
+    "solver": "OR-Tools CP-SAT 9.15.6755 (num_workers=4, interleave_search=true, random_seed=0, max_deterministic_time=60 per call)",
+    "status": "INFEASIBLE",
+    "value": 3
+  },
+  "schema": "qtl.instance/v1",
+  "template": "balancedWithin",
+  "title": "24 real electricity clients (UCI, Portugal), each at its peak hourly demand on 2014-06-13, three phases; infeasible: tolerance 2 W (one watt below the proven optimum)",
+  "trit_meaning": {
+    "-1": "phase A",
+    "0": "phase B",
+    "1": "phase C"
+  },
+  "units": {
+    "loads": "W",
+    "tol": "W"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "data": {
+    "loads": [
+      [38229],
+      [66960],
+      [49040],
+      [17399],
+      [34743],
+      [40054],
+      [158613],
+      [59172],
+      [126958],
+      [162836],
+      [82880],
+      [163096]
+    ],
+    "tol": 6667
+  },
+  "domain": "energy",
+  "id": "energy/uci-peak-12-medium",
+  "provenance": {
+    "dataset": "qtl-energy",
+    "day": "2014-06-13",
+    "family": "uci-peak-12",
+    "files": ["data/uci_2014_clients.csv", "data/uci_peakday_hourly.csv"],
+    "licence": "CC-BY-4.0",
+    "rows": ["MT_002", "MT_020", "MT_033", "MT_048", "MT_060", "MT_077", "MT_097", "MT_140", "MT_167", "MT_230", "MT_270", "MT_302"],
+    "rung": "medium",
+    "selection": "UCI clients complete in 2014 (no zero or missing 15-min reading except the 4 DST labels 2014-03-30 01:00-01:45); design load = maximum hourly demand on the system-peak day 2014-06-13; small pool = design load <= median (104 clients); N=12 clients at positions floor(i*104/12), i=0..11, of the pool sorted by id",
+    "source": "UCI ElectricityLoadDiagrams20112014",
+    "times": ["2014-06-13 (daily maximum of hourly demand)"],
+    "tolerance_rule": "2% of mean phase load"
+  },
+  "reference": {
+    "baselines": {
+      "greedy": {
+        "metric": 15567,
+        "rule": "largest daily energy first, each to the phase minimising the worst hourly imbalance",
+        "witness": [-1, -1, 0, 1, 0, 1, 1, -1, 1, 0, 0, -1]
+      },
+      "round_robin": {
+        "metric": 135393,
+        "rule": "load i (in row order) on phase i mod 3 (A, B, C, A, ...)",
+        "witness": [-1, 0, 1, -1, 0, 1, -1, 0, 1, -1, 0, 1]
+      }
+    },
+    "deterministic_time": 2.719,
+    "feasible": true,
+    "lower_bound": 4699,
+    "method": "cp-sat",
+    "notes": "value = min over phase plans of max_t (max - min phase load) in W, proven by CP-SAT (1 calls: minimisation then feasibility probes); the witness attains it, so it meets tol = 6667 W.",
+    "optimal": true,
+    "seconds": 1.9,
+    "solver": "OR-Tools CP-SAT 9.15.6755 (num_workers=4, interleave_search=true, random_seed=0, max_deterministic_time=60 per call)",
+    "status": "OPTIMAL",
+    "value": 4699,
+    "witness": [1, -1, 0, -1, 1, 1, 0, 1, 0, 1, -1, -1]
+  },
+  "schema": "qtl.instance/v1",
+  "template": "balancedWithin",
+  "title": "12 real electricity clients (UCI, Portugal), each at its peak hourly demand on 2014-06-13, three phases; medium: tolerance 6667 W (2% of mean phase load)",
+  "trit_meaning": {
+    "-1": "phase A",
+    "0": "phase B",
+    "1": "phase C"
+  },
+  "units": {
+    "loads": "W",
+    "tol": "W"
+  }
+}

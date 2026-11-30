@@ -1,0 +1,1687 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "equivalentProperty": "cr:equivalentProperty",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileObject": "cr:fileObject",
+    "fileProperty": "cr:fileProperty",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "samplingRate": "cr:samplingRate",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "alternateName": "QTL Energy: three-phase balancing instances from real metered electricity",
+  "citeAs": "Miller, C. et al. The Building Data Genome Project 2, energy meter data from the ASHRAE Great Energy Predictor III competition. Scientific Data 7, 368 (2020). doi:10.1038/s41597-020-00712-x; Trindade, A. ElectricityLoadDiagrams20112014. UCI Machine Learning Repository (2015). doi:10.24432/C58C86",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "datePublished": "2026-11-30",
+  "description": "Exact three-phase load-balancing decision instances (Quantum Ternary Computing for Lean, template balancedWithin, trit -1/0/+1 = phase A/B/C) built from real metered electricity: UCI ElectricityLoadDiagrams20112014 (Portuguese clients, 15-min kW) and the Building Data Genome Project 2 (hourly kWh). Each family has a tolerance ladder from loose to the CP-SAT-proven optimum plus one proven-infeasible rung.",
+  "distribution": [
+    {
+      "@id": "bdg2-electricity",
+      "@type": "cr:FileObject",
+      "contentSize": "174239039 B",
+      "contentUrl": "https://media.githubusercontent.com/media/buds-lab/building-data-genome-project-2/master/data/meters/raw/electricity.csv",
+      "description": "Building Data Genome Project 2, raw hourly electricity meter readings, 17,544 rows (2016-01-01 00:00 to 2017-12-31 23:00) x 1,578 meter columns. Unit kWh per hour, per the repository notebook notebooks/03_EDA-meter-reading.ipynb ('meter_reading: meter reading in kilowatt hour (kWh)'). Git LFS object served by media.githubusercontent.com.",
+      "encodingFormat": "text/csv",
+      "name": "bdg2-electricity",
+      "sha256": "039d909d8981e2d69eaeb366144e6ab7e84fa5e7e216aee42bddd95384a66418"
+    },
+    {
+      "@id": "bdg2-metadata",
+      "@type": "cr:FileObject",
+      "contentSize": "272024 B",
+      "contentUrl": "https://media.githubusercontent.com/media/buds-lab/building-data-genome-project-2/master/data/metadata/metadata.csv",
+      "description": "BDG2 building metadata, 1,636 buildings (building_id, site_id, primaryspaceusage, sub_primaryspaceusage, sqm, timezone, yearbuilt, ...).",
+      "encodingFormat": "text/csv",
+      "name": "bdg2-metadata",
+      "sha256": "992d0b29f24f96ad4332bc4dbb534b7bdd7dd2689aad093f94e93068ecddca02"
+    },
+    {
+      "@id": "uci-ld2011-2014",
+      "@type": "cr:FileObject",
+      "contentSize": "261335609 B",
+      "contentUrl": "https://archive.ics.uci.edu/static/public/321/electricityloaddiagrams20112014.zip",
+      "description": "Zip holds LD2011_2014.txt (710,998,915 bytes): 140,256 rows x 370 clients (MT_001..MT_370), ';' separated, decimal comma, first label 2011-01-01 00:15:00, last 2015-01-01 00:00:00. Unit statement (raw/uci_api_dataset_321.json): 'Values are in kW of each 15 min. To convert values in kWh values must be divided by 4.' Creator: Artur Trindade; DOI 10.24432/C58C86.",
+      "encodingFormat": "application/zip",
+      "name": "uci-ld2011-2014",
+      "sha256": "f6c4d0e0df12ecdb9ea008dd6eef3518adb52c559d04a9bac2e1b81dcfc8d4e1"
+    },
+    {
+      "@id": "uci-clients",
+      "@type": "cr:FileObject",
+      "contentSize": "16067 B",
+      "contentUrl": "data/uci_2014_clients.csv",
+      "description": "All 370 UCI clients: 2014 completeness, design load on the system-peak day, pool and family membership.",
+      "encodingFormat": "text/csv",
+      "name": "data/uci_2014_clients.csv",
+      "sha256": "60c638de492693997e8c207a585c4e449aaf41b8d532fdd4876b292e20b583f5"
+    },
+    {
+      "@id": "uci-system-hourly",
+      "@type": "cr:FileObject",
+      "contentSize": "227778 B",
+      "contentUrl": "data/uci_2014_system_hourly.csv",
+      "description": "Hourly summed demand of the complete UCI clients in 2014 (used to find the system peak hour).",
+      "encodingFormat": "text/csv",
+      "name": "data/uci_2014_system_hourly.csv",
+      "sha256": "77d2eaef8b757f00cc3f8c8bb53bf053e06029741d06d32c23b30382e5b9daf1"
+    },
+    {
+      "@id": "uci-peakday-hourly",
+      "@type": "cr:FileObject",
+      "contentSize": "36938 B",
+      "contentUrl": "data/uci_peakday_hourly.csv",
+      "description": "Hourly demand of every complete UCI client on the system-peak day.",
+      "encodingFormat": "text/csv",
+      "name": "data/uci_peakday_hourly.csv",
+      "sha256": "456371674a0f47ace5c3a992d9ca93506bae735c35250b661b9f71bb8179b04d"
+    },
+    {
+      "@id": "bdg2-buildings",
+      "@type": "cr:FileObject",
+      "contentSize": "2732 B",
+      "contentUrl": "data/bdg2_panther_lodging_buildings.csv",
+      "description": "BDG2 site Panther, Lodging/residential buildings with an electricity meter.",
+      "encodingFormat": "text/csv",
+      "name": "data/bdg2_panther_lodging_buildings.csv",
+      "sha256": "46f663ea69dca28fdbb4820d0a6a34cbe872b61cbc2945f88b4a82b217956661"
+    },
+    {
+      "@id": "bdg2-days",
+      "@type": "cr:FileObject",
+      "contentSize": "17766 B",
+      "contentUrl": "data/bdg2_panther_lodging_days.csv",
+      "description": "Daily completeness and summed consumption of the Panther lodging group, 2016-2017.",
+      "encodingFormat": "text/csv",
+      "name": "data/bdg2_panther_lodging_days.csv",
+      "sha256": "32afb39b041570f876f3c4682def0fb20981f0aea526e1826d2d5e25c89b18d0"
+    },
+    {
+      "@id": "bdg2-peakday-hourly",
+      "@type": "cr:FileObject",
+      "contentSize": "5203 B",
+      "contentUrl": "data/bdg2_panther_peakday_hourly.csv",
+      "description": "Hourly consumption of each Panther lodging building on the selected day.",
+      "encodingFormat": "text/csv",
+      "name": "data/bdg2_panther_peakday_hourly.csv",
+      "sha256": "1f0664c22d6843000d7ecf6f959fd95bc1807089ae9627b91a6fbe8ac55053e9"
+    },
+    {
+      "@id": "instances-index",
+      "@type": "cr:FileObject",
+      "contentSize": "4790 B",
+      "contentUrl": "data/instances_index.csv",
+      "description": "One row per qtl.instance/v1 file with its tolerance, reference result and sha256.",
+      "encodingFormat": "text/csv",
+      "name": "data/instances_index.csv",
+      "sha256": "f5d285bac5f659be7a1904220b09b55c10c9c44d0170f6558548b778219a36ef"
+    },
+    {
+      "@id": "stats",
+      "@type": "cr:FileObject",
+      "contentSize": "21818 B",
+      "contentUrl": "stats.json",
+      "description": "Every summary number quoted by the dataset card.",
+      "encodingFormat": "application/json",
+      "name": "stats.json",
+      "sha256": "14b48d353dddf55ccafc6a11e412d736c3384a07488d17f6e2ca4f90f2d9f388"
+    },
+    {
+      "@id": "instance-files",
+      "@type": "cr:FileSet",
+      "description": "qtl.instance/v1 JSON files (template balancedWithin), one per instance.",
+      "encodingFormat": "application/json",
+      "includes": "instances/*.json",
+      "name": "instances"
+    }
+  ],
+  "isBasedOn": ["https://media.githubusercontent.com/media/buds-lab/building-data-genome-project-2/master/data/meters/raw/electricity.csv", "https://media.githubusercontent.com/media/buds-lab/building-data-genome-project-2/master/data/metadata/metadata.csv", "https://archive.ics.uci.edu/static/public/321/electricityloaddiagrams20112014.zip"],
+  "keywords": ["three-phase balancing", "phase assignment", "electricity load", "smart meter", "constraint satisfaction", "CP-SAT", "ternary", "Lean"],
+  "license": ["https://creativecommons.org/licenses/by-sa/4.0/", "https://creativecommons.org/licenses/by/4.0/"],
+  "name": "qtl-energy",
+  "recordSet": [
+    {
+      "@id": "uci-clients-records",
+      "@type": "cr:RecordSet",
+      "description": "All 370 UCI clients: 2014 completeness, design load on the system-peak day, pool and family membership.",
+      "field": [
+        {
+          "@id": "uci-clients-records/client",
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "description": "UCI client id (MT_001..MT_370)",
+          "name": "client",
+          "source": {
+            "extract": {
+              "column": "client"
+            },
+            "fileObject": {
+              "@id": "uci-clients"
+            }
+          }
+        },
+        {
+          "@id": "uci-clients-records/first_nonzero_label",
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "description": "first time label with a positive reading (yyyy-mm-dd hh:mm:ss)",
+          "name": "first_nonzero_label",
+          "source": {
+            "extract": {
+              "column": "first_nonzero_label"
+            },
+            "fileObject": {
+              "@id": "uci-clients"
+            }
+          }
+        },
+        {
+          "@id": "uci-clients-records/bad_readings_2014_excl_dst",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "zero or missing 15-min readings in 2014, excluding the 4 DST labels",
+          "name": "bad_readings_2014_excl_dst",
+          "source": {
+            "extract": {
+              "column": "bad_readings_2014_excl_dst"
+            },
+            "fileObject": {
+              "@id": "uci-clients"
+            }
+          }
+        },
+        {
+          "@id": "uci-clients-records/complete_2014",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "1 if bad_readings_2014_excl_dst == 0",
+          "name": "complete_2014",
+          "source": {
+            "extract": {
+              "column": "complete_2014"
+            },
+            "fileObject": {
+              "@id": "uci-clients"
+            }
+          }
+        },
+        {
+          "@id": "uci-clients-records/design_load_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "max hourly demand on the system-peak day, W (complete clients only)",
+          "name": "design_load_W",
+          "source": {
+            "extract": {
+              "column": "design_load_W"
+            },
+            "fileObject": {
+              "@id": "uci-clients"
+            }
+          }
+        },
+        {
+          "@id": "uci-clients-records/small_pool",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "1 if design_load_W <= median over complete clients",
+          "name": "small_pool",
+          "source": {
+            "extract": {
+              "column": "small_pool"
+            },
+            "fileObject": {
+              "@id": "uci-clients"
+            }
+          }
+        },
+        {
+          "@id": "uci-clients-records/families",
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "description": "instance families using this client, ';'-separated",
+          "name": "families",
+          "source": {
+            "extract": {
+              "column": "families"
+            },
+            "fileObject": {
+              "@id": "uci-clients"
+            }
+          }
+        }
+      ],
+      "name": "uci-clients-records"
+    },
+    {
+      "@id": "uci-system-hourly-records",
+      "@type": "cr:RecordSet",
+      "description": "Hourly summed demand of the complete UCI clients in 2014 (used to find the system peak hour).",
+      "field": [
+        {
+          "@id": "uci-system-hourly-records/hour_start",
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "description": "hour start label (yyyy-mm-ddThh:mm), Portuguese local time as in the source",
+          "name": "hour_start",
+          "source": {
+            "extract": {
+              "column": "hour_start"
+            },
+            "fileObject": {
+              "@id": "uci-system-hourly"
+            }
+          }
+        },
+        {
+          "@id": "uci-system-hourly-records/demand_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "sum over complete clients of hourly mean demand, W",
+          "name": "demand_W",
+          "source": {
+            "extract": {
+              "column": "demand_W"
+            },
+            "fileObject": {
+              "@id": "uci-system-hourly"
+            }
+          }
+        }
+      ],
+      "name": "uci-system-hourly-records"
+    },
+    {
+      "@id": "uci-peakday-hourly-records",
+      "@type": "cr:RecordSet",
+      "description": "Hourly demand of every complete UCI client on the system-peak day.",
+      "field": [
+        {
+          "@id": "uci-peakday-hourly-records/client",
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "description": "UCI client id",
+          "name": "client",
+          "source": {
+            "extract": {
+              "column": "client"
+            },
+            "fileObject": {
+              "@id": "uci-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "uci-peakday-hourly-records/date",
+          "@type": "cr:Field",
+          "dataType": "sc:Date",
+          "description": "the system-peak day",
+          "name": "date",
+          "source": {
+            "extract": {
+              "column": "date"
+            },
+            "fileObject": {
+              "@id": "uci-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "uci-peakday-hourly-records/h00_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "mean demand in hour 00:00-00:59, W",
+          "name": "h00_W",
+          "source": {
+            "extract": {
+              "column": "h00_W"
+            },
+            "fileObject": {
+              "@id": "uci-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "uci-peakday-hourly-records/h01_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "mean demand in hour 01:00-01:59, W",
+          "name": "h01_W",
+          "source": {
+            "extract": {
+              "column": "h01_W"
+            },
+            "fileObject": {
+              "@id": "uci-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "uci-peakday-hourly-records/h02_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "mean demand in hour 02:00-02:59, W",
+          "name": "h02_W",
+          "source": {
+            "extract": {
+              "column": "h02_W"
+            },
+            "fileObject": {
+              "@id": "uci-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "uci-peakday-hourly-records/h03_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "mean demand in hour 03:00-03:59, W",
+          "name": "h03_W",
+          "source": {
+            "extract": {
+              "column": "h03_W"
+            },
+            "fileObject": {
+              "@id": "uci-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "uci-peakday-hourly-records/h04_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "mean demand in hour 04:00-04:59, W",
+          "name": "h04_W",
+          "source": {
+            "extract": {
+              "column": "h04_W"
+            },
+            "fileObject": {
+              "@id": "uci-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "uci-peakday-hourly-records/h05_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "mean demand in hour 05:00-05:59, W",
+          "name": "h05_W",
+          "source": {
+            "extract": {
+              "column": "h05_W"
+            },
+            "fileObject": {
+              "@id": "uci-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "uci-peakday-hourly-records/h06_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "mean demand in hour 06:00-06:59, W",
+          "name": "h06_W",
+          "source": {
+            "extract": {
+              "column": "h06_W"
+            },
+            "fileObject": {
+              "@id": "uci-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "uci-peakday-hourly-records/h07_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "mean demand in hour 07:00-07:59, W",
+          "name": "h07_W",
+          "source": {
+            "extract": {
+              "column": "h07_W"
+            },
+            "fileObject": {
+              "@id": "uci-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "uci-peakday-hourly-records/h08_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "mean demand in hour 08:00-08:59, W",
+          "name": "h08_W",
+          "source": {
+            "extract": {
+              "column": "h08_W"
+            },
+            "fileObject": {
+              "@id": "uci-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "uci-peakday-hourly-records/h09_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "mean demand in hour 09:00-09:59, W",
+          "name": "h09_W",
+          "source": {
+            "extract": {
+              "column": "h09_W"
+            },
+            "fileObject": {
+              "@id": "uci-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "uci-peakday-hourly-records/h10_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "mean demand in hour 10:00-10:59, W",
+          "name": "h10_W",
+          "source": {
+            "extract": {
+              "column": "h10_W"
+            },
+            "fileObject": {
+              "@id": "uci-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "uci-peakday-hourly-records/h11_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "mean demand in hour 11:00-11:59, W",
+          "name": "h11_W",
+          "source": {
+            "extract": {
+              "column": "h11_W"
+            },
+            "fileObject": {
+              "@id": "uci-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "uci-peakday-hourly-records/h12_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "mean demand in hour 12:00-12:59, W",
+          "name": "h12_W",
+          "source": {
+            "extract": {
+              "column": "h12_W"
+            },
+            "fileObject": {
+              "@id": "uci-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "uci-peakday-hourly-records/h13_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "mean demand in hour 13:00-13:59, W",
+          "name": "h13_W",
+          "source": {
+            "extract": {
+              "column": "h13_W"
+            },
+            "fileObject": {
+              "@id": "uci-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "uci-peakday-hourly-records/h14_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "mean demand in hour 14:00-14:59, W",
+          "name": "h14_W",
+          "source": {
+            "extract": {
+              "column": "h14_W"
+            },
+            "fileObject": {
+              "@id": "uci-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "uci-peakday-hourly-records/h15_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "mean demand in hour 15:00-15:59, W",
+          "name": "h15_W",
+          "source": {
+            "extract": {
+              "column": "h15_W"
+            },
+            "fileObject": {
+              "@id": "uci-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "uci-peakday-hourly-records/h16_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "mean demand in hour 16:00-16:59, W",
+          "name": "h16_W",
+          "source": {
+            "extract": {
+              "column": "h16_W"
+            },
+            "fileObject": {
+              "@id": "uci-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "uci-peakday-hourly-records/h17_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "mean demand in hour 17:00-17:59, W",
+          "name": "h17_W",
+          "source": {
+            "extract": {
+              "column": "h17_W"
+            },
+            "fileObject": {
+              "@id": "uci-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "uci-peakday-hourly-records/h18_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "mean demand in hour 18:00-18:59, W",
+          "name": "h18_W",
+          "source": {
+            "extract": {
+              "column": "h18_W"
+            },
+            "fileObject": {
+              "@id": "uci-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "uci-peakday-hourly-records/h19_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "mean demand in hour 19:00-19:59, W",
+          "name": "h19_W",
+          "source": {
+            "extract": {
+              "column": "h19_W"
+            },
+            "fileObject": {
+              "@id": "uci-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "uci-peakday-hourly-records/h20_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "mean demand in hour 20:00-20:59, W",
+          "name": "h20_W",
+          "source": {
+            "extract": {
+              "column": "h20_W"
+            },
+            "fileObject": {
+              "@id": "uci-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "uci-peakday-hourly-records/h21_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "mean demand in hour 21:00-21:59, W",
+          "name": "h21_W",
+          "source": {
+            "extract": {
+              "column": "h21_W"
+            },
+            "fileObject": {
+              "@id": "uci-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "uci-peakday-hourly-records/h22_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "mean demand in hour 22:00-22:59, W",
+          "name": "h22_W",
+          "source": {
+            "extract": {
+              "column": "h22_W"
+            },
+            "fileObject": {
+              "@id": "uci-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "uci-peakday-hourly-records/h23_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "mean demand in hour 23:00-23:59, W",
+          "name": "h23_W",
+          "source": {
+            "extract": {
+              "column": "h23_W"
+            },
+            "fileObject": {
+              "@id": "uci-peakday-hourly"
+            }
+          }
+        }
+      ],
+      "name": "uci-peakday-hourly-records"
+    },
+    {
+      "@id": "bdg2-buildings-records",
+      "@type": "cr:RecordSet",
+      "description": "BDG2 site Panther, Lodging/residential buildings with an electricity meter.",
+      "field": [
+        {
+          "@id": "bdg2-buildings-records/building_id",
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "description": "BDG2 building id",
+          "name": "building_id",
+          "source": {
+            "extract": {
+              "column": "building_id"
+            },
+            "fileObject": {
+              "@id": "bdg2-buildings"
+            }
+          }
+        },
+        {
+          "@id": "bdg2-buildings-records/site_id",
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "description": "BDG2 site",
+          "name": "site_id",
+          "source": {
+            "extract": {
+              "column": "site_id"
+            },
+            "fileObject": {
+              "@id": "bdg2-buildings"
+            }
+          }
+        },
+        {
+          "@id": "bdg2-buildings-records/primaryspaceusage",
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "description": "primary use (metadata.csv)",
+          "name": "primaryspaceusage",
+          "source": {
+            "extract": {
+              "column": "primaryspaceusage"
+            },
+            "fileObject": {
+              "@id": "bdg2-buildings"
+            }
+          }
+        },
+        {
+          "@id": "bdg2-buildings-records/sub_primaryspaceusage",
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "description": "sub-use (metadata.csv, whitespace stripped)",
+          "name": "sub_primaryspaceusage",
+          "source": {
+            "extract": {
+              "column": "sub_primaryspaceusage"
+            },
+            "fileObject": {
+              "@id": "bdg2-buildings"
+            }
+          }
+        },
+        {
+          "@id": "bdg2-buildings-records/sqm",
+          "@type": "cr:Field",
+          "dataType": "sc:Float",
+          "description": "floor area, m2 (metadata.csv)",
+          "name": "sqm",
+          "source": {
+            "extract": {
+              "column": "sqm"
+            },
+            "fileObject": {
+              "@id": "bdg2-buildings"
+            }
+          }
+        },
+        {
+          "@id": "bdg2-buildings-records/yearbuilt",
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "description": "year built (metadata.csv; may be empty)",
+          "name": "yearbuilt",
+          "source": {
+            "extract": {
+              "column": "yearbuilt"
+            },
+            "fileObject": {
+              "@id": "bdg2-buildings"
+            }
+          }
+        },
+        {
+          "@id": "bdg2-buildings-records/timezone",
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "description": "site timezone (metadata.csv)",
+          "name": "timezone",
+          "source": {
+            "extract": {
+              "column": "timezone"
+            },
+            "fileObject": {
+              "@id": "bdg2-buildings"
+            }
+          }
+        },
+        {
+          "@id": "bdg2-buildings-records/complete_days_2016_2017",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "days with 24 non-null positive hourly readings",
+          "name": "complete_days_2016_2017",
+          "source": {
+            "extract": {
+              "column": "complete_days_2016_2017"
+            },
+            "fileObject": {
+              "@id": "bdg2-buildings"
+            }
+          }
+        },
+        {
+          "@id": "bdg2-buildings-records/selected",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "1 if in the 24-building selection",
+          "name": "selected",
+          "source": {
+            "extract": {
+              "column": "selected"
+            },
+            "fileObject": {
+              "@id": "bdg2-buildings"
+            }
+          }
+        }
+      ],
+      "name": "bdg2-buildings-records"
+    },
+    {
+      "@id": "bdg2-days-records",
+      "@type": "cr:RecordSet",
+      "description": "Daily completeness and summed consumption of the Panther lodging group, 2016-2017.",
+      "field": [
+        {
+          "@id": "bdg2-days-records/date",
+          "@type": "cr:Field",
+          "dataType": "sc:Date",
+          "description": "calendar day",
+          "name": "date",
+          "source": {
+            "extract": {
+              "column": "date"
+            },
+            "fileObject": {
+              "@id": "bdg2-days"
+            }
+          }
+        },
+        {
+          "@id": "bdg2-days-records/n_complete",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "buildings with 24 non-null positive readings that day",
+          "name": "n_complete",
+          "source": {
+            "extract": {
+              "column": "n_complete"
+            },
+            "fileObject": {
+              "@id": "bdg2-days"
+            }
+          }
+        },
+        {
+          "@id": "bdg2-days-records/all_complete",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "1 if every building in the group is complete",
+          "name": "all_complete",
+          "source": {
+            "extract": {
+              "column": "all_complete"
+            },
+            "fileObject": {
+              "@id": "bdg2-days"
+            }
+          }
+        },
+        {
+          "@id": "bdg2-days-records/group_Wh",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "summed consumption over the group, Wh (non-null readings)",
+          "name": "group_Wh",
+          "source": {
+            "extract": {
+              "column": "group_Wh"
+            },
+            "fileObject": {
+              "@id": "bdg2-days"
+            }
+          }
+        }
+      ],
+      "name": "bdg2-days-records"
+    },
+    {
+      "@id": "bdg2-peakday-hourly-records",
+      "@type": "cr:RecordSet",
+      "description": "Hourly consumption of each Panther lodging building on the selected day.",
+      "field": [
+        {
+          "@id": "bdg2-peakday-hourly-records/building_id",
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "description": "BDG2 building id",
+          "name": "building_id",
+          "source": {
+            "extract": {
+              "column": "building_id"
+            },
+            "fileObject": {
+              "@id": "bdg2-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "bdg2-peakday-hourly-records/date",
+          "@type": "cr:Field",
+          "dataType": "sc:Date",
+          "description": "the selected day",
+          "name": "date",
+          "source": {
+            "extract": {
+              "column": "date"
+            },
+            "fileObject": {
+              "@id": "bdg2-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "bdg2-peakday-hourly-records/h00_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "consumption in hour 00:00, Wh = mean W over the hour",
+          "name": "h00_W",
+          "source": {
+            "extract": {
+              "column": "h00_W"
+            },
+            "fileObject": {
+              "@id": "bdg2-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "bdg2-peakday-hourly-records/h01_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "consumption in hour 01:00, Wh = mean W over the hour",
+          "name": "h01_W",
+          "source": {
+            "extract": {
+              "column": "h01_W"
+            },
+            "fileObject": {
+              "@id": "bdg2-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "bdg2-peakday-hourly-records/h02_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "consumption in hour 02:00, Wh = mean W over the hour",
+          "name": "h02_W",
+          "source": {
+            "extract": {
+              "column": "h02_W"
+            },
+            "fileObject": {
+              "@id": "bdg2-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "bdg2-peakday-hourly-records/h03_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "consumption in hour 03:00, Wh = mean W over the hour",
+          "name": "h03_W",
+          "source": {
+            "extract": {
+              "column": "h03_W"
+            },
+            "fileObject": {
+              "@id": "bdg2-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "bdg2-peakday-hourly-records/h04_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "consumption in hour 04:00, Wh = mean W over the hour",
+          "name": "h04_W",
+          "source": {
+            "extract": {
+              "column": "h04_W"
+            },
+            "fileObject": {
+              "@id": "bdg2-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "bdg2-peakday-hourly-records/h05_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "consumption in hour 05:00, Wh = mean W over the hour",
+          "name": "h05_W",
+          "source": {
+            "extract": {
+              "column": "h05_W"
+            },
+            "fileObject": {
+              "@id": "bdg2-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "bdg2-peakday-hourly-records/h06_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "consumption in hour 06:00, Wh = mean W over the hour",
+          "name": "h06_W",
+          "source": {
+            "extract": {
+              "column": "h06_W"
+            },
+            "fileObject": {
+              "@id": "bdg2-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "bdg2-peakday-hourly-records/h07_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "consumption in hour 07:00, Wh = mean W over the hour",
+          "name": "h07_W",
+          "source": {
+            "extract": {
+              "column": "h07_W"
+            },
+            "fileObject": {
+              "@id": "bdg2-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "bdg2-peakday-hourly-records/h08_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "consumption in hour 08:00, Wh = mean W over the hour",
+          "name": "h08_W",
+          "source": {
+            "extract": {
+              "column": "h08_W"
+            },
+            "fileObject": {
+              "@id": "bdg2-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "bdg2-peakday-hourly-records/h09_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "consumption in hour 09:00, Wh = mean W over the hour",
+          "name": "h09_W",
+          "source": {
+            "extract": {
+              "column": "h09_W"
+            },
+            "fileObject": {
+              "@id": "bdg2-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "bdg2-peakday-hourly-records/h10_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "consumption in hour 10:00, Wh = mean W over the hour",
+          "name": "h10_W",
+          "source": {
+            "extract": {
+              "column": "h10_W"
+            },
+            "fileObject": {
+              "@id": "bdg2-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "bdg2-peakday-hourly-records/h11_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "consumption in hour 11:00, Wh = mean W over the hour",
+          "name": "h11_W",
+          "source": {
+            "extract": {
+              "column": "h11_W"
+            },
+            "fileObject": {
+              "@id": "bdg2-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "bdg2-peakday-hourly-records/h12_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "consumption in hour 12:00, Wh = mean W over the hour",
+          "name": "h12_W",
+          "source": {
+            "extract": {
+              "column": "h12_W"
+            },
+            "fileObject": {
+              "@id": "bdg2-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "bdg2-peakday-hourly-records/h13_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "consumption in hour 13:00, Wh = mean W over the hour",
+          "name": "h13_W",
+          "source": {
+            "extract": {
+              "column": "h13_W"
+            },
+            "fileObject": {
+              "@id": "bdg2-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "bdg2-peakday-hourly-records/h14_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "consumption in hour 14:00, Wh = mean W over the hour",
+          "name": "h14_W",
+          "source": {
+            "extract": {
+              "column": "h14_W"
+            },
+            "fileObject": {
+              "@id": "bdg2-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "bdg2-peakday-hourly-records/h15_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "consumption in hour 15:00, Wh = mean W over the hour",
+          "name": "h15_W",
+          "source": {
+            "extract": {
+              "column": "h15_W"
+            },
+            "fileObject": {
+              "@id": "bdg2-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "bdg2-peakday-hourly-records/h16_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "consumption in hour 16:00, Wh = mean W over the hour",
+          "name": "h16_W",
+          "source": {
+            "extract": {
+              "column": "h16_W"
+            },
+            "fileObject": {
+              "@id": "bdg2-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "bdg2-peakday-hourly-records/h17_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "consumption in hour 17:00, Wh = mean W over the hour",
+          "name": "h17_W",
+          "source": {
+            "extract": {
+              "column": "h17_W"
+            },
+            "fileObject": {
+              "@id": "bdg2-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "bdg2-peakday-hourly-records/h18_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "consumption in hour 18:00, Wh = mean W over the hour",
+          "name": "h18_W",
+          "source": {
+            "extract": {
+              "column": "h18_W"
+            },
+            "fileObject": {
+              "@id": "bdg2-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "bdg2-peakday-hourly-records/h19_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "consumption in hour 19:00, Wh = mean W over the hour",
+          "name": "h19_W",
+          "source": {
+            "extract": {
+              "column": "h19_W"
+            },
+            "fileObject": {
+              "@id": "bdg2-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "bdg2-peakday-hourly-records/h20_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "consumption in hour 20:00, Wh = mean W over the hour",
+          "name": "h20_W",
+          "source": {
+            "extract": {
+              "column": "h20_W"
+            },
+            "fileObject": {
+              "@id": "bdg2-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "bdg2-peakday-hourly-records/h21_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "consumption in hour 21:00, Wh = mean W over the hour",
+          "name": "h21_W",
+          "source": {
+            "extract": {
+              "column": "h21_W"
+            },
+            "fileObject": {
+              "@id": "bdg2-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "bdg2-peakday-hourly-records/h22_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "consumption in hour 22:00, Wh = mean W over the hour",
+          "name": "h22_W",
+          "source": {
+            "extract": {
+              "column": "h22_W"
+            },
+            "fileObject": {
+              "@id": "bdg2-peakday-hourly"
+            }
+          }
+        },
+        {
+          "@id": "bdg2-peakday-hourly-records/h23_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "consumption in hour 23:00, Wh = mean W over the hour",
+          "name": "h23_W",
+          "source": {
+            "extract": {
+              "column": "h23_W"
+            },
+            "fileObject": {
+              "@id": "bdg2-peakday-hourly"
+            }
+          }
+        }
+      ],
+      "name": "bdg2-peakday-hourly-records"
+    },
+    {
+      "@id": "instances-index-records",
+      "@type": "cr:RecordSet",
+      "description": "One row per qtl.instance/v1 file with its tolerance, reference result and sha256.",
+      "field": [
+        {
+          "@id": "instances-index-records/id",
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "description": "instance id",
+          "name": "id",
+          "source": {
+            "extract": {
+              "column": "id"
+            },
+            "fileObject": {
+              "@id": "instances-index"
+            }
+          }
+        },
+        {
+          "@id": "instances-index-records/file",
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "description": "path of the instance JSON",
+          "name": "file",
+          "source": {
+            "extract": {
+              "column": "file"
+            },
+            "fileObject": {
+              "@id": "instances-index"
+            }
+          }
+        },
+        {
+          "@id": "instances-index-records/family",
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "description": "instance family",
+          "name": "family",
+          "source": {
+            "extract": {
+              "column": "family"
+            },
+            "fileObject": {
+              "@id": "instances-index"
+            }
+          }
+        },
+        {
+          "@id": "instances-index-records/rung",
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "description": "tolerance rung: loose, medium, opt, infeasible",
+          "name": "rung",
+          "source": {
+            "extract": {
+              "column": "rung"
+            },
+            "fileObject": {
+              "@id": "instances-index"
+            }
+          }
+        },
+        {
+          "@id": "instances-index-records/source",
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "description": "UCI or BDG2",
+          "name": "source",
+          "source": {
+            "extract": {
+              "column": "source"
+            },
+            "fileObject": {
+              "@id": "instances-index"
+            }
+          }
+        },
+        {
+          "@id": "instances-index-records/day",
+          "@type": "cr:Field",
+          "dataType": "sc:Date",
+          "description": "measurement day",
+          "name": "day",
+          "source": {
+            "extract": {
+              "column": "day"
+            },
+            "fileObject": {
+              "@id": "instances-index"
+            }
+          }
+        },
+        {
+          "@id": "instances-index-records/n_trits",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "number of loads (trits)",
+          "name": "n_trits",
+          "source": {
+            "extract": {
+              "column": "n_trits"
+            },
+            "fileObject": {
+              "@id": "instances-index"
+            }
+          }
+        },
+        {
+          "@id": "instances-index-records/T",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "number of time steps",
+          "name": "T",
+          "source": {
+            "extract": {
+              "column": "T"
+            },
+            "fileObject": {
+              "@id": "instances-index"
+            }
+          }
+        },
+        {
+          "@id": "instances-index-records/tol_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "tolerance on max_t (max - min phase load), W",
+          "name": "tol_W",
+          "source": {
+            "extract": {
+              "column": "tol_W"
+            },
+            "fileObject": {
+              "@id": "instances-index"
+            }
+          }
+        },
+        {
+          "@id": "instances-index-records/feasible",
+          "@type": "cr:Field",
+          "dataType": "sc:Boolean",
+          "description": "whether a phase plan meets tol_W",
+          "name": "feasible",
+          "source": {
+            "extract": {
+              "column": "feasible"
+            },
+            "fileObject": {
+              "@id": "instances-index"
+            }
+          }
+        },
+        {
+          "@id": "instances-index-records/optimum_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "CP-SAT optimum of max_t (max - min), W",
+          "name": "optimum_W",
+          "source": {
+            "extract": {
+              "column": "optimum_W"
+            },
+            "fileObject": {
+              "@id": "instances-index"
+            }
+          }
+        },
+        {
+          "@id": "instances-index-records/lower_bound_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "CP-SAT lower bound, W",
+          "name": "lower_bound_W",
+          "source": {
+            "extract": {
+              "column": "lower_bound_W"
+            },
+            "fileObject": {
+              "@id": "instances-index"
+            }
+          }
+        },
+        {
+          "@id": "instances-index-records/optimal",
+          "@type": "cr:Field",
+          "dataType": "sc:Boolean",
+          "description": "optimum proven",
+          "name": "optimal",
+          "source": {
+            "extract": {
+              "column": "optimal"
+            },
+            "fileObject": {
+              "@id": "instances-index"
+            }
+          }
+        },
+        {
+          "@id": "instances-index-records/round_robin_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "imbalance of the round-robin plan, W",
+          "name": "round_robin_W",
+          "source": {
+            "extract": {
+              "column": "round_robin_W"
+            },
+            "fileObject": {
+              "@id": "instances-index"
+            }
+          }
+        },
+        {
+          "@id": "instances-index-records/greedy_W",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "imbalance of the greedy plan, W",
+          "name": "greedy_W",
+          "source": {
+            "extract": {
+              "column": "greedy_W"
+            },
+            "fileObject": {
+              "@id": "instances-index"
+            }
+          }
+        },
+        {
+          "@id": "instances-index-records/status",
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "description": "CP-SAT status for this instance",
+          "name": "status",
+          "source": {
+            "extract": {
+              "column": "status"
+            },
+            "fileObject": {
+              "@id": "instances-index"
+            }
+          }
+        },
+        {
+          "@id": "instances-index-records/sha256",
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "description": "sha256 of the instance file",
+          "name": "sha256",
+          "source": {
+            "extract": {
+              "column": "sha256"
+            },
+            "fileObject": {
+              "@id": "instances-index"
+            }
+          }
+        }
+      ],
+      "name": "instances-index-records"
+    },
+    {
+      "@id": "instances",
+      "@type": "cr:RecordSet",
+      "description": "Instance files: id, tolerance, loads (N x T integer W), feasibility and reference optimum. The reference phase plan is at $.reference.witness (trits: -1 phase A, 0 phase B, +1 phase C) and is absent on proven-infeasible rungs, so it is not declared as a field here.",
+      "field": [
+        {
+          "@id": "instances/id",
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "name": "id",
+          "source": {
+            "extract": {
+              "jsonPath": "$.id"
+            },
+            "fileSet": {
+              "@id": "instance-files"
+            }
+          }
+        },
+        {
+          "@id": "instances/tol",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "tolerance on max_t (max - min phase load), W",
+          "name": "tol",
+          "source": {
+            "extract": {
+              "jsonPath": "$.data.tol"
+            },
+            "fileSet": {
+              "@id": "instance-files"
+            }
+          }
+        },
+        {
+          "@id": "instances/loads",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "loads[i][t], integer W (row i = one client/building, column t = one time step)",
+          "name": "loads",
+          "repeated": true,
+          "source": {
+            "extract": {
+              "jsonPath": "$.data.loads"
+            },
+            "fileSet": {
+              "@id": "instance-files"
+            }
+          }
+        },
+        {
+          "@id": "instances/feasible",
+          "@type": "cr:Field",
+          "dataType": "sc:Boolean",
+          "description": "whether a phase plan meets tol (false = CP-SAT proved infeasibility)",
+          "name": "feasible",
+          "source": {
+            "extract": {
+              "jsonPath": "$.reference.feasible"
+            },
+            "fileSet": {
+              "@id": "instance-files"
+            }
+          }
+        },
+        {
+          "@id": "instances/value",
+          "@type": "cr:Field",
+          "dataType": "sc:Integer",
+          "description": "CP-SAT optimum of max_t (max - min phase load), W",
+          "name": "value",
+          "source": {
+            "extract": {
+              "jsonPath": "$.reference.value"
+            },
+            "fileSet": {
+              "@id": "instance-files"
+            }
+          }
+        }
+      ],
+      "name": "instances"
+    }
+  ],
+  "url": "https://github.com/hrahman12/EE143-Silicon-Qubits/tree/main/quantum-lean/datasets/qtl-energy",
+  "version": "1.0.0"
+}

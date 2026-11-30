@@ -674,7 +674,8 @@ def render_card(stats: dict) -> bytes:
                          f"{r['optimum_W']:,} | {r['lower_bound_W']:,} | CP-SAT, {r['status']}, {r['seconds']} |")
     fam_rows = ["| family | source, day | N × T | mean phase load (W) | round-robin (W, %) | greedy (W, %) | optimum (W, %) | proven |",
                 "|---|---|---|---|---|---|---|---|"]
-    for f in stats["families"].values():
+    fam_order = list(dict.fromkeys(r["family"] for r in stats["instances"]))  # row order, not dict order
+    for f in (stats["families"][k] for k in fam_order):
         fam_rows.append(
             f"| `{f['family']}` | {f['source']}, {f['day']} | {f['n_trits']} × {f['T']} | {f['mean_phase_load_W']:,.0f} | "
             f"{f['round_robin_W']:,} ({f['round_robin_pct_of_mean_phase']}%) | {f['greedy_W']:,} ({f['greedy_pct_of_mean_phase']}%) | "
@@ -705,6 +706,7 @@ CROISSANT_CONTEXT = {
     "data": {"@id": "cr:data", "@type": "@json"},
     "dataType": {"@id": "cr:dataType", "@type": "@vocab"},
     "dct": "http://purl.org/dc/terms/",
+    "equivalentProperty": "cr:equivalentProperty",
     "examples": {"@id": "cr:examples", "@type": "@json"},
     "extract": "cr:extract",
     "field": "cr:field",
@@ -724,6 +726,7 @@ CROISSANT_CONTEXT = {
     "regex": "cr:regex",
     "repeated": "cr:repeated",
     "replace": "cr:replace",
+    "samplingRate": "cr:samplingRate",
     "sc": "https://schema.org/",
     "separator": "cr:separator",
     "source": "cr:source",
@@ -820,7 +823,9 @@ def render_croissant(stats: dict, files: dict) -> bytes:
         })
     record_sets.append({
         "@type": "cr:RecordSet", "@id": "instances", "name": "instances",
-        "description": "Instance files: id, tolerance, loads (N x T integer W), reference witness (trits).",
+        "description": ("Instance files: id, tolerance, loads (N x T integer W), feasibility and reference optimum. "
+                        "The reference phase plan is at $.reference.witness (trits: -1 phase A, 0 phase B, +1 phase C) "
+                        "and is absent on proven-infeasible rungs, so it is not declared as a field here."),
         "field": [
             {"@type": "cr:Field", "@id": "instances/id", "name": "id", "dataType": "sc:Text",
              "source": {"fileSet": {"@id": "instance-files"}, "extract": {"jsonPath": "$.id"}}},
@@ -830,9 +835,12 @@ def render_croissant(stats: dict, files: dict) -> bytes:
             {"@type": "cr:Field", "@id": "instances/loads", "name": "loads", "dataType": "sc:Integer", "repeated": True,
              "description": "loads[i][t], integer W (row i = one client/building, column t = one time step)",
              "source": {"fileSet": {"@id": "instance-files"}, "extract": {"jsonPath": "$.data.loads"}}},
-            {"@type": "cr:Field", "@id": "instances/witness", "name": "witness", "dataType": "sc:Integer", "repeated": True,
-             "description": "reference phase plan, trit per load: -1 phase A, 0 phase B, +1 phase C (absent when infeasible)",
-             "source": {"fileSet": {"@id": "instance-files"}, "extract": {"jsonPath": "$.reference.witness"}}},
+            {"@type": "cr:Field", "@id": "instances/feasible", "name": "feasible", "dataType": "sc:Boolean",
+             "description": "whether a phase plan meets tol (false = CP-SAT proved infeasibility)",
+             "source": {"fileSet": {"@id": "instance-files"}, "extract": {"jsonPath": "$.reference.feasible"}}},
+            {"@type": "cr:Field", "@id": "instances/value", "name": "value", "dataType": "sc:Integer",
+             "description": "CP-SAT optimum of max_t (max - min phase load), W",
+             "source": {"fileSet": {"@id": "instance-files"}, "extract": {"jsonPath": "$.reference.value"}}},
         ],
     })
     cro = {

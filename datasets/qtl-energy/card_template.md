@@ -67,7 +67,7 @@ to {{counts.max_trits}} trits:
 
 Each family has a ladder of tolerances. The *loose* rung is {{ladder.loose_pct}}% of the mean
 phase load. The *medium* rung is {{ladder.medium_pct}}%, or midway to the optimum when
-{{ladder.medium_pct}}% is impossible. The *opt* rung is the optimum that OR-Tools CP-SAT proved.
+{{ladder.medium_pct}}% would not be above the optimum. The *opt* rung is the optimum that OR-Tools CP-SAT proved.
 The *infeasible* rung is one watt below that optimum, where CP-SAT proves that no plan exists;
 it has no witness. The CP-SAT optimum was proven for {{counts.proven_optimal_families}} of the
 {{counts.families}} families.
@@ -84,7 +84,7 @@ heuristic described under Processing.)
 
 | | BDG2 | UCI ElectricityLoadDiagrams20112014 |
 |---|---|---|
-| Publisher | BUDS Lab (Miller et al.), GitHub `buds-lab/building-data-genome-project-2` | UCI Machine Learning Repository, creator Artur Trindade |
+| Publisher | Miller et al., GitHub repository `buds-lab/building-data-genome-project-2` | UCI Machine Learning Repository, creator Artur Trindade |
 | Files used | `data/meters/raw/electricity.csv`, `data/metadata/metadata.csv` | `electricityloaddiagrams20112014.zip` (`LD2011_2014.txt`) |
 | Licence | CC BY-SA 4.0. The repository `LICENSE` file is titled "Attribution-ShareAlike 4.0 Unported", though its body follows the CC BY-SA 3.0 Unported legal code. | CC BY 4.0, stated on the UCI dataset page |
 | Unit | kWh per hour (repository notebook `03_EDA-meter-reading.ipynb`) | kW averaged over each 15 min ("Values are in kW of each 15 min", UCI metadata) |
@@ -103,11 +103,11 @@ Every raw file is listed in `provenance.json` with its URL, sha256, size and ret
 
 ## Collection
 
-- **UCI ElectricityLoadDiagrams20112014.** A Portuguese electricity provider recorded the
-  electricity use of {{uci.n_clients}} clients (`MT_001` … `MT_370`) every 15 minutes, from label
+- **UCI ElectricityLoadDiagrams20112014.** The file holds the electricity consumption of
+  {{uci.n_clients}} clients (`MT_001` … `MT_370`) every 15 minutes, from label
   {{uci.first_label}} to label {{uci.last_label}}. That makes {{uci.n_rows_15min}} rows. The UCI
-  metadata gives these facts. Times are Portuguese local time. Clients that started after 2011
-  are padded with zeros. On the March daylight-saving day the values from 1:00 to 2:00 are zero.
+  metadata adds these facts. All time labels are Portuguese time. Clients created after 2011
+  have zero consumption before they start. On the March daylight-saving day the values from 1:00 to 2:00 are zero.
   On the October daylight-saving day the 1:00–2:00 values add up two hours. The UCI page does not
   say what kind of client each column is.
 - **BDG2.** The repository README describes hourly readings from 3,053 energy meters in 1,636
@@ -162,7 +162,7 @@ committed files byte for byte, and `python3 build.py --check` verifies this.
 10. **BDG2 selection.** Sort the buildings by id and take the ones at positions
     ⌊i·{{bdg2.n_group_buildings}}/24⌋ for i = 0 … 23. A reading in kWh over one hour is the mean
     power in kW, so loads = kWh × 1000, rounded to the nearest watt.
-11. **Reference solver.** Each family is solved by OR-Tools CP-SAT ({{software.solver}}). The
+11. **Reference solver.** Each family is solved with {{software.solver}}. The
     variables are a one-hot phase choice per load, with the constraints
     `P_k,t − P_l,t ≤ z` for all phase pairs and all t. Phase sums at t = 0 are ordered
     A ≤ B ≤ C to break the phase-relabelling symmetry. When the total load at some t is not
@@ -236,8 +236,8 @@ infeasible rung it is the time of that rung's own infeasibility proof.
 
 - **Not a feeder model.** These are combinatorial benchmarks built from real load magnitudes and
   shapes, not engineering designs. No source says how the clients or buildings are connected.
-  UCI client types are undocumented. Many UCI clients, and every BDG2 residence hall, would in
-  practice have a three-phase supply rather than one phase.
+  UCI client types are undocumented. Many UCI clients and the BDG2 residence halls are large
+  enough that in practice they would probably have a three-phase supply rather than one phase.
 - **Size filter.** The UCI families use only the smaller half of the complete clients. The full
   set spans {{uci.design_load_min_W}} W to {{uci.design_load_max_W}} W, and with a single load of
   several MW the best plan is fixed by that one client.

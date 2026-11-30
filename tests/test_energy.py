@@ -309,3 +309,54 @@ def test_tables_reproduce_instance_loads():
     blds = sorted(r["building_id"] for r in read_csv("data/bdg2_panther_lodging_buildings.csv"))
     sel = insts["bdg2-panther-24x24h-opt"]["provenance"]["rows"]
     assert sel == [blds[(i * len(blds)) // 24] for i in range(24)]
+
+
+def _all_plans(n):
+    import numpy as np
+
+    return (np.indices((3,) * n).reshape(n, -1).T - 1).astype(np.int64)  # 3^n x n trits
+
+
+def _phase_diffs(w, plans):
+    import numpy as np
+
+    w = np.asarray(w, dtype=np.int64)
+    A = ((plans == -1) * w).sum(axis=1)
+    B = ((plans == 0) * w).sum(axis=1)
+    C = ((plans == 1) * w).sum(axis=1)
+    return A - B, B - C
+
+
+def test_single_step_optima_independently():
+    """Independent of CP-SAT: exhaustive search (N=12) and meet-in-the-middle (N=24) reproduce the
+    single-time-step optima, including the infeasibility of optimum - 1."""
+    np = pytest.importorskip("numpy")
+    insts = {i["provenance"]["family"] + "-" + i["provenance"]["rung"]: i for i in instances().values()}
+    # N = 12: all 3^12 plans
+    w12 = [r[0] for r in insts["uci-peak-12-opt"]["data"]["loads"]]
+    d, e = _phase_diffs(w12, _all_plans(12))
+    best = np.max(np.abs(np.stack([d, e, d + e])), axis=0).min()
+    assert int(best) == insts["uci-peak-12-opt"]["reference"]["value"]
+    # N = 24: split into two halves of 12; plan imbalance = max(|d1+d2|, |e1+e2|, |d1+d2+e1+e2|)
+    w24 = [r[0] for r in insts["uci-peak-24-opt"]["data"]["loads"]]
+    plans = _all_plans(12)
+    d1, e1 = _phase_diffs(w24[:12], plans)
+    d2, e2 = _phase_diffs(w24[12:], plans)
+    K = int(4 * sum(w24)) + 1
+    keys2 = np.unique(d2 * K + e2)
+
+    def feasible(v):
+        for dd in range(-v, v + 1):
+            for ee in range(-v, v + 1):
+                if abs(dd + ee) > v:
+                    continue
+                q = (dd - d1) * K + (ee - e1)
+                pos = np.searchsorted(keys2, q)
+                pos[pos == len(keys2)] = 0
+                if np.any(keys2[pos] == q):
+                    return True
+        return False
+
+    opt = insts["uci-peak-24-opt"]["reference"]["value"]
+    assert feasible(opt)
+    assert not any(feasible(v) for v in range(opt))
