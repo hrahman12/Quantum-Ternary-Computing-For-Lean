@@ -1,0 +1,839 @@
+{
+ "@context": {
+  "@language": "en",
+  "@vocab": "https://schema.org/",
+  "citeAs": "cr:citeAs",
+  "column": "cr:column",
+  "conformsTo": "dct:conformsTo",
+  "cr": "http://mlcommons.org/croissant/",
+  "data": {
+   "@id": "cr:data",
+   "@type": "@json"
+  },
+  "dataType": {
+   "@id": "cr:dataType",
+   "@type": "@vocab"
+  },
+  "dct": "http://purl.org/dc/terms/",
+  "equivalentProperty": "cr:equivalentProperty",
+  "examples": {
+   "@id": "cr:examples",
+   "@type": "@json"
+  },
+  "extract": "cr:extract",
+  "field": "cr:field",
+  "fileObject": "cr:fileObject",
+  "fileProperty": "cr:fileProperty",
+  "fileSet": "cr:fileSet",
+  "format": "cr:format",
+  "includes": "cr:includes",
+  "isLiveDataset": "cr:isLiveDataset",
+  "jsonPath": "cr:jsonPath",
+  "key": "cr:key",
+  "md5": "cr:md5",
+  "parentField": "cr:parentField",
+  "path": "cr:path",
+  "rai": "http://mlcommons.org/croissant/RAI/",
+  "recordSet": "cr:recordSet",
+  "references": "cr:references",
+  "regex": "cr:regex",
+  "repeated": "cr:repeated",
+  "replace": "cr:replace",
+  "samplingRate": "cr:samplingRate",
+  "sc": "https://schema.org/",
+  "separator": "cr:separator",
+  "source": "cr:source",
+  "subField": "cr:subField",
+  "transform": "cr:transform"
+ },
+ "@type": "sc:Dataset",
+ "alternateName": "QTL Math: linear-combination certificate instances from Mathlib's own tests",
+ "citeAs": "The mathlib Community. The Lean Mathematical Library. Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020). doi:10.1145/3372885.3373824",
+ "conformsTo": "http://mlcommons.org/croissant/1.0",
+ "creator": {
+  "@type": "sc:Organization",
+  "name": "Quantum LEAN project"
+ },
+ "datePublished": "2026-11-30",
+ "description": "Exact polynomial-certificate search instances (Quantum Ternary Computing for Lean, template lincomb: trits are balanced-ternary digits of the integer coefficients c in (goal)^exp = sum c * m * hyp). 31 distinct goals from 173 declarations scanned in Mathlib4's linear_combination / polyrith tests; 40 instances on a digit-budget ladder from the source certificate to the CP-SAT-proven minimum and one proven-infeasible rung.",
+ "distribution": [
+  {
+   "@id": "src-lct",
+   "@type": "cr:FileObject",
+   "contentSize": "20354 B",
+   "contentUrl": "https://raw.githubusercontent.com/leanprover-community/mathlib4/5780ca6d312a579165324de76d459a0a57651f4f/MathlibTest/Tactic/LinearCombination.lean",
+   "description": "Mathlib's test file for the linear_combination tactic (532 lines). Every top-level example is scanned.",
+   "encodingFormat": "text/plain",
+   "name": "src-lct",
+   "sha256": "af1167c228d822a37c344c17df09cb3fc1c1ca7dafa971035715cd77a5ee3862"
+  },
+  {
+   "@id": "src-lcdoc",
+   "@type": "cr:FileObject",
+   "contentSize": "14630 B",
+   "contentUrl": "https://raw.githubusercontent.com/leanprover-community/mathlib4/5780ca6d312a579165324de76d459a0a57651f4f/Mathlib/Tactic/LinearCombination.lean",
+   "description": "Implementation of linear_combination. Only the 'Example usage' code block of the tactic docstring is scanned.",
+   "encodingFormat": "text/plain",
+   "name": "src-lcdoc",
+   "sha256": "d039242881577b3609eeb05a194dab3f696467a203d5b718cd9532f759368b42"
+  },
+  {
+   "@id": "src-polyrith",
+   "@type": "cr:FileObject",
+   "contentSize": "26853 B",
+   "contentUrl": "https://raw.githubusercontent.com/leanprover-community/mathlib4/37df177aaa770670452312393d4e84aaad56e7b6/MathlibTest/polyrith.lean",
+   "description": "Archived test file of the polyrith tactic at tag v4.23.0 (the last release that has it; it is absent from v4.24.0 on). In Mathlib 4 the file is entirely commented out (a Lean 3 port). Its `test_polyrith` blocks record, for each goal, the Sage reply and polyrith's final output string 'linear_combination ...'; those recorded outputs are the certificates used here. Only the part before the line 'We comment the following tests ...' holds recorded outputs; the rest repeats the goals with bare `polyrith` calls and is not scanned.",
+   "encodingFormat": "text/plain",
+   "name": "src-polyrith",
+   "sha256": "2701e25e45927c07a60fcc96eb286fcca146eb5aadb4ab4bc6b4bd78451944ad"
+  },
+  {
+   "@id": "src-grobner",
+   "@type": "cr:FileObject",
+   "contentSize": "4425 B",
+   "contentUrl": "https://raw.githubusercontent.com/leanprover-community/mathlib4/5780ca6d312a579165324de76d459a0a57651f4f/MathlibTest/Tactic/Grind/Grobner.lean",
+   "description": "Current home of the polyrith goal shapes: 'This test file is adapted from the test file for polyrith, but uses the grobner tactic instead.' Scanned for completeness; grobner gives no certificate, so no example becomes an instance.",
+   "encodingFormat": "text/plain",
+   "name": "src-grobner",
+   "sha256": "48814c5681a61484d53c3a5201202bb2b0471637a55c7ed718c6a8b2f8e27b10"
+  },
+  {
+   "@id": "src-timeout",
+   "@type": "cr:FileObject",
+   "contentSize": "3035 B",
+   "contentUrl": "https://raw.githubusercontent.com/leanprover-community/mathlib4/5780ca6d312a579165324de76d459a0a57651f4f/MathlibTest/TacticTimeout.lean",
+   "description": "Contains `theorem linear_combination_with_10_terms` (10 linear hypotheses over Int), proved in the file by nlinarith under a timeout check. The file gives no certificate; the reference certificate is CP-SAT's (certificate_source 'cp-sat').",
+   "encodingFormat": "text/plain",
+   "name": "src-timeout",
+   "sha256": "a9fc17a296c6aae4cc1c1799e4b4ad0aabd289722b72438d3b93da31f863f1c6"
+  },
+  {
+   "@id": "file-declarations",
+   "@type": "cr:FileObject",
+   "contentSize": "23857 B",
+   "contentUrl": "data/declarations.csv",
+   "description": "Every top-level example/theorem scanned in the Mathlib source files, with its status (instance / duplicate / skipped) and the reason for skipping.",
+   "encodingFormat": "text/csv",
+   "name": "data/declarations.csv",
+   "sha256": "93c7076575b6f4f6a5e6e691f6a200d0baacfe5526e2d67c93e24754d1ae22c1"
+  },
+  {
+   "@id": "file-certificates",
+   "@type": "cr:FileObject",
+   "contentSize": "2661 B",
+   "contentUrl": "data/certificates.csv",
+   "description": "The integer certificate of every feasible instance, one row per non-zero coefficient (instance, hypothesis, multiplier monomial, coefficient).",
+   "encodingFormat": "text/csv",
+   "name": "data/certificates.csv",
+   "sha256": "b659248162b2cd310828857ffa471058c341582f6b2ebb937248f7d2923fb3c7"
+  },
+  {
+   "@id": "file-instances-index",
+   "@type": "cr:FileObject",
+   "contentSize": "7446 B",
+   "contentUrl": "data/instances_index.csv",
+   "description": "One row per instance file: size, digits, feasibility, solver results and the file's sha256.",
+   "encodingFormat": "text/csv",
+   "name": "data/instances_index.csv",
+   "sha256": "5cd62a5f1435b4186d5ec29edceee978514adf6b8efb9fc78575991fa57d97f9"
+  },
+  {
+   "@id": "instance-files",
+   "@type": "cr:FileSet",
+   "description": "qtl.instance/v1 JSON files (template lincomb).",
+   "encodingFormat": "application/json",
+   "includes": "instances/*.json",
+   "name": "instances"
+  }
+ ],
+ "isBasedOn": [
+  "https://raw.githubusercontent.com/leanprover-community/mathlib4/5780ca6d312a579165324de76d459a0a57651f4f/MathlibTest/Tactic/LinearCombination.lean",
+  "https://raw.githubusercontent.com/leanprover-community/mathlib4/5780ca6d312a579165324de76d459a0a57651f4f/Mathlib/Tactic/LinearCombination.lean",
+  "https://raw.githubusercontent.com/leanprover-community/mathlib4/37df177aaa770670452312393d4e84aaad56e7b6/MathlibTest/polyrith.lean",
+  "https://raw.githubusercontent.com/leanprover-community/mathlib4/5780ca6d312a579165324de76d459a0a57651f4f/MathlibTest/Tactic/Grind/Grobner.lean",
+  "https://raw.githubusercontent.com/leanprover-community/mathlib4/5780ca6d312a579165324de76d459a0a57651f4f/MathlibTest/TacticTimeout.lean"
+ ],
+ "keywords": [
+  "lean4",
+  "mathlib",
+  "linear_combination",
+  "polyrith",
+  "polynomial identity",
+  "certificate",
+  "ternary",
+  "cp-sat",
+  "quantum-lean"
+ ],
+ "license": "https://www.apache.org/licenses/LICENSE-2.0",
+ "name": "qtl-math",
+ "recordSet": [
+  {
+   "@id": "declarations",
+   "@type": "cr:RecordSet",
+   "description": "Every top-level example/theorem scanned in the Mathlib source files, with its status (instance / duplicate / skipped) and the reason for skipping.",
+   "field": [
+    {
+     "@id": "declarations/source_id",
+     "@type": "cr:Field",
+     "dataType": "sc:Text",
+     "description": "Source file key (lct, lcdoc, polyrith, timeout, grobner).",
+     "name": "source_id",
+     "source": {
+      "extract": {
+       "column": "source_id"
+      },
+      "fileObject": {
+       "@id": "file-declarations"
+      }
+     }
+    },
+    {
+     "@id": "declarations/file",
+     "@type": "cr:Field",
+     "dataType": "sc:Text",
+     "description": "Path in the Mathlib4 repository.",
+     "name": "file",
+     "source": {
+      "extract": {
+       "column": "file"
+      },
+      "fileObject": {
+       "@id": "file-declarations"
+      }
+     }
+    },
+    {
+     "@id": "declarations/line_start",
+     "@type": "cr:Field",
+     "dataType": "sc:Integer",
+     "description": "First line of the declaration (1-based).",
+     "name": "line_start",
+     "source": {
+      "extract": {
+       "column": "line_start"
+      },
+      "fileObject": {
+       "@id": "file-declarations"
+      }
+     }
+    },
+    {
+     "@id": "declarations/line_end",
+     "@type": "cr:Field",
+     "dataType": "sc:Integer",
+     "description": "Last line of the declaration.",
+     "name": "line_end",
+     "source": {
+      "extract": {
+       "column": "line_end"
+      },
+      "fileObject": {
+       "@id": "file-declarations"
+      }
+     }
+    },
+    {
+     "@id": "declarations/kind",
+     "@type": "cr:Field",
+     "dataType": "sc:Text",
+     "description": "example / theorem.",
+     "name": "kind",
+     "source": {
+      "extract": {
+       "column": "kind"
+      },
+      "fileObject": {
+       "@id": "file-declarations"
+      }
+     }
+    },
+    {
+     "@id": "declarations/proof_kind",
+     "@type": "cr:Field",
+     "dataType": "sc:Text",
+     "description": "linear_combination, polyrith_test, grobner, nlinarith or other.",
+     "name": "proof_kind",
+     "source": {
+      "extract": {
+       "column": "proof_kind"
+      },
+      "fileObject": {
+       "@id": "file-declarations"
+      }
+     }
+    },
+    {
+     "@id": "declarations/status",
+     "@type": "cr:Field",
+     "dataType": "sc:Text",
+     "description": "instance, duplicate or skipped.",
+     "name": "status",
+     "source": {
+      "extract": {
+       "column": "status"
+      },
+      "fileObject": {
+       "@id": "file-declarations"
+      }
+     }
+    },
+    {
+     "@id": "declarations/reason",
+     "@type": "cr:Field",
+     "dataType": "sc:Text",
+     "description": "Skip reason key (see the card).",
+     "name": "reason",
+     "source": {
+      "extract": {
+       "column": "reason"
+      },
+      "fileObject": {
+       "@id": "file-declarations"
+      }
+     }
+    },
+    {
+     "@id": "declarations/family",
+     "@type": "cr:Field",
+     "dataType": "sc:Text",
+     "description": "Instance family id when status = instance.",
+     "name": "family",
+     "source": {
+      "extract": {
+       "column": "family"
+      },
+      "fileObject": {
+       "@id": "file-declarations"
+      }
+     }
+    },
+    {
+     "@id": "declarations/duplicate_of",
+     "@type": "cr:Field",
+     "dataType": "sc:Text",
+     "description": "Family this declaration duplicates (same polynomials up to renaming).",
+     "name": "duplicate_of",
+     "source": {
+      "extract": {
+       "column": "duplicate_of"
+      },
+      "fileObject": {
+       "@id": "file-declarations"
+      }
+     }
+    },
+    {
+     "@id": "declarations/ring",
+     "@type": "cr:Field",
+     "dataType": "sc:Text",
+     "description": "Carrier type as stated in Lean.",
+     "name": "ring",
+     "source": {
+      "extract": {
+       "column": "ring"
+      },
+      "fileObject": {
+       "@id": "file-declarations"
+      }
+     }
+    },
+    {
+     "@id": "declarations/goal",
+     "@type": "cr:Field",
+     "dataType": "sc:Text",
+     "description": "Goal as written in the source.",
+     "name": "goal",
+     "source": {
+      "extract": {
+       "column": "goal"
+      },
+      "fileObject": {
+       "@id": "file-declarations"
+      }
+     }
+    },
+    {
+     "@id": "declarations/certificate",
+     "@type": "cr:Field",
+     "dataType": "sc:Text",
+     "description": "The source's linear_combination call(s).",
+     "name": "certificate",
+     "source": {
+      "extract": {
+       "column": "certificate"
+      },
+      "fileObject": {
+       "@id": "file-declarations"
+      }
+     }
+    }
+   ],
+   "name": "declarations"
+  },
+  {
+   "@id": "certificates",
+   "@type": "cr:RecordSet",
+   "description": "The integer certificate of every feasible instance, one row per non-zero coefficient (instance, hypothesis, multiplier monomial, coefficient).",
+   "field": [
+    {
+     "@id": "certificates/id",
+     "@type": "cr:Field",
+     "dataType": "sc:Text",
+     "description": "Instance id.",
+     "name": "id",
+     "source": {
+      "extract": {
+       "column": "id"
+      },
+      "fileObject": {
+       "@id": "file-certificates"
+      }
+     }
+    },
+    {
+     "@id": "certificates/witness_source",
+     "@type": "cr:Field",
+     "dataType": "sc:Text",
+     "description": "mathlib, polyrith-recorded or cp-sat.",
+     "name": "witness_source",
+     "source": {
+      "extract": {
+       "column": "witness_source"
+      },
+      "fileObject": {
+       "@id": "file-certificates"
+      }
+     }
+    },
+    {
+     "@id": "certificates/hyp_index",
+     "@type": "cr:Field",
+     "dataType": "sc:Integer",
+     "description": "0-based hypothesis position.",
+     "name": "hyp_index",
+     "source": {
+      "extract": {
+       "column": "hyp_index"
+      },
+      "fileObject": {
+       "@id": "file-certificates"
+      }
+     }
+    },
+    {
+     "@id": "certificates/hyp",
+     "@type": "cr:Field",
+     "dataType": "sc:Text",
+     "description": "Hypothesis name.",
+     "name": "hyp",
+     "source": {
+      "extract": {
+       "column": "hyp"
+      },
+      "fileObject": {
+       "@id": "file-certificates"
+      }
+     }
+    },
+    {
+     "@id": "certificates/multiplier",
+     "@type": "cr:Field",
+     "dataType": "sc:Text",
+     "description": "Multiplier monomial.",
+     "name": "multiplier",
+     "source": {
+      "extract": {
+       "column": "multiplier"
+      },
+      "fileObject": {
+       "@id": "file-certificates"
+      }
+     }
+    },
+    {
+     "@id": "certificates/coefficient",
+     "@type": "cr:Field",
+     "dataType": "sc:Integer",
+     "description": "Integer coefficient.",
+     "name": "coefficient",
+     "source": {
+      "extract": {
+       "column": "coefficient"
+      },
+      "fileObject": {
+       "@id": "file-certificates"
+      }
+     }
+    }
+   ],
+   "name": "certificates"
+  },
+  {
+   "@id": "instances-index",
+   "@type": "cr:RecordSet",
+   "description": "One row per instance file: size, digits, feasibility, solver results and the file's sha256.",
+   "field": [
+    {
+     "@id": "instances-index/id",
+     "@type": "cr:Field",
+     "dataType": "sc:Text",
+     "description": "Instance id.",
+     "name": "id",
+     "source": {
+      "extract": {
+       "column": "id"
+      },
+      "fileObject": {
+       "@id": "file-instances-index"
+      }
+     }
+    },
+    {
+     "@id": "instances-index/file",
+     "@type": "cr:Field",
+     "dataType": "sc:Text",
+     "description": "Instance file path.",
+     "name": "file",
+     "source": {
+      "extract": {
+       "column": "file"
+      },
+      "fileObject": {
+       "@id": "file-instances-index"
+      }
+     }
+    },
+    {
+     "@id": "instances-index/sha256",
+     "@type": "cr:Field",
+     "dataType": "sc:Text",
+     "description": "sha256 of the instance file.",
+     "name": "sha256",
+     "source": {
+      "extract": {
+       "column": "sha256"
+      },
+      "fileObject": {
+       "@id": "file-instances-index"
+      }
+     }
+    },
+    {
+     "@id": "instances-index/family",
+     "@type": "cr:Field",
+     "dataType": "sc:Text",
+     "description": "Family id: <source>-l<line>.",
+     "name": "family",
+     "source": {
+      "extract": {
+       "column": "family"
+      },
+      "fileObject": {
+       "@id": "file-instances-index"
+      }
+     }
+    },
+    {
+     "@id": "instances-index/rung",
+     "@type": "cr:Field",
+     "dataType": "sc:Text",
+     "description": "mathlib, opt or infeasible.",
+     "name": "rung",
+     "source": {
+      "extract": {
+       "column": "rung"
+      },
+      "fileObject": {
+       "@id": "file-instances-index"
+      }
+     }
+    },
+    {
+     "@id": "instances-index/n_trits",
+     "@type": "cr:Field",
+     "dataType": "sc:Integer",
+     "description": "hyps x multipliers x digits.",
+     "name": "n_trits",
+     "source": {
+      "extract": {
+       "column": "n_trits"
+      },
+      "fileObject": {
+       "@id": "file-instances-index"
+      }
+     }
+    },
+    {
+     "@id": "instances-index/digits",
+     "@type": "cr:Field",
+     "dataType": "sc:Integer",
+     "description": "Balanced-ternary digits per coefficient.",
+     "name": "digits",
+     "source": {
+      "extract": {
+       "column": "digits"
+      },
+      "fileObject": {
+       "@id": "file-instances-index"
+      }
+     }
+    },
+    {
+     "@id": "instances-index/exp",
+     "@type": "cr:Field",
+     "dataType": "sc:Integer",
+     "description": "Goal exponent (linear_combination (exp := n)).",
+     "name": "exp",
+     "source": {
+      "extract": {
+       "column": "exp"
+      },
+      "fileObject": {
+       "@id": "file-instances-index"
+      }
+     }
+    },
+    {
+     "@id": "instances-index/feasible",
+     "@type": "cr:Field",
+     "dataType": "sc:Integer",
+     "description": "1 if an exact certificate fits the digit budget.",
+     "name": "feasible",
+     "source": {
+      "extract": {
+       "column": "feasible"
+      },
+      "fileObject": {
+       "@id": "file-instances-index"
+      }
+     }
+    },
+    {
+     "@id": "instances-index/status",
+     "@type": "cr:Field",
+     "dataType": "sc:Text",
+     "description": "CP-SAT status deciding the rung.",
+     "name": "status",
+     "source": {
+      "extract": {
+       "column": "status"
+      },
+      "fileObject": {
+       "@id": "file-instances-index"
+      }
+     }
+    },
+    {
+     "@id": "instances-index/min_max_coef",
+     "@type": "cr:Field",
+     "dataType": "sc:Integer",
+     "description": "Smallest achievable max |coefficient| (CP-SAT, proven).",
+     "name": "min_max_coef",
+     "source": {
+      "extract": {
+       "column": "min_max_coef"
+      },
+      "fileObject": {
+       "@id": "file-instances-index"
+      }
+     }
+    },
+    {
+     "@id": "instances-index/value",
+     "@type": "cr:Field",
+     "dataType": "sc:Integer",
+     "description": "Minimum number of non-zero residual monomials (0 when feasible).",
+     "name": "value",
+     "source": {
+      "extract": {
+       "column": "value"
+      },
+      "fileObject": {
+       "@id": "file-instances-index"
+      }
+     }
+    },
+    {
+     "@id": "instances-index/min_energy",
+     "@type": "cr:Field",
+     "dataType": "sc:Integer",
+     "description": "Minimum compiled BEG energy (0 when feasible).",
+     "name": "min_energy",
+     "source": {
+      "extract": {
+       "column": "min_energy"
+      },
+      "fileObject": {
+       "@id": "file-instances-index"
+      }
+     }
+    }
+   ],
+   "name": "instances-index"
+  },
+  {
+   "@id": "instances",
+   "@type": "cr:RecordSet",
+   "description": "One record per instance file.",
+   "field": [
+    {
+     "@id": "instances/id",
+     "@type": "cr:Field",
+     "dataType": "sc:Text",
+     "name": "id",
+     "source": {
+      "extract": {
+       "jsonPath": "$.id"
+      },
+      "fileSet": {
+       "@id": "instance-files"
+      }
+     }
+    },
+    {
+     "@id": "instances/title",
+     "@type": "cr:Field",
+     "dataType": "sc:Text",
+     "name": "title",
+     "source": {
+      "extract": {
+       "jsonPath": "$.title"
+      },
+      "fileSet": {
+       "@id": "instance-files"
+      }
+     }
+    },
+    {
+     "@id": "instances/exp",
+     "@type": "cr:Field",
+     "dataType": "sc:Integer",
+     "name": "exp",
+     "source": {
+      "extract": {
+       "jsonPath": "$.data.exp"
+      },
+      "fileSet": {
+       "@id": "instance-files"
+      }
+     }
+    },
+    {
+     "@id": "instances/digits",
+     "@type": "cr:Field",
+     "dataType": "sc:Integer",
+     "name": "digits",
+     "source": {
+      "extract": {
+       "jsonPath": "$.data.digits"
+      },
+      "fileSet": {
+       "@id": "instance-files"
+      }
+     }
+    },
+    {
+     "@id": "instances/ring",
+     "@type": "cr:Field",
+     "dataType": "sc:Text",
+     "name": "ring",
+     "source": {
+      "extract": {
+       "jsonPath": "$.data.ring"
+      },
+      "fileSet": {
+       "@id": "instance-files"
+      }
+     }
+    },
+    {
+     "@id": "instances/feasible",
+     "@type": "cr:Field",
+     "dataType": "sc:Boolean",
+     "name": "feasible",
+     "source": {
+      "extract": {
+       "jsonPath": "$.reference.feasible"
+      },
+      "fileSet": {
+       "@id": "instance-files"
+      }
+     }
+    },
+    {
+     "@id": "instances/lean_source",
+     "@type": "cr:Field",
+     "dataType": "sc:Text",
+     "name": "lean_source",
+     "source": {
+      "extract": {
+       "jsonPath": "$.provenance.lean_source"
+      },
+      "fileSet": {
+       "@id": "instance-files"
+      }
+     }
+    },
+    {
+     "@id": "instances/mathlib_certificate",
+     "@type": "cr:Field",
+     "dataType": "sc:Text",
+     "name": "mathlib_certificate",
+     "source": {
+      "extract": {
+       "jsonPath": "$.provenance.mathlib_certificate"
+      },
+      "fileSet": {
+       "@id": "instance-files"
+      }
+     }
+    },
+    {
+     "@id": "instances/certificate_source",
+     "@type": "cr:Field",
+     "dataType": "sc:Text",
+     "name": "certificate_source",
+     "source": {
+      "extract": {
+       "jsonPath": "$.provenance.certificate_source"
+      },
+      "fileSet": {
+       "@id": "instance-files"
+      }
+     }
+    },
+    {
+     "@id": "instances/status",
+     "@type": "cr:Field",
+     "dataType": "sc:Text",
+     "name": "status",
+     "source": {
+      "extract": {
+       "jsonPath": "$.reference.status"
+      },
+      "fileSet": {
+       "@id": "instance-files"
+      }
+     }
+    },
+    {
+     "@id": "instances/min_max_coef",
+     "@type": "cr:Field",
+     "dataType": "sc:Integer",
+     "name": "min_max_coef",
+     "source": {
+      "extract": {
+       "jsonPath": "$.reference.min_max_coef"
+      },
+      "fileSet": {
+       "@id": "instance-files"
+      }
+     }
+    }
+   ],
+   "name": "instances"
+  }
+ ],
+ "url": "https://github.com/hrahman12/EE143-Silicon-Qubits/tree/main/quantum-lean/datasets/qtl-math",
+ "version": "1.0.0"
+}

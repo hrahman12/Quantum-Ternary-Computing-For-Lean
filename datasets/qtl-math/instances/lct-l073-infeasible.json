@@ -1,0 +1,212 @@
+{
+ "data": {
+  "digits": 1,
+  "exp": 1,
+  "field": "R",
+  "goal": {
+   "lhs": [
+    [
+     6,
+     1,
+     {
+      "x": 1
+     }
+    ]
+   ],
+   "rhs": [
+    [
+     -10,
+     1,
+     {}
+    ]
+   ]
+  },
+  "hyps": [
+   {
+    "lhs": [
+     [
+      1,
+      1,
+      {
+       "x": 1
+      }
+     ],
+     [
+      2,
+      1,
+      {
+       "y": 1
+      }
+     ],
+     [
+      -1,
+      1,
+      {
+       "z": 1
+      }
+     ]
+    ],
+    "name": "ha",
+    "rhs": [
+     [
+      4,
+      1,
+      {}
+     ]
+    ]
+   },
+   {
+    "lhs": [
+     [
+      2,
+      1,
+      {
+       "x": 1
+      }
+     ],
+     [
+      1,
+      1,
+      {
+       "y": 1
+      }
+     ],
+     [
+      1,
+      1,
+      {
+       "z": 1
+      }
+     ]
+    ],
+    "name": "hb",
+    "rhs": [
+     [
+      -2,
+      1,
+      {}
+     ]
+    ]
+   },
+   {
+    "lhs": [
+     [
+      1,
+      1,
+      {
+       "x": 1
+      }
+     ],
+     [
+      2,
+      1,
+      {
+       "y": 1
+      }
+     ],
+     [
+      1,
+      1,
+      {
+       "z": 1
+      }
+     ]
+    ],
+    "name": "hc",
+    "rhs": [
+     [
+      2,
+      1,
+      {}
+     ]
+    ]
+   }
+  ],
+  "multipliers": [
+   {},
+   {
+    "x": 1
+   }
+  ],
+  "ring": "ℝ",
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "domain": "math",
+ "id": "math/lct-l073-infeasible",
+ "provenance": {
+  "certificate_source": "mathlib",
+  "commit": "5780ca6d312a579165324de76d459a0a57651f4f",
+  "dataset": "qtl-math",
+  "digits_rule": "one digit fewer than the proven minimum",
+  "duplicates": [
+   {
+    "commit": "5780ca6d312a579165324de76d459a0a57651f4f",
+    "file": "MathlibTest/Tactic/LinearCombination.lean",
+    "goal": "10 = 6 * -x",
+    "lines": [
+     77,
+     79
+    ],
+    "mathlib_certificate": "linear_combination ha + 4 * hb - 3 * hc",
+    "ring": "ℝ",
+    "source_id": "lct"
+   }
+  ],
+  "family": "lct-l073",
+  "file": "MathlibTest/Tactic/LinearCombination.lean",
+  "flags": [],
+  "goal_text": "6 * x = -10",
+  "hyps_text": [
+   "x + 2 * y - z = 4",
+   "2 * x + y + z = -2",
+   "x + 2 * y + z = 2"
+  ],
+  "lean_source": "example (x y z : ℝ) (ha : x + 2 * y - z = 4) (hb : 2 * x + y + z = -2) (hc : x + 2 * y + z = 2) :\n    6 * x = -10 := by\n  linear_combination 1 * ha + 4 * hb - 3 * hc",
+  "licence": "Apache-2.0",
+  "lines": [
+   73,
+   75
+  ],
+  "mathlib_certificate": "linear_combination 1 * ha + 4 * hb - 3 * hc",
+  "multiplier_rule": "all monomials of degree <= 1 in the goal's and certificate's variables (x), graded order; capped at 64 trits by keeping the certificate's monomials and the first decoys",
+  "ring": "ℝ",
+  "rung": "infeasible",
+  "source": "Mathlib4",
+  "source_id": "lct",
+  "url": "https://github.com/leanprover-community/mathlib4/blob/5780ca6d312a579165324de76d459a0a57651f4f/MathlibTest/Tactic/LinearCombination.lean#L73-L75"
+ },
+ "reference": {
+  "deterministic_time": 0.0,
+  "digits_bound": 1,
+  "feasible": false,
+  "lower_bound": 2,
+  "method": "cp-sat",
+  "min_digits": 2,
+  "min_energy": 20,
+  "min_max_coef": 4,
+  "n_certificates": 0,
+  "n_certificates_capped": false,
+  "notes": "No certificate has all coefficients within +-1 (1 digit): the smallest achievable max |coefficient| is 4. value = lower_bound = the minimum number of non-zero residual monomials over all trit assignments; min_energy = the minimum compiled BEG energy (both proven optimal by CP-SAT).",
+  "optimal": true,
+  "proof": "CP-SAT returned INFEASIBLE for: exists integers c[j][m] in [-1, 1] with (goal)^exp = sum c[j][m] * m * hyp_j",
+  "seconds": 0.004,
+  "solver": "OR-Tools CP-SAT 9.15.6755 (num_workers=1, random_seed=0, max_deterministic_time=30 per call)",
+  "status": "INFEASIBLE",
+  "value": 2
+ },
+ "schema": "qtl.instance/v1",
+ "template": "lincomb",
+ "title": "6 * x = -10 from ha, hb, hc over ℝ (LinearCombination.lean:73); infeasible: 1 digit, 6 trits, proven infeasible",
+ "trit_meaning": {
+  "-1": "balanced-ternary digit -1",
+  "0": "balanced-ternary digit 0",
+  "1": "balanced-ternary digit +1"
+ },
+ "units": {
+  "coefficients": "integers, one balanced-ternary number of `digits` trits per (hypothesis, multiplier), least significant digit first"
+ }
+}

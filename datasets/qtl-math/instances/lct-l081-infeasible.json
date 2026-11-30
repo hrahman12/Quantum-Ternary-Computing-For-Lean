@@ -1,0 +1,274 @@
+{
+ "data": {
+  "digits": 1,
+  "exp": 1,
+  "field": "R",
+  "goal": {
+   "lhs": [
+    [
+     -5,
+     1,
+     {
+      "w": 1
+     }
+    ],
+    [
+     1,
+     1,
+     {
+      "x": 1
+     }
+    ],
+    [
+     11,
+     5,
+     {
+      "y": 1
+     }
+    ],
+    [
+     2,
+     1,
+     {
+      "z": 1
+     }
+    ]
+   ],
+   "rhs": [
+    [
+     -17,
+     2,
+     {}
+    ]
+   ]
+  },
+  "hyps": [
+   {
+    "lhs": [
+     [
+      1,
+      1,
+      {
+       "x": 1
+      }
+     ],
+     [
+      21,
+      10,
+      {
+       "y": 1
+      }
+     ],
+     [
+      2,
+      1,
+      {
+       "z": 1
+      }
+     ]
+    ],
+    "name": "h1",
+    "rhs": [
+     [
+      2,
+      1,
+      {}
+     ]
+    ]
+   },
+   {
+    "lhs": [
+     [
+      5,
+      1,
+      {
+       "w": 1
+      }
+     ],
+     [
+      1,
+      1,
+      {
+       "x": 1
+      }
+     ],
+     [
+      8,
+      1,
+      {
+       "z": 1
+      }
+     ]
+    ],
+    "name": "h2",
+    "rhs": [
+     [
+      -13,
+      2,
+      {}
+     ]
+    ]
+   },
+   {
+    "lhs": [
+     [
+      5,
+      1,
+      {
+       "w": 1
+      }
+     ],
+     [
+      1,
+      1,
+      {
+       "x": 1
+      }
+     ],
+     [
+      1,
+      1,
+      {
+       "y": 1
+      }
+     ],
+     [
+      5,
+      1,
+      {
+       "z": 1
+      }
+     ]
+    ],
+    "name": "h3",
+    "rhs": [
+     [
+      3,
+      1,
+      {}
+     ]
+    ]
+   }
+  ],
+  "multipliers": [
+   {},
+   {
+    "w": 1
+   },
+   {
+    "x": 1
+   },
+   {
+    "y": 1
+   },
+   {
+    "z": 1
+   }
+  ],
+  "ring": "ℝ",
+  "vars": [
+   "w",
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "domain": "math",
+ "id": "math/lct-l081-infeasible",
+ "provenance": {
+  "certificate_source": "mathlib",
+  "commit": "5780ca6d312a579165324de76d459a0a57651f4f",
+  "dataset": "qtl-math",
+  "digits_rule": "one digit fewer than the proven minimum",
+  "duplicates": [
+   {
+    "commit": "5780ca6d312a579165324de76d459a0a57651f4f",
+    "file": "MathlibTest/Tactic/LinearCombination.lean",
+    "goal": "x + 2.2 * y + 2 * z - 5 * w = -8.5",
+    "lines": [
+     85,
+     87
+    ],
+    "mathlib_certificate": "linear_combination 2 * h1 + h2 - 2 * h3",
+    "ring": "ℝ",
+    "source_id": "lct"
+   },
+   {
+    "commit": "37df177aaa770670452312393d4e84aaad56e7b6",
+    "file": "MathlibTest/polyrith.lean",
+    "goal": "x + 2.2*y + 2*z - 5*w = -8.5",
+    "lines": [
+     108,
+     112
+    ],
+    "mathlib_certificate": "linear_combination 2 * h1 + h2 - 2 * h3",
+    "ring": "ℝ",
+    "source_id": "polyrith"
+   },
+   {
+    "commit": "37df177aaa770670452312393d4e84aaad56e7b6",
+    "file": "MathlibTest/polyrith.lean",
+    "goal": "x + 2.2*y + 2*z - 5*w = -8.5",
+    "lines": [
+     163,
+     173
+    ],
+    "mathlib_certificate": "linear_combination 2 * h1 + h2 - 2 * h3",
+    "ring": "ℝ",
+    "source_id": "polyrith"
+   }
+  ],
+  "family": "lct-l081",
+  "file": "MathlibTest/Tactic/LinearCombination.lean",
+  "flags": [],
+  "goal_text": "x + 2.2 * y + 2 * z - 5 * w = -8.5",
+  "hyps_text": [
+   "x + 2.1 * y + 2 * z = 2",
+   "x + 8 * z + 5 * w = -6.5",
+   "x + y + 5 * z + 5 * w = 3"
+  ],
+  "lean_source": "example (w x y z : ℝ) (h1 : x + 2.1 * y + 2 * z = 2) (h2 : x + 8 * z + 5 * w = -6.5)\n    (h3 : x + y + 5 * z + 5 * w = 3) : x + 2.2 * y + 2 * z - 5 * w = -8.5 := by\n  linear_combination 2 * h1 + 1 * h2 - 2 * h3",
+  "licence": "Apache-2.0",
+  "lines": [
+   81,
+   83
+  ],
+  "mathlib_certificate": "linear_combination 2 * h1 + 1 * h2 - 2 * h3",
+  "multiplier_rule": "all monomials of degree <= 1 in the goal's and certificate's variables (w, x, y, z), graded order; capped at 64 trits by keeping the certificate's monomials and the first decoys",
+  "ring": "ℝ",
+  "rung": "infeasible",
+  "source": "Mathlib4",
+  "source_id": "lct",
+  "url": "https://github.com/leanprover-community/mathlib4/blob/5780ca6d312a579165324de76d459a0a57651f4f/MathlibTest/Tactic/LinearCombination.lean#L81-L83"
+ },
+ "reference": {
+  "deterministic_time": 0.022,
+  "digits_bound": 1,
+  "feasible": false,
+  "lower_bound": 3,
+  "method": "cp-sat",
+  "min_digits": 2,
+  "min_energy": 2488,
+  "min_max_coef": 2,
+  "n_certificates": 0,
+  "n_certificates_capped": false,
+  "notes": "No certificate has all coefficients within +-1 (1 digit): the smallest achievable max |coefficient| is 2. value = lower_bound = the minimum number of non-zero residual monomials over all trit assignments; min_energy = the minimum compiled BEG energy (both proven optimal by CP-SAT).",
+  "optimal": true,
+  "proof": "CP-SAT returned INFEASIBLE for: exists integers c[j][m] in [-1, 1] with (goal)^exp = sum c[j][m] * m * hyp_j",
+  "seconds": 0.086,
+  "solver": "OR-Tools CP-SAT 9.15.6755 (num_workers=1, random_seed=0, max_deterministic_time=30 per call)",
+  "status": "INFEASIBLE",
+  "value": 3
+ },
+ "schema": "qtl.instance/v1",
+ "template": "lincomb",
+ "title": "x + 2.2 * y + 2 * z - 5 * w = -8.5 from h1, h2, h3 over ℝ (LinearCombination.lean:81); infeasible: 1 digit, 15 trits, proven infeasible",
+ "trit_meaning": {
+  "-1": "balanced-ternary digit -1",
+  "0": "balanced-ternary digit 0",
+  "1": "balanced-ternary digit +1"
+ },
+ "units": {
+  "coefficients": "integers, one balanced-ternary number of `digits` trits per (hypothesis, multiplier), least significant digit first"
+ }
+}

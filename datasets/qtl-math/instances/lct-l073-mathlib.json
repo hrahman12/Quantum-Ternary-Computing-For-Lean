@@ -1,0 +1,242 @@
+{
+ "data": {
+  "digits": 2,
+  "exp": 1,
+  "field": "R",
+  "goal": {
+   "lhs": [
+    [
+     6,
+     1,
+     {
+      "x": 1
+     }
+    ]
+   ],
+   "rhs": [
+    [
+     -10,
+     1,
+     {}
+    ]
+   ]
+  },
+  "hyps": [
+   {
+    "lhs": [
+     [
+      1,
+      1,
+      {
+       "x": 1
+      }
+     ],
+     [
+      2,
+      1,
+      {
+       "y": 1
+      }
+     ],
+     [
+      -1,
+      1,
+      {
+       "z": 1
+      }
+     ]
+    ],
+    "name": "ha",
+    "rhs": [
+     [
+      4,
+      1,
+      {}
+     ]
+    ]
+   },
+   {
+    "lhs": [
+     [
+      2,
+      1,
+      {
+       "x": 1
+      }
+     ],
+     [
+      1,
+      1,
+      {
+       "y": 1
+      }
+     ],
+     [
+      1,
+      1,
+      {
+       "z": 1
+      }
+     ]
+    ],
+    "name": "hb",
+    "rhs": [
+     [
+      -2,
+      1,
+      {}
+     ]
+    ]
+   },
+   {
+    "lhs": [
+     [
+      1,
+      1,
+      {
+       "x": 1
+      }
+     ],
+     [
+      2,
+      1,
+      {
+       "y": 1
+      }
+     ],
+     [
+      1,
+      1,
+      {
+       "z": 1
+      }
+     ]
+    ],
+    "name": "hc",
+    "rhs": [
+     [
+      2,
+      1,
+      {}
+     ]
+    ]
+   }
+  ],
+  "multipliers": [
+   {},
+   {
+    "x": 1
+   }
+  ],
+  "ring": "ℝ",
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ "domain": "math",
+ "id": "math/lct-l073-mathlib",
+ "provenance": {
+  "certificate_source": "mathlib",
+  "commit": "5780ca6d312a579165324de76d459a0a57651f4f",
+  "dataset": "qtl-math",
+  "digits_rule": "fewest digits that hold the source certificate",
+  "duplicates": [
+   {
+    "commit": "5780ca6d312a579165324de76d459a0a57651f4f",
+    "file": "MathlibTest/Tactic/LinearCombination.lean",
+    "goal": "10 = 6 * -x",
+    "lines": [
+     77,
+     79
+    ],
+    "mathlib_certificate": "linear_combination ha + 4 * hb - 3 * hc",
+    "ring": "ℝ",
+    "source_id": "lct"
+   }
+  ],
+  "family": "lct-l073",
+  "file": "MathlibTest/Tactic/LinearCombination.lean",
+  "flags": [],
+  "goal_text": "6 * x = -10",
+  "hyps_text": [
+   "x + 2 * y - z = 4",
+   "2 * x + y + z = -2",
+   "x + 2 * y + z = 2"
+  ],
+  "lean_source": "example (x y z : ℝ) (ha : x + 2 * y - z = 4) (hb : 2 * x + y + z = -2) (hc : x + 2 * y + z = 2) :\n    6 * x = -10 := by\n  linear_combination 1 * ha + 4 * hb - 3 * hc",
+  "licence": "Apache-2.0",
+  "lines": [
+   73,
+   75
+  ],
+  "mathlib_certificate": "linear_combination 1 * ha + 4 * hb - 3 * hc",
+  "multiplier_rule": "all monomials of degree <= 1 in the goal's and certificate's variables (x), graded order; capped at 64 trits by keeping the certificate's monomials and the first decoys",
+  "ring": "ℝ",
+  "rung": "mathlib",
+  "source": "Mathlib4",
+  "source_id": "lct",
+  "url": "https://github.com/leanprover-community/mathlib4/blob/5780ca6d312a579165324de76d459a0a57651f4f/MathlibTest/Tactic/LinearCombination.lean#L73-L75"
+ },
+ "reference": {
+  "coefficients": [
+   [
+    1,
+    0
+   ],
+   [
+    4,
+    0
+   ],
+   [
+    -3,
+    0
+   ]
+  ],
+  "deterministic_time": 0.0,
+  "digits_bound": 4,
+  "energy": 0,
+  "feasible": true,
+  "lean_certificate": "linear_combination ha + 4 * hb - 3 * hc",
+  "lower_bound": 0,
+  "max_coef": 4,
+  "method": "cp-sat",
+  "min_digits": 2,
+  "min_max_coef": 4,
+  "n_certificates": 1,
+  "n_certificates_capped": false,
+  "notes": "value = number of non-zero residual monomials of the witness (0: exact certificate). The witness is Mathlib's certificate; CP-SAT proved that the smallest possible max |coefficient| with these multipliers is 4 (2 digits), and counted 1 certificate(s) within |c| <= 4.",
+  "optimal": true,
+  "seconds": 0.001,
+  "solver": "OR-Tools CP-SAT 9.15.6755 (num_workers=1, random_seed=0, max_deterministic_time=30 per call)",
+  "status": "OPTIMAL",
+  "value": 0,
+  "witness": [
+   1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   -1,
+   0,
+   0
+  ],
+  "witness_source": "mathlib"
+ },
+ "schema": "qtl.instance/v1",
+ "template": "lincomb",
+ "title": "6 * x = -10 from ha, hb, hc over ℝ (LinearCombination.lean:73); mathlib: 2 digits, 12 trits",
+ "trit_meaning": {
+  "-1": "balanced-ternary digit -1",
+  "0": "balanced-ternary digit 0",
+  "1": "balanced-ternary digit +1"
+ },
+ "units": {
+  "coefficients": "integers, one balanced-ternary number of `digits` trits per (hypothesis, multiplier), least significant digit first"
+ }
+}

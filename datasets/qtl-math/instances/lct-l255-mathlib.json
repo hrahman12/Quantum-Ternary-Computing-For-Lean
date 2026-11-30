@@ -1,0 +1,193 @@
+{
+ "data": {
+  "digits": 1,
+  "exp": 1,
+  "field": "Q",
+  "goal": {
+   "lhs": [
+    [
+     1,
+     1,
+     {
+      "w": 1
+     }
+    ],
+    [
+     1,
+     1,
+     {
+      "z": 1
+     }
+    ]
+   ],
+   "rhs": [
+    [
+     1,
+     1,
+     {
+      "w": 1
+     }
+    ],
+    [
+     1,
+     1,
+     {
+      "z": 1
+     }
+    ]
+   ]
+  },
+  "hyps": [
+   {
+    "lhs": [
+     [
+      3,
+      1,
+      {
+       "x": 1
+      }
+     ]
+    ],
+    "name": "_h₁",
+    "rhs": [
+     [
+      1,
+      1,
+      {
+       "y": 1
+      }
+     ],
+     [
+      4,
+      1,
+      {}
+     ]
+    ]
+   },
+   {
+    "lhs": [
+     [
+      1,
+      1,
+      {
+       "x": 1
+      }
+     ],
+     [
+      2,
+      1,
+      {
+       "y": 1
+      }
+     ]
+    ],
+    "name": "_h₂",
+    "rhs": [
+     [
+      1,
+      1,
+      {}
+     ]
+    ]
+   }
+  ],
+  "multipliers": [
+   {},
+   {
+    "z": 1
+   },
+   {
+    "w": 1
+   }
+  ],
+  "ring": "ℤ",
+  "vars": [
+   "x",
+   "y",
+   "z",
+   "w"
+  ]
+ },
+ "domain": "math",
+ "id": "math/lct-l255-mathlib",
+ "provenance": {
+  "certificate_source": "mathlib",
+  "commit": "5780ca6d312a579165324de76d459a0a57651f4f",
+  "dataset": "qtl-math",
+  "digits_rule": "fewest digits that hold the source certificate",
+  "duplicates": [],
+  "family": "lct-l255",
+  "file": "MathlibTest/Tactic/LinearCombination.lean",
+  "flags": [],
+  "goal_text": "z + w = w + z",
+  "hyps_text": [
+   "3 * x = 4 + y",
+   "x + 2 * y = 1"
+  ],
+  "lean_source": "example {x y z w : ℤ} (_h₁ : 3 * x = 4 + y) (_h₂ : x + 2 * y = 1) : z + w = w + z := by\n  linear_combination",
+  "licence": "Apache-2.0",
+  "lines": [
+   255,
+   256
+  ],
+  "mathlib_certificate": "linear_combination",
+  "multiplier_rule": "all monomials of degree <= 1 in the goal's and certificate's variables (z, w), graded order; capped at 64 trits by keeping the certificate's monomials and the first decoys",
+  "ring": "ℤ",
+  "rung": "mathlib",
+  "source": "Mathlib4",
+  "source_id": "lct",
+  "url": "https://github.com/leanprover-community/mathlib4/blob/5780ca6d312a579165324de76d459a0a57651f4f/MathlibTest/Tactic/LinearCombination.lean#L255-L256"
+ },
+ "reference": {
+  "coefficients": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0
+   ]
+  ],
+  "deterministic_time": 0.0,
+  "digits_bound": 1,
+  "energy": 0,
+  "feasible": true,
+  "lean_certificate": "linear_combination",
+  "lower_bound": 0,
+  "max_coef": 0,
+  "method": "cp-sat",
+  "min_digits": 1,
+  "min_max_coef": 0,
+  "n_certificates": 1,
+  "n_certificates_capped": false,
+  "notes": "value = number of non-zero residual monomials of the witness (0: exact certificate). The witness is Mathlib's certificate; CP-SAT proved that the smallest possible max |coefficient| with these multipliers is 0 (1 digit), and counted 1 certificate(s) within |c| <= 1.",
+  "optimal": true,
+  "seconds": 0.001,
+  "solver": "OR-Tools CP-SAT 9.15.6755 (num_workers=1, random_seed=0, max_deterministic_time=30 per call)",
+  "status": "OPTIMAL",
+  "value": 0,
+  "witness": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "witness_source": "mathlib"
+ },
+ "schema": "qtl.instance/v1",
+ "template": "lincomb",
+ "title": "z + w = w + z from _h₁, _h₂ over ℤ (LinearCombination.lean:255); mathlib: 1 digit, 6 trits",
+ "trit_meaning": {
+  "-1": "balanced-ternary digit -1",
+  "0": "balanced-ternary digit 0",
+  "1": "balanced-ternary digit +1"
+ },
+ "units": {
+  "coefficients": "integers, one balanced-ternary number of `digits` trits per (hypothesis, multiplier), least significant digit first"
+ }
+}

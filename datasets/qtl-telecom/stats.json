@@ -1,0 +1,1336 @@
+{
+ "dataset": "qtl-telecom",
+ "retrieved": "2026-11-30",
+ "source": {
+  "training_rows": 19937,
+  "validation_rows": 1111,
+  "training_duplicates_removed": 637,
+  "validation_duplicates_removed": 0,
+  "fingerprints_used": 20411,
+  "waps": 520,
+  "waps_heard": 520,
+  "buildings": 3,
+  "building_floors": 13,
+  "fingerprints_with_no_wap": 73,
+  "detections": 363384,
+  "rssi_min_dbm": -104,
+  "rssi_max_dbm": 0,
+  "rssi_median_dbm": -82.0,
+  "readings_at_0_dbm": 137,
+  "users": 19,
+  "phones": 25,
+  "training_dates_utc": ["2013-05-30", "2013-06-20"],
+  "validation_dates_utc": ["2013-09-19", "2013-10-08"]
+ },
+ "rule": {
+  "theta_dbm": -75,
+  "m": 5,
+  "w_max": 5,
+  "weight": "min(5, 1 + floor(log2(c / 5)))",
+  "weight_bins": [
+   [5, 9],
+   [10, 19],
+   [20, 39],
+   [40, 79],
+   [80, null]
+  ],
+  "detections_at_or_above_theta": 120944,
+  "detections_at_or_above_theta_fraction": 0.332827
+ },
+ "global_graph": {
+  "theta_dbm": -75,
+  "m": 5,
+  "nodes_with_edges": 293,
+  "edges": 5464,
+  "total_weight": 17638,
+  "weight_histogram": [1098, 974, 810, 748, 1834],
+  "max_degree": 86,
+  "components": 1,
+  "max_clique_size": 42,
+  "max_clique": ["WAP111", "WAP112", "WAP188", "WAP189", "WAP257", "WAP258", "WAP259", "WAP260", "WAP261", "WAP262", "WAP263", "WAP274", "WAP278", "WAP282", "WAP284", "WAP288", "WAP295", "WAP313", "WAP314", "WAP315", "WAP316", "WAP317", "WAP318", "WAP329", "WAP334", "WAP338", "WAP340", "WAP344", "WAP351", "WAP366", "WAP368", "WAP369", "WAP370", "WAP371", "WAP372", "WAP374", "WAP375", "WAP386", "WAP390", "WAP396", "WAP400", "WAP405"],
+  "clique_min_same_channel_pairs": 273,
+  "pairs_tracking_within_1db": 5,
+  "pairs_tracking_rule": "edges with median |RSSI_i - RSSI_j| <= 1 dB over their strong co-hearings and co-detection Jaccard >= 0.9 (consistent with one radio exposing several WAP identifiers; not verifiable from the data)"
+ },
+ "sensitivity": [
+  {"theta_dbm": -70, "m": 1, "edges": 4980, "nodes_with_edges": 292},
+  {"theta_dbm": -70, "m": 5, "edges": 3359, "nodes_with_edges": 269, "max_degree": 53, "components": 2, "max_clique_size": 40},
+  {"theta_dbm": -70, "m": 10, "edges": 2656, "nodes_with_edges": 258},
+  {"theta_dbm": -75, "m": 1, "edges": 7658, "nodes_with_edges": 320},
+  {"theta_dbm": -75, "m": 5, "edges": 5464, "nodes_with_edges": 293, "max_degree": 86, "components": 1, "max_clique_size": 42},
+  {"theta_dbm": -75, "m": 10, "edges": 4366, "nodes_with_edges": 281},
+  {"theta_dbm": -80, "m": 1, "edges": 11157, "nodes_with_edges": 359},
+  {"theta_dbm": -80, "m": 5, "edges": 8173, "nodes_with_edges": 326, "max_degree": 145, "components": 1, "max_clique_size": 47},
+  {"theta_dbm": -80, "m": 10, "edges": 6675, "nodes_with_edges": 311}
+ ],
+ "families": [
+  {
+   "family": "uji-b0-n24",
+   "scope": "building 0",
+   "building": 0,
+   "floor": null,
+   "N": 24,
+   "fingerprints_in_scope": 5782,
+   "waps": ["WAP161", "WAP162", "WAP156", "WAP051", "WAP155", "WAP052", "WAP013", "WAP014", "WAP035", "WAP036", "WAP042", "WAP041", "WAP033", "WAP034", "WAP029", "WAP039", "WAP040", "WAP030", "WAP142", "WAP143", "WAP043", "WAP048", "WAP047", "WAP044"],
+   "graph": {
+    "nodes": 24,
+    "edges": 166,
+    "total_weight": 695,
+    "max_degree": 21,
+    "density": 0.601449,
+    "components": 1,
+    "isolated": 0,
+    "max_clique_size": 12,
+    "max_clique": [2, 4, 6, 7, 10, 11, 14, 15, 16, 17, 21, 22],
+    "clique_min_same_channel_pairs": 18
+   },
+   "round_robin": 202,
+   "greedy": 188,
+   "value": 180,
+   "lower_bound": 180,
+   "optimal": true,
+   "gap": 0,
+   "method": "russian-doll",
+   "found_by": "Russian-doll search, order 'greedy max weight to the prefix'",
+   "witness": [-1, 0, 0, 0, -1, -1, -1, -1, -1, 0, 1, 1, 1, 1, 1, 0, -1, 1, 1, 1, 0, 0, 0, -1],
+   "rds_attempts": [
+    {"order": "greedy max weight to the prefix", "status": "OPTIMAL", "value": 180, "suffix_bound": 180, "solved_from": 0, "nodes": 34542861}
+   ],
+   "rds_attempts_signature": [
+    [1, "OPTIMAL", 180, 180, 34542861]
+   ],
+   "cpsat": {
+    "status": "FEASIBLE",
+    "value": 180,
+    "bound": 100,
+    "seconds": 6.302833
+   },
+   "cpsat_signature": ["FEASIBLE", 180, 100],
+   "tabu": null,
+   "seconds": 0.43814
+  },
+  {
+   "family": "uji-b0-n30",
+   "scope": "building 0",
+   "building": 0,
+   "floor": null,
+   "N": 30,
+   "fingerprints_in_scope": 5782,
+   "waps": ["WAP161", "WAP162", "WAP156", "WAP051", "WAP155", "WAP052", "WAP013", "WAP014", "WAP035", "WAP036", "WAP042", "WAP041", "WAP033", "WAP034", "WAP029", "WAP039", "WAP040", "WAP030", "WAP142", "WAP143", "WAP043", "WAP048", "WAP047", "WAP044", "WAP224", "WAP225", "WAP253", "WAP081", "WAP080", "WAP076"],
+   "graph": {
+    "nodes": 30,
+    "edges": 256,
+    "total_weight": 1052,
+    "max_degree": 26,
+    "density": 0.588506,
+    "components": 1,
+    "isolated": 0,
+    "max_clique_size": 15,
+    "max_clique": [2, 4, 6, 7, 10, 11, 14, 15, 16, 17, 21, 25, 26, 27, 28],
+    "clique_min_same_channel_pairs": 30
+   },
+   "round_robin": 318,
+   "greedy": 294,
+   "value": 268,
+   "lower_bound": 268,
+   "optimal": true,
+   "gap": 0,
+   "method": "russian-doll",
+   "found_by": "Russian-doll search, order 'greedy max weight to the suffix'",
+   "witness": [-1, -1, 0, 0, 0, 0, 0, -1, 0, -1, -1, -1, 0, -1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, -1, -1, 1, 1, 1],
+   "rds_attempts": [
+    {"order": "greedy max weight to the prefix", "status": "FEASIBLE", "value": 271, "suffix_bound": 221, "solved_from": 2, "nodes": 600000001},
+    {"order": "greedy max weight to the suffix", "status": "OPTIMAL", "value": 268, "suffix_bound": 268, "solved_from": 0, "nodes": 99874873}
+   ],
+   "rds_attempts_signature": [
+    [1, "FEASIBLE", 271, 221, 600000001],
+    [2, "OPTIMAL", 268, 268, 99874873]
+   ],
+   "cpsat": {
+    "status": "FEASIBLE",
+    "value": 268,
+    "bound": 160,
+    "seconds": 6.448381
+   },
+   "cpsat_signature": ["FEASIBLE", 268, 160],
+   "tabu": null,
+   "seconds": 11.966547
+  },
+  {
+   "family": "uji-b0-n40",
+   "scope": "building 0",
+   "building": 0,
+   "floor": null,
+   "N": 40,
+   "fingerprints_in_scope": 5782,
+   "waps": ["WAP161", "WAP162", "WAP156", "WAP051", "WAP155", "WAP052", "WAP013", "WAP014", "WAP035", "WAP036", "WAP042", "WAP041", "WAP033", "WAP034", "WAP029", "WAP039", "WAP040", "WAP030", "WAP142", "WAP143", "WAP043", "WAP048", "WAP047", "WAP044", "WAP224", "WAP225", "WAP253", "WAP081", "WAP080", "WAP076", "WAP075", "WAP154", "WAP452", "WAP053", "WAP054", "WAP027", "WAP028", "WAP032", "WAP031", "WAP023"],
+   "graph": {
+    "nodes": 40,
+    "edges": 428,
+    "total_weight": 1767,
+    "max_degree": 32,
+    "density": 0.548718,
+    "components": 1,
+    "isolated": 0,
+    "max_clique_size": 18,
+    "max_clique": [2, 4, 6, 7, 10, 11, 14, 15, 16, 17, 25, 26, 27, 28, 31, 33, 34, 39],
+    "clique_min_same_channel_pairs": 45
+   },
+   "round_robin": 560,
+   "greedy": 508,
+   "value": 453,
+   "lower_bound": 342,
+   "optimal": false,
+   "gap": 111,
+   "method": "russian-doll+tabu+cp-sat",
+   "found_by": "tabu search",
+   "witness": [-1, -1, -1, 0, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, -1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 1, 1, 0],
+   "rds_attempts": [
+    {"order": "greedy max weight to the prefix", "status": "FEASIBLE", "value": 480, "suffix_bound": 240, "solved_from": 11, "nodes": 600000001},
+    {"order": "greedy max weight to the suffix", "status": "FEASIBLE", "value": 482, "suffix_bound": 242, "solved_from": 14, "nodes": 600000001},
+    {"order": "decreasing weighted degree", "status": "FEASIBLE", "value": 471, "suffix_bound": 176, "solved_from": 11, "nodes": 600000001}
+   ],
+   "rds_attempts_signature": [
+    [1, "FEASIBLE", 480, 240, 600000001],
+    [2, "FEASIBLE", 482, 242, 600000001],
+    [0, "FEASIBLE", 471, 176, 600000001]
+   ],
+   "cpsat": {
+    "status": "FEASIBLE",
+    "value": 453,
+    "bound": 195,
+    "seconds": 7.920793
+   },
+   "cpsat_signature": ["FEASIBLE", 453, 195],
+   "tabu": 453,
+   "seconds": 45.501598
+  },
+  {
+   "family": "uji-b0-n60",
+   "scope": "building 0",
+   "building": 0,
+   "floor": null,
+   "N": 60,
+   "fingerprints_in_scope": 5782,
+   "waps": ["WAP161", "WAP162", "WAP156", "WAP051", "WAP155", "WAP052", "WAP013", "WAP014", "WAP035", "WAP036", "WAP042", "WAP041", "WAP033", "WAP034", "WAP029", "WAP039", "WAP040", "WAP030", "WAP142", "WAP143", "WAP043", "WAP048", "WAP047", "WAP044", "WAP224", "WAP225", "WAP253", "WAP081", "WAP080", "WAP076", "WAP075", "WAP154", "WAP452", "WAP053", "WAP054", "WAP027", "WAP028", "WAP032", "WAP031", "WAP023", "WAP024", "WAP434", "WAP025", "WAP026", "WAP046", "WAP045", "WAP009", "WAP058", "WAP057", "WAP268", "WAP019", "WAP049", "WAP020", "WAP050", "WAP323", "WAP007", "WAP248", "WAP294", "WAP380", "WAP350"],
+   "graph": {
+    "nodes": 60,
+    "edges": 912,
+    "total_weight": 3327,
+    "max_degree": 48,
+    "density": 0.515254,
+    "components": 1,
+    "isolated": 0,
+    "max_clique_size": 21,
+    "max_clique": [2, 4, 6, 7, 10, 11, 14, 15, 16, 17, 25, 26, 27, 28, 39, 40, 42, 43, 49, 54, 57],
+    "clique_min_same_channel_pairs": 63
+   },
+   "round_robin": 1091,
+   "greedy": 975,
+   "value": 808,
+   "lower_bound": 617,
+   "optimal": false,
+   "gap": 191,
+   "method": "russian-doll+tabu+cp-sat",
+   "found_by": "tabu search",
+   "witness": [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, 0, 0, 0, 1, 0, 0, 1, 0, 1, -1, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 0, 1, 0],
+   "rds_attempts": [
+    {"order": "greedy max weight to the prefix", "status": "FEASIBLE", "value": 913, "suffix_bound": 276, "solved_from": 30, "nodes": 600000001},
+    {"order": "greedy max weight to the suffix", "status": "FEASIBLE", "value": 899, "suffix_bound": 355, "solved_from": 33, "nodes": 600000001},
+    {"order": "decreasing weighted degree", "status": "FEASIBLE", "value": 923, "suffix_bound": 82, "solved_from": 29, "nodes": 600000001}
+   ],
+   "rds_attempts_signature": [
+    [1, "FEASIBLE", 913, 276, 600000001],
+    [2, "FEASIBLE", 899, 355, 600000001],
+    [0, "FEASIBLE", 923, 82, 600000001]
+   ],
+   "cpsat": {
+    "status": "FEASIBLE",
+    "value": 808,
+    "bound": 235,
+    "seconds": 7.668901
+   },
+   "cpsat_signature": ["FEASIBLE", 808, 235],
+   "tabu": 808,
+   "seconds": 60.767044
+  },
+  {
+   "family": "uji-b1-n24",
+   "scope": "building 1",
+   "building": 1,
+   "floor": null,
+   "N": 24,
+   "fingerprints_in_scope": 5245,
+   "waps": ["WAP113", "WAP114", "WAP140", "WAP141", "WAP115", "WAP116", "WAP123", "WAP124", "WAP284", "WAP107", "WAP103", "WAP104", "WAP108", "WAP179", "WAP178", "WAP295", "WAP351", "WAP119", "WAP101", "WAP340", "WAP176", "WAP278", "WAP102", "WAP177"],
+   "graph": {
+    "nodes": 24,
+    "edges": 142,
+    "total_weight": 524,
+    "max_degree": 18,
+    "density": 0.514493,
+    "components": 1,
+    "isolated": 0,
+    "max_clique_size": 14,
+    "max_clique": [0, 1, 2, 3, 4, 5, 8, 9, 12, 15, 16, 18, 19, 22],
+    "clique_min_same_channel_pairs": 26
+   },
+   "round_robin": 151,
+   "greedy": 138,
+   "value": 117,
+   "lower_bound": 117,
+   "optimal": true,
+   "gap": 0,
+   "method": "russian-doll",
+   "found_by": "Russian-doll search, order 'greedy max weight to the prefix'",
+   "witness": [-1, -1, 0, 1, 1, -1, 0, -1, -1, 1, 1, 0, 1, -1, 0, -1, 1, 1, 0, -1, 0, 0, 0, 0],
+   "rds_attempts": [
+    {"order": "greedy max weight to the prefix", "status": "OPTIMAL", "value": 117, "suffix_bound": 117, "solved_from": 0, "nodes": 144112}
+   ],
+   "rds_attempts_signature": [
+    [1, "OPTIMAL", 117, 117, 144112]
+   ],
+   "cpsat": {
+    "status": "FEASIBLE",
+    "value": 117,
+    "bound": 71,
+    "seconds": 4.894743
+   },
+   "cpsat_signature": ["FEASIBLE", 117, 71],
+   "tabu": null,
+   "seconds": 0.006881
+  },
+  {
+   "family": "uji-b1-n30",
+   "scope": "building 1",
+   "building": 1,
+   "floor": null,
+   "N": 30,
+   "fingerprints_in_scope": 5245,
+   "waps": ["WAP113", "WAP114", "WAP140", "WAP141", "WAP115", "WAP116", "WAP123", "WAP124", "WAP284", "WAP107", "WAP103", "WAP104", "WAP108", "WAP179", "WAP178", "WAP295", "WAP351", "WAP119", "WAP101", "WAP340", "WAP176", "WAP278", "WAP102", "WAP177", "WAP105", "WAP274", "WAP181", "WAP120", "WAP180", "WAP261"],
+   "graph": {
+    "nodes": 30,
+    "edges": 197,
+    "total_weight": 733,
+    "max_degree": 22,
+    "density": 0.452874,
+    "components": 1,
+    "isolated": 0,
+    "max_clique_size": 14,
+    "max_clique": [2, 3, 4, 5, 8, 9, 12, 15, 16, 18, 19, 21, 22, 25],
+    "clique_min_same_channel_pairs": 26
+   },
+   "round_robin": 206,
+   "greedy": 193,
+   "value": 169,
+   "lower_bound": 169,
+   "optimal": true,
+   "gap": 0,
+   "method": "russian-doll",
+   "found_by": "Russian-doll search, order 'greedy max weight to the prefix'",
+   "witness": [-1, -1, 0, 0, 1, 1, 1, 0, -1, 1, 1, -1, 1, 0, -1, -1, 1, 1, 0, -1, 0, -1, 0, 0, 0, 0, 0, -1, -1, 1],
+   "rds_attempts": [
+    {"order": "greedy max weight to the prefix", "status": "OPTIMAL", "value": 169, "suffix_bound": 169, "solved_from": 0, "nodes": 3020779}
+   ],
+   "rds_attempts_signature": [
+    [1, "OPTIMAL", 169, 169, 3020779]
+   ],
+   "cpsat": {
+    "status": "FEASIBLE",
+    "value": 169,
+    "bound": 75,
+    "seconds": 5.992459
+   },
+   "cpsat_signature": ["FEASIBLE", 169, 75],
+   "tabu": null,
+   "seconds": 0.106125
+  },
+  {
+   "family": "uji-b1-n40",
+   "scope": "building 1",
+   "building": 1,
+   "floor": null,
+   "N": 40,
+   "fingerprints_in_scope": 5245,
+   "waps": ["WAP113", "WAP114", "WAP140", "WAP141", "WAP115", "WAP116", "WAP123", "WAP124", "WAP284", "WAP107", "WAP103", "WAP104", "WAP108", "WAP179", "WAP178", "WAP295", "WAP351", "WAP119", "WAP101", "WAP340", "WAP176", "WAP278", "WAP102", "WAP177", "WAP105", "WAP274", "WAP181", "WAP120", "WAP180", "WAP261", "WAP405", "WAP334", "WAP106", "WAP329", "WAP396", "WAP189", "WAP188", "WAP258", "WAP316", "WAP313"],
+   "graph": {
+    "nodes": 40,
+    "edges": 344,
+    "total_weight": 1280,
+    "max_degree": 28,
+    "density": 0.441026,
+    "components": 1,
+    "isolated": 0,
+    "max_clique_size": 17,
+    "max_clique": [2, 3, 8, 9, 12, 15, 16, 18, 19, 21, 22, 25, 29, 30, 31, 34, 38],
+    "clique_min_same_channel_pairs": 40
+   },
+   "round_robin": 386,
+   "greedy": 339,
+   "value": 307,
+   "lower_bound": 307,
+   "optimal": true,
+   "gap": 0,
+   "method": "russian-doll",
+   "found_by": "Russian-doll search, order 'greedy max weight to the prefix'",
+   "witness": [-1, -1, 0, 0, 1, 1, 1, -1, -1, 1, -1, 1, 1, 0, 0, -1, 1, -1, 0, -1, 0, -1, 0, 0, 1, 0, 0, 0, -1, 1, -1, 1, 0, 1, -1, 1, -1, 0, 0, 0],
+   "rds_attempts": [
+    {"order": "greedy max weight to the prefix", "status": "OPTIMAL", "value": 307, "suffix_bound": 307, "solved_from": 0, "nodes": 35482832}
+   ],
+   "rds_attempts_signature": [
+    [1, "OPTIMAL", 307, 307, 35482832]
+   ],
+   "cpsat": {
+    "status": "FEASIBLE",
+    "value": 307,
+    "bound": 125,
+    "seconds": 6.876939
+   },
+   "cpsat_signature": ["FEASIBLE", 307, 125],
+   "tabu": null,
+   "seconds": 1.31298
+  },
+  {
+   "family": "uji-b1-n60",
+   "scope": "building 1",
+   "building": 1,
+   "floor": null,
+   "N": 60,
+   "fingerprints_in_scope": 5245,
+   "waps": ["WAP113", "WAP114", "WAP140", "WAP141", "WAP115", "WAP116", "WAP123", "WAP124", "WAP284", "WAP107", "WAP103", "WAP104", "WAP108", "WAP179", "WAP178", "WAP295", "WAP351", "WAP119", "WAP101", "WAP340", "WAP176", "WAP278", "WAP102", "WAP177", "WAP105", "WAP274", "WAP181", "WAP120", "WAP180", "WAP261", "WAP405", "WAP334", "WAP106", "WAP329", "WAP396", "WAP189", "WAP188", "WAP258", "WAP316", "WAP313", "WAP172", "WAP288", "WAP259", "WAP369", "WAP386", "WAP260", "WAP173", "WAP372", "WAP262", "WAP390", "WAP344", "WAP111", "WAP315", "WAP263", "WAP314", "WAP090", "WAP112", "WAP371", "WAP317", "WAP282"],
+   "graph": {
+    "nodes": 60,
+    "edges": 828,
+    "total_weight": 3410,
+    "max_degree": 45,
+    "density": 0.467797,
+    "components": 1,
+    "isolated": 0,
+    "max_clique_size": 33,
+    "max_clique": [8, 15, 16, 19, 21, 25, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 41, 42, 43, 44, 45, 47, 48, 49, 50, 51, 52, 53, 54, 56, 57, 58, 59],
+    "clique_min_same_channel_pairs": 165
+   },
+   "round_robin": 1066,
+   "greedy": 1002,
+   "value": 928,
+   "lower_bound": 511,
+   "optimal": false,
+   "gap": 417,
+   "method": "russian-doll+tabu+cp-sat",
+   "found_by": "tabu search",
+   "witness": [-1, -1, 0, 0, 1, 1, 1, 0, -1, 1, -1, -1, 1, 0, 0, -1, -1, 1, 0, -1, 0, -1, 0, 0, 0, -1, 0, -1, -1, 1, -1, -1, 0, 1, -1, -1, -1, 0, 1, 0, 1, 0, -1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 1, -1, 1, 0, 0, 1],
+   "rds_attempts": [
+    {"order": "greedy max weight to the prefix", "status": "FEASIBLE", "value": 993, "suffix_bound": 298, "solved_from": 16, "nodes": 600000001},
+    {"order": "greedy max weight to the suffix", "status": "FEASIBLE", "value": 1023, "suffix_bound": 315, "solved_from": 39, "nodes": 600000001},
+    {"order": "decreasing weighted degree", "status": "FEASIBLE", "value": 1002, "suffix_bound": 232, "solved_from": 19, "nodes": 600000001}
+   ],
+   "rds_attempts_signature": [
+    [1, "FEASIBLE", 993, 298, 600000001],
+    [2, "FEASIBLE", 1023, 315, 600000001],
+    [0, "FEASIBLE", 1002, 232, 600000001]
+   ],
+   "cpsat": {
+    "status": "FEASIBLE",
+    "value": 928,
+    "bound": 255,
+    "seconds": 12.328415
+   },
+   "cpsat_signature": ["FEASIBLE", 928, 255],
+   "tabu": 928,
+   "seconds": 64.471961
+  },
+  {
+   "family": "uji-b2-n24",
+   "scope": "building 2",
+   "building": 2,
+   "floor": null,
+   "N": 24,
+   "fingerprints_in_scope": 9384,
+   "waps": ["WAP496", "WAP502", "WAP501", "WAP517", "WAP495", "WAP516", "WAP131", "WAP132", "WAP117", "WAP118", "WAP011", "WAP012", "WAP121", "WAP122", "WAP489", "WAP083", "WAP098", "WAP127", "WAP204", "WAP203", "WAP082", "WAP099", "WAP065", "WAP066"],
+   "graph": {
+    "nodes": 24,
+    "edges": 239,
+    "total_weight": 977,
+    "max_degree": 23,
+    "density": 0.865942,
+    "components": 1,
+    "isolated": 0,
+    "max_clique_size": 16,
+    "max_clique": [0, 1, 2, 3, 4, 5, 7, 8, 9, 12, 13, 14, 15, 16, 20, 21],
+    "clique_min_same_channel_pairs": 35
+   },
+   "round_robin": 292,
+   "greedy": 266,
+   "value": 238,
+   "lower_bound": 238,
+   "optimal": true,
+   "gap": 0,
+   "method": "russian-doll",
+   "found_by": "Russian-doll search, order 'greedy max weight to the prefix'",
+   "witness": [-1, -1, 0, -1, 0, 0, 0, 0, 1, 1, 0, 1, -1, -1, -1, 1, 0, -1, 1, 1, 1, 1, 0, 0],
+   "rds_attempts": [
+    {"order": "greedy max weight to the prefix", "status": "OPTIMAL", "value": 238, "suffix_bound": 238, "solved_from": 0, "nodes": 5180388}
+   ],
+   "rds_attempts_signature": [
+    [1, "OPTIMAL", 238, 238, 5180388]
+   ],
+   "cpsat": {
+    "status": "FEASIBLE",
+    "value": 238,
+    "bound": 85,
+    "seconds": 6.25165
+   },
+   "cpsat_signature": ["FEASIBLE", 238, 85],
+   "tabu": null,
+   "seconds": 0.141345
+  },
+  {
+   "family": "uji-b2-n30",
+   "scope": "building 2",
+   "building": 2,
+   "floor": null,
+   "N": 30,
+   "fingerprints_in_scope": 9384,
+   "waps": ["WAP496", "WAP502", "WAP501", "WAP517", "WAP495", "WAP516", "WAP131", "WAP132", "WAP117", "WAP118", "WAP011", "WAP012", "WAP121", "WAP122", "WAP489", "WAP083", "WAP098", "WAP127", "WAP204", "WAP203", "WAP082", "WAP099", "WAP065", "WAP066", "WAP128", "WAP097", "WAP096", "WAP077", "WAP478", "WAP078"],
+   "graph": {
+    "nodes": 30,
+    "edges": 365,
+    "total_weight": 1499,
+    "max_degree": 29,
+    "density": 0.83908,
+    "components": 1,
+    "isolated": 0,
+    "max_clique_size": 18,
+    "max_clique": [0, 1, 2, 3, 4, 5, 8, 9, 12, 13, 14, 16, 20, 21, 25, 26, 27, 29],
+    "clique_min_same_channel_pairs": 45
+   },
+   "round_robin": 460,
+   "greedy": 410,
+   "value": 369,
+   "lower_bound": 369,
+   "optimal": true,
+   "gap": 0,
+   "method": "russian-doll",
+   "found_by": "Russian-doll search, order 'greedy max weight to the prefix'",
+   "witness": [-1, -1, 0, -1, 0, 0, 0, 0, -1, 1, -1, -1, 1, 1, -1, 1, -1, 1, 1, 1, 0, -1, 0, 0, 1, 0, 0, 1, 0, 1],
+   "rds_attempts": [
+    {"order": "greedy max weight to the prefix", "status": "OPTIMAL", "value": 369, "suffix_bound": 369, "solved_from": 0, "nodes": 164516045}
+   ],
+   "rds_attempts_signature": [
+    [1, "OPTIMAL", 369, 369, 164516045]
+   ],
+   "cpsat": {
+    "status": "FEASIBLE",
+    "value": 369,
+    "bound": 125,
+    "seconds": 7.525693
+   },
+   "cpsat_signature": ["FEASIBLE", 369, 125],
+   "tabu": null,
+   "seconds": 4.524343
+  },
+  {
+   "family": "uji-b2-n40",
+   "scope": "building 2",
+   "building": 2,
+   "floor": null,
+   "N": 40,
+   "fingerprints_in_scope": 9384,
+   "waps": ["WAP496", "WAP502", "WAP501", "WAP517", "WAP495", "WAP516", "WAP131", "WAP132", "WAP117", "WAP118", "WAP011", "WAP012", "WAP121", "WAP122", "WAP489", "WAP083", "WAP098", "WAP127", "WAP204", "WAP203", "WAP082", "WAP099", "WAP065", "WAP066", "WAP128", "WAP097", "WAP096", "WAP077", "WAP478", "WAP078", "WAP062", "WAP087", "WAP073", "WAP070", "WAP074", "WAP061", "WAP069", "WAP139", "WAP145", "WAP085"],
+   "graph": {
+    "nodes": 40,
+    "edges": 649,
+    "total_weight": 2555,
+    "max_degree": 39,
+    "density": 0.832051,
+    "components": 1,
+    "isolated": 0,
+    "max_clique_size": 25,
+    "max_clique": [0, 1, 2, 3, 4, 5, 8, 9, 12, 13, 14, 16, 20, 21, 25, 26, 27, 29, 30, 31, 32, 33, 34, 35, 36],
+    "clique_min_same_channel_pairs": 92
+   },
+   "round_robin": 793,
+   "greedy": 732,
+   "value": 656,
+   "lower_bound": 426,
+   "optimal": false,
+   "gap": 230,
+   "method": "russian-doll+tabu+cp-sat",
+   "found_by": "tabu search",
+   "witness": [-1, -1, 0, -1, 0, 0, 1, 1, -1, -1, 0, 0, 1, 1, 0, 1, 0, 1, -1, -1, 1, 0, 0, 0, 1, 1, 1, -1, 0, 1, -1, 0, 1, 0, 1, -1, 0, 1, -1, -1],
+   "rds_attempts": [
+    {"order": "greedy max weight to the prefix", "status": "FEASIBLE", "value": 676, "suffix_bound": 388, "solved_from": 6, "nodes": 600000001},
+    {"order": "greedy max weight to the suffix", "status": "FEASIBLE", "value": 715, "suffix_bound": 347, "solved_from": 16, "nodes": 600000001},
+    {"order": "decreasing weighted degree", "status": "FEASIBLE", "value": 677, "suffix_bound": 326, "solved_from": 8, "nodes": 600000001}
+   ],
+   "rds_attempts_signature": [
+    [1, "FEASIBLE", 676, 388, 600000001],
+    [2, "FEASIBLE", 715, 347, 600000001],
+    [0, "FEASIBLE", 677, 326, 600000001]
+   ],
+   "cpsat": {
+    "status": "FEASIBLE",
+    "value": 656,
+    "bound": 165,
+    "seconds": 9.949672
+   },
+   "cpsat_signature": ["FEASIBLE", 656, 165],
+   "tabu": 656,
+   "seconds": 58.722492
+  },
+  {
+   "family": "uji-b2-n60",
+   "scope": "building 2",
+   "building": 2,
+   "floor": null,
+   "N": 60,
+   "fingerprints_in_scope": 9384,
+   "waps": ["WAP496", "WAP502", "WAP501", "WAP517", "WAP495", "WAP516", "WAP131", "WAP132", "WAP117", "WAP118", "WAP011", "WAP012", "WAP121", "WAP122", "WAP489", "WAP083", "WAP098", "WAP127", "WAP204", "WAP203", "WAP082", "WAP099", "WAP065", "WAP066", "WAP128", "WAP097", "WAP096", "WAP077", "WAP478", "WAP078", "WAP062", "WAP087", "WAP073", "WAP070", "WAP074", "WAP061", "WAP069", "WAP139", "WAP145", "WAP085", "WAP138", "WAP084", "WAP144", "WAP277", "WAP389", "WAP067", "WAP332", "WAP068", "WAP503", "WAP486", "WAP511", "WAP064", "WAP063", "WAP060", "WAP059", "WAP481", "WAP249", "WAP483", "WAP279", "WAP335"],
+   "graph": {
+    "nodes": 60,
+    "edges": 1169,
+    "total_weight": 4245,
+    "max_degree": 59,
+    "density": 0.660452,
+    "components": 1,
+    "isolated": 0,
+    "max_clique_size": 27,
+    "max_clique": [0, 1, 2, 3, 4, 5, 8, 9, 12, 13, 14, 16, 21, 25, 26, 27, 29, 30, 31, 32, 33, 34, 35, 36, 43, 44, 46],
+    "clique_min_same_channel_pairs": 108
+   },
+   "round_robin": 1327,
+   "greedy": 1228,
+   "value": 1090,
+   "lower_bound": 570,
+   "optimal": false,
+   "gap": 520,
+   "method": "russian-doll+tabu+cp-sat",
+   "found_by": "tabu search",
+   "witness": [-1, -1, 0, -1, 0, 0, 1, 1, -1, -1, 0, 0, -1, -1, 0, 1, 0, -1, -1, -1, 1, 0, 0, 0, -1, 1, 1, -1, 1, -1, 1, -1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 0, 1, -1, 1, -1, 0, 1, 1, -1, 0, 0, 1, 1, 1, 0, -1, 0],
+   "rds_attempts": [
+    {"order": "greedy max weight to the prefix", "status": "FEASIBLE", "value": 1189, "suffix_bound": 215, "solved_from": 28, "nodes": 600000001},
+    {"order": "greedy max weight to the suffix", "status": "FEASIBLE", "value": 1178, "suffix_bound": 347, "solved_from": 36, "nodes": 600000001},
+    {"order": "decreasing weighted degree", "status": "FEASIBLE", "value": 1187, "suffix_bound": 132, "solved_from": 29, "nodes": 600000001}
+   ],
+   "rds_attempts_signature": [
+    [1, "FEASIBLE", 1189, 215, 600000001],
+    [2, "FEASIBLE", 1178, 347, 600000001],
+    [0, "FEASIBLE", 1187, 132, 600000001]
+   ],
+   "cpsat": {
+    "status": "FEASIBLE",
+    "value": 1090,
+    "bound": 280,
+    "seconds": 8.188736
+   },
+   "cpsat_signature": ["FEASIBLE", 1090, 280],
+   "tabu": 1090,
+   "seconds": 63.572802
+  },
+  {
+   "family": "uji-b0f0-n24",
+   "scope": "building 0, floor 0",
+   "building": 0,
+   "floor": 0,
+   "N": 24,
+   "fingerprints_in_scope": 1135,
+   "waps": ["WAP080", "WAP081", "WAP075", "WAP076", "WAP053", "WAP054", "WAP162", "WAP161", "WAP156", "WAP155", "WAP434", "WAP057", "WAP058", "WAP039", "WAP034", "WAP033", "WAP040", "WAP224", "WAP007", "WAP051", "WAP052", "WAP225", "WAP253", "WAP014"],
+   "graph": {
+    "nodes": 24,
+    "edges": 144,
+    "total_weight": 635,
+    "max_degree": 15,
+    "density": 0.521739,
+    "components": 1,
+    "isolated": 0,
+    "max_clique_size": 12,
+    "max_clique": [0, 1, 4, 5, 8, 9, 13, 16, 18, 21, 22, 23],
+    "clique_min_same_channel_pairs": 18
+   },
+   "round_robin": 196,
+   "greedy": 170,
+   "value": 157,
+   "lower_bound": 157,
+   "optimal": true,
+   "gap": 0,
+   "method": "russian-doll",
+   "found_by": "Russian-doll search, order 'greedy max weight to the prefix'",
+   "witness": [-1, -1, 0, 0, -1, -1, 0, 1, 0, 0, 1, -1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, 0, 0],
+   "rds_attempts": [
+    {"order": "greedy max weight to the prefix", "status": "OPTIMAL", "value": 157, "suffix_bound": 157, "solved_from": 0, "nodes": 100383}
+   ],
+   "rds_attempts_signature": [
+    [1, "OPTIMAL", 157, 157, 100383]
+   ],
+   "cpsat": {
+    "status": "FEASIBLE",
+    "value": 157,
+    "bound": 85,
+    "seconds": 5.072673
+   },
+   "cpsat_signature": ["FEASIBLE", 157, 85],
+   "tabu": null,
+   "seconds": 0.003098
+  },
+  {
+   "family": "uji-b0f1-n24",
+   "scope": "building 0, floor 1",
+   "building": 0,
+   "floor": 1,
+   "N": 24,
+   "fingerprints_in_scope": 1564,
+   "waps": ["WAP161", "WAP162", "WAP155", "WAP156", "WAP033", "WAP034", "WAP039", "WAP040", "WAP253", "WAP225", "WAP224", "WAP452", "WAP035", "WAP036", "WAP027", "WAP028", "WAP042", "WAP041", "WAP023", "WAP024", "WAP081", "WAP076", "WAP080", "WAP075"],
+   "graph": {
+    "nodes": 24,
+    "edges": 144,
+    "total_weight": 651,
+    "max_degree": 17,
+    "density": 0.521739,
+    "components": 1,
+    "isolated": 0,
+    "max_clique_size": 12,
+    "max_clique": [0, 1, 4, 5, 10, 11, 12, 13, 14, 15, 21, 23],
+    "clique_min_same_channel_pairs": 18
+   },
+   "round_robin": 179,
+   "greedy": 178,
+   "value": 161,
+   "lower_bound": 161,
+   "optimal": true,
+   "gap": 0,
+   "method": "russian-doll",
+   "found_by": "Russian-doll search, order 'greedy max weight to the prefix'",
+   "witness": [-1, -1, -1, 0, -1, -1, -1, 0, -1, 0, 1, 1, 0, 0, 1, 1, 0, -1, 1, 1, 1, 0, 1, 0],
+   "rds_attempts": [
+    {"order": "greedy max weight to the prefix", "status": "OPTIMAL", "value": 161, "suffix_bound": 161, "solved_from": 0, "nodes": 705095}
+   ],
+   "rds_attempts_signature": [
+    [1, "OPTIMAL", 161, 161, 705095]
+   ],
+   "cpsat": {
+    "status": "FEASIBLE",
+    "value": 161,
+    "bound": 115,
+    "seconds": 5.057552
+   },
+   "cpsat_signature": ["FEASIBLE", 161, 115],
+   "tabu": null,
+   "seconds": 0.011121
+  },
+  {
+   "family": "uji-b0f2-n24",
+   "scope": "building 0, floor 2",
+   "building": 0,
+   "floor": 2,
+   "N": 24,
+   "fingerprints_in_scope": 1608,
+   "waps": ["WAP035", "WAP041", "WAP042", "WAP036", "WAP029", "WAP030", "WAP154", "WAP161", "WAP162", "WAP051", "WAP013", "WAP052", "WAP014", "WAP156", "WAP034", "WAP155", "WAP033", "WAP043", "WAP044", "WAP039", "WAP040", "WAP031", "WAP032", "WAP142"],
+   "graph": {
+    "nodes": 24,
+    "edges": 158,
+    "total_weight": 688,
+    "max_degree": 23,
+    "density": 0.572464,
+    "components": 1,
+    "isolated": 0,
+    "max_clique_size": 13,
+    "max_clique": [0, 3, 7, 8, 9, 11, 14, 16, 17, 18, 21, 22, 23],
+    "clique_min_same_channel_pairs": 22
+   },
+   "round_robin": 202,
+   "greedy": 187,
+   "value": 180,
+   "lower_bound": 180,
+   "optimal": true,
+   "gap": 0,
+   "method": "russian-doll",
+   "found_by": "Russian-doll search, order 'greedy max weight to the prefix'",
+   "witness": [-1, 0, 0, -1, 0, 0, -1, 1, -1, -1, 1, 1, 1, -1, 0, 1, 0, 1, 1, -1, -1, 0, 0, 0],
+   "rds_attempts": [
+    {"order": "greedy max weight to the prefix", "status": "OPTIMAL", "value": 180, "suffix_bound": 180, "solved_from": 0, "nodes": 54405105}
+   ],
+   "rds_attempts_signature": [
+    [1, "OPTIMAL", 180, 180, 54405105]
+   ],
+   "cpsat": {
+    "status": "FEASIBLE",
+    "value": 180,
+    "bound": 70,
+    "seconds": 5.997781
+   },
+   "cpsat_signature": ["FEASIBLE", 180, 70],
+   "tabu": null,
+   "seconds": 0.690732
+  },
+  {
+   "family": "uji-b0f3-n24",
+   "scope": "building 0, floor 3",
+   "building": 0,
+   "floor": 3,
+   "N": 24,
+   "fingerprints_in_scope": 1475,
+   "waps": ["WAP051", "WAP052", "WAP013", "WAP014", "WAP047", "WAP048", "WAP142", "WAP143", "WAP043", "WAP044", "WAP029", "WAP030", "WAP035", "WAP036", "WAP041", "WAP042", "WAP046", "WAP045", "WAP049", "WAP050", "WAP161", "WAP156", "WAP155", "WAP154"],
+   "graph": {
+    "nodes": 24,
+    "edges": 174,
+    "total_weight": 667,
+    "max_degree": 21,
+    "density": 0.630435,
+    "components": 1,
+    "isolated": 0,
+    "max_clique_size": 13,
+    "max_clique": [2, 3, 4, 5, 10, 11, 14, 15, 16, 17, 21, 22, 23],
+    "clique_min_same_channel_pairs": 22
+   },
+   "round_robin": 199,
+   "greedy": 181,
+   "value": 156,
+   "lower_bound": 156,
+   "optimal": true,
+   "gap": 0,
+   "method": "russian-doll",
+   "found_by": "Russian-doll search, order 'greedy max weight to the prefix'",
+   "witness": [-1, 0, 0, 0, -1, -1, -1, 0, -1, 0, -1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1, 0, 1],
+   "rds_attempts": [
+    {"order": "greedy max weight to the prefix", "status": "OPTIMAL", "value": 156, "suffix_bound": 156, "solved_from": 0, "nodes": 84025}
+   ],
+   "rds_attempts_signature": [
+    [1, "OPTIMAL", 156, 156, 84025]
+   ],
+   "cpsat": {
+    "status": "FEASIBLE",
+    "value": 156,
+    "bound": 85,
+    "seconds": 4.992291
+   },
+   "cpsat_signature": ["FEASIBLE", 156, 85],
+   "tabu": null,
+   "seconds": 0.003361
+  },
+  {
+   "family": "uji-b1f0-n24",
+   "scope": "building 1, floor 0",
+   "building": 1,
+   "floor": 0,
+   "N": 24,
+   "fingerprints_in_scope": 1363,
+   "waps": ["WAP141", "WAP140", "WAP284", "WAP351", "WAP295", "WAP340", "WAP278", "WAP405", "WAP396", "WAP334", "WAP261", "WAP102", "WAP274", "WAP101", "WAP316", "WAP329", "WAP372", "WAP390", "WAP260", "WAP288", "WAP259", "WAP314", "WAP315", "WAP313"],
+   "graph": {
+    "nodes": 24,
+    "edges": 259,
+    "total_weight": 1185,
+    "max_degree": 23,
+    "density": 0.938406,
+    "components": 1,
+    "isolated": 0,
+    "max_clique_size": 20,
+    "max_clique": [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23],
+    "clique_min_same_channel_pairs": 57
+   },
+   "round_robin": 356,
+   "greedy": 355,
+   "value": 320,
+   "lower_bound": 320,
+   "optimal": true,
+   "gap": 0,
+   "method": "russian-doll",
+   "found_by": "Russian-doll search, order 'greedy max weight to the prefix'",
+   "witness": [-1, 0, 1, 1, 1, 1, 0, 1, 1, 0, 1, -1, 0, -1, -1, 0, -1, -1, -1, 0, 0, 0, -1, -1],
+   "rds_attempts": [
+    {"order": "greedy max weight to the prefix", "status": "OPTIMAL", "value": 320, "suffix_bound": 320, "solved_from": 0, "nodes": 125298507}
+   ],
+   "rds_attempts_signature": [
+    [1, "OPTIMAL", 320, 320, 125298507]
+   ],
+   "cpsat": {
+    "status": "FEASIBLE",
+    "value": 320,
+    "bound": 150,
+    "seconds": 6.726533
+   },
+   "cpsat_signature": ["FEASIBLE", 320, 150],
+   "tabu": null,
+   "seconds": 2.125554
+  },
+  {
+   "family": "uji-b1f1-n24",
+   "scope": "building 1, floor 1",
+   "building": 1,
+   "floor": 1,
+   "N": 24,
+   "fingerprints_in_scope": 1409,
+   "waps": ["WAP104", "WAP103", "WAP119", "WAP105", "WAP123", "WAP124", "WAP106", "WAP120", "WAP107", "WAP108", "WAP111", "WAP112", "WAP189", "WAP188", "WAP146", "WAP113", "WAP147", "WAP149", "WAP114", "WAP148", "WAP088", "WAP089", "WAP166", "WAP179"],
+   "graph": {
+    "nodes": 24,
+    "edges": 110,
+    "total_weight": 375,
+    "max_degree": 16,
+    "density": 0.398551,
+    "components": 1,
+    "isolated": 0,
+    "max_clique_size": 10,
+    "max_clique": [2, 4, 5, 12, 13, 17, 19, 20, 21, 23],
+    "clique_min_same_channel_pairs": 12
+   },
+   "round_robin": 114,
+   "greedy": 86,
+   "value": 79,
+   "lower_bound": 79,
+   "optimal": true,
+   "gap": 0,
+   "method": "russian-doll",
+   "found_by": "Russian-doll search, order 'greedy max weight to the prefix'",
+   "witness": [-1, 0, 0, -1, 0, 1, 1, 1, 1, -1, 0, 0, 1, -1, 1, 0, -1, -1, 0, 1, 1, -1, -1, 0],
+   "rds_attempts": [
+    {"order": "greedy max weight to the prefix", "status": "OPTIMAL", "value": 79, "suffix_bound": 79, "solved_from": 0, "nodes": 10711}
+   ],
+   "rds_attempts_signature": [
+    [1, "OPTIMAL", 79, 79, 10711]
+   ],
+   "cpsat": {
+    "status": "FEASIBLE",
+    "value": 79,
+    "bound": 75,
+    "seconds": 5.514995
+   },
+   "cpsat_signature": ["FEASIBLE", 79, 75],
+   "tabu": null,
+   "seconds": 0.001669
+  },
+  {
+   "family": "uji-b1f2-n24",
+   "scope": "building 1, floor 2",
+   "building": 1,
+   "floor": 2,
+   "N": 24,
+   "fingerprints_in_scope": 1483,
+   "waps": ["WAP113", "WAP114", "WAP115", "WAP116", "WAP178", "WAP179", "WAP173", "WAP172", "WAP090", "WAP091", "WAP174", "WAP175", "WAP188", "WAP189", "WAP176", "WAP108", "WAP177", "WAP107", "WAP166", "WAP167", "WAP181", "WAP180", "WAP186", "WAP222"],
+   "graph": {
+    "nodes": 24,
+    "edges": 112,
+    "total_weight": 408,
+    "max_degree": 17,
+    "density": 0.405797,
+    "components": 1,
+    "isolated": 0,
+    "max_clique_size": 10,
+    "max_clique": [0, 1, 2, 3, 14, 15, 16, 17, 20, 21],
+    "clique_min_same_channel_pairs": 12
+   },
+   "round_robin": 117,
+   "greedy": 98,
+   "value": 86,
+   "lower_bound": 86,
+   "optimal": true,
+   "gap": 0,
+   "method": "russian-doll",
+   "found_by": "Russian-doll search, order 'greedy max weight to the prefix'",
+   "witness": [-1, -1, 0, 0, -1, -1, -1, 0, 1, 0, 1, -1, 0, 0, -1, 1, 0, 0, 0, 1, 1, 1, 1, 1],
+   "rds_attempts": [
+    {"order": "greedy max weight to the prefix", "status": "OPTIMAL", "value": 86, "suffix_bound": 86, "solved_from": 0, "nodes": 14392}
+   ],
+   "rds_attempts_signature": [
+    [1, "OPTIMAL", 86, 86, 14392]
+   ],
+   "cpsat": {
+    "status": "OPTIMAL",
+    "value": 86,
+    "bound": 86,
+    "seconds": 2.552029
+   },
+   "cpsat_signature": ["OPTIMAL", 86, 86],
+   "tabu": null,
+   "seconds": 0.002361
+  },
+  {
+   "family": "uji-b1f3-n24",
+   "scope": "building 1, floor 3",
+   "building": 1,
+   "floor": 3,
+   "N": 24,
+   "fingerprints_in_scope": 990,
+   "waps": ["WAP176", "WAP177", "WAP180", "WAP181", "WAP191", "WAP192", "WAP168", "WAP169", "WAP113", "WAP114", "WAP164", "WAP165", "WAP184", "WAP185", "WAP182", "WAP186", "WAP187", "WAP183", "WAP189", "WAP188", "WAP090", "WAP116", "WAP171", "WAP170"],
+   "graph": {
+    "nodes": 24,
+    "edges": 77,
+    "total_weight": 325,
+    "max_degree": 11,
+    "density": 0.278986,
+    "components": 2,
+    "isolated": 0,
+    "max_clique_size": 8,
+    "max_clique": [0, 1, 2, 3, 8, 9, 10, 11],
+    "clique_min_same_channel_pairs": 7
+   },
+   "round_robin": 90,
+   "greedy": 71,
+   "value": 66,
+   "lower_bound": 66,
+   "optimal": true,
+   "gap": 0,
+   "method": "russian-doll",
+   "found_by": "Russian-doll search, order 'greedy max weight to the prefix'",
+   "witness": [-1, 0, -1, 1, 1, 0, 0, -1, 1, 1, 0, 0, -1, 1, 1, 1, -1, -1, 1, -1, 1, 0, 0, 0],
+   "rds_attempts": [
+    {"order": "greedy max weight to the prefix", "status": "OPTIMAL", "value": 66, "suffix_bound": 66, "solved_from": 0, "nodes": 19778}
+   ],
+   "rds_attempts_signature": [
+    [1, "OPTIMAL", 66, 66, 19778]
+   ],
+   "cpsat": {
+    "status": "OPTIMAL",
+    "value": 66,
+    "bound": 66,
+    "seconds": 1.744538
+   },
+   "cpsat_signature": ["OPTIMAL", 66, 66],
+   "tabu": null,
+   "seconds": 0.001864
+  },
+  {
+   "family": "uji-b2f0-n24",
+   "scope": "building 2, floor 0",
+   "building": 2,
+   "floor": 0,
+   "N": 24,
+   "fingerprints_in_scope": 1966,
+   "waps": ["WAP501", "WAP495", "WAP516", "WAP204", "WAP203", "WAP097", "WAP096", "WAP067", "WAP068", "WAP389", "WAP332", "WAP277", "WAP059", "WAP060", "WAP489", "WAP070", "WAP069", "WAP098", "WAP099", "WAP073", "WAP074", "WAP121", "WAP502", "WAP122"],
+   "graph": {
+    "nodes": 24,
+    "edges": 256,
+    "total_weight": 1033,
+    "max_degree": 23,
+    "density": 0.927536,
+    "components": 1,
+    "isolated": 0,
+    "max_clique_size": 18,
+    "max_clique": [0, 1, 2, 5, 6, 7, 8, 9, 10, 11, 14, 15, 16, 17, 18, 19, 20, 22],
+    "clique_min_same_channel_pairs": 45
+   },
+   "round_robin": 316,
+   "greedy": 302,
+   "value": 268,
+   "lower_bound": 268,
+   "optimal": true,
+   "gap": 0,
+   "method": "russian-doll",
+   "found_by": "Russian-doll search, order 'greedy max weight to the prefix'",
+   "witness": [-1, -1, -1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, -1, 1, -1, -1, 1, 1, 0, 0, 1, -1, 1],
+   "rds_attempts": [
+    {"order": "greedy max weight to the prefix", "status": "OPTIMAL", "value": 268, "suffix_bound": 268, "solved_from": 0, "nodes": 37765212}
+   ],
+   "rds_attempts_signature": [
+    [1, "OPTIMAL", 268, 268, 37765212]
+   ],
+   "cpsat": {
+    "status": "FEASIBLE",
+    "value": 268,
+    "bound": 125,
+    "seconds": 5.743893
+   },
+   "cpsat_signature": ["FEASIBLE", 268, 125],
+   "tabu": null,
+   "seconds": 0.792564
+  },
+  {
+   "family": "uji-b2f1-n24",
+   "scope": "building 2, floor 1",
+   "building": 2,
+   "floor": 1,
+   "N": 24,
+   "fingerprints_in_scope": 2273,
+   "waps": ["WAP122", "WAP121", "WAP489", "WAP098", "WAP099", "WAP501", "WAP502", "WAP495", "WAP496", "WAP516", "WAP517", "WAP073", "WAP074", "WAP069", "WAP070", "WAP117", "WAP118", "WAP077", "WAP078", "WAP132", "WAP486", "WAP131", "WAP503", "WAP204"],
+   "graph": {
+    "nodes": 24,
+    "edges": 250,
+    "total_weight": 1128,
+    "max_degree": 23,
+    "density": 0.905797,
+    "components": 1,
+    "isolated": 0,
+    "max_clique_size": 19,
+    "max_clique": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18],
+    "clique_min_same_channel_pairs": 51
+   },
+   "round_robin": 345,
+   "greedy": 331,
+   "value": 297,
+   "lower_bound": 297,
+   "optimal": true,
+   "gap": 0,
+   "method": "russian-doll",
+   "found_by": "Russian-doll search, order 'greedy max weight to the prefix'",
+   "witness": [-1, -1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 1, -1, 0, -1, -1, -1, 1, 1, -1, 1, 1, -1],
+   "rds_attempts": [
+    {"order": "greedy max weight to the prefix", "status": "OPTIMAL", "value": 297, "suffix_bound": 297, "solved_from": 0, "nodes": 40627125}
+   ],
+   "rds_attempts_signature": [
+    [1, "OPTIMAL", 297, 297, 40627125]
+   ],
+   "cpsat": {
+    "status": "FEASIBLE",
+    "value": 297,
+    "bound": 90,
+    "seconds": 7.504913
+   },
+   "cpsat_signature": ["FEASIBLE", 297, 90],
+   "tabu": null,
+   "seconds": 0.859307
+  },
+  {
+   "family": "uji-b2f2-n24",
+   "scope": "building 2, floor 2",
+   "building": 2,
+   "floor": 2,
+   "N": 24,
+   "fingerprints_in_scope": 1631,
+   "waps": ["WAP496", "WAP502", "WAP117", "WAP517", "WAP118", "WAP131", "WAP132", "WAP478", "WAP122", "WAP121", "WAP489", "WAP061", "WAP062", "WAP011", "WAP012", "WAP099", "WAP098", "WAP128", "WAP077", "WAP078", "WAP127", "WAP501", "WAP495", "WAP516"],
+   "graph": {
+    "nodes": 24,
+    "edges": 252,
+    "total_weight": 1116,
+    "max_degree": 23,
+    "density": 0.913043,
+    "components": 1,
+    "isolated": 0,
+    "max_clique_size": 18,
+    "max_clique": [0, 1, 2, 3, 4, 6, 8, 9, 10, 11, 12, 15, 16, 18, 19, 21, 22, 23],
+    "clique_min_same_channel_pairs": 45
+   },
+   "round_robin": 334,
+   "greedy": 317,
+   "value": 277,
+   "lower_bound": 277,
+   "optimal": true,
+   "gap": 0,
+   "method": "russian-doll",
+   "found_by": "Russian-doll search, order 'greedy max weight to the prefix'",
+   "witness": [-1, -1, -1, -1, -1, 0, 0, 1, 1, 1, 1, -1, -1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0],
+   "rds_attempts": [
+    {"order": "greedy max weight to the prefix", "status": "OPTIMAL", "value": 277, "suffix_bound": 277, "solved_from": 0, "nodes": 7974730}
+   ],
+   "rds_attempts_signature": [
+    [1, "OPTIMAL", 277, 277, 7974730]
+   ],
+   "cpsat": {
+    "status": "FEASIBLE",
+    "value": 277,
+    "bound": 140,
+    "seconds": 6.077381
+   },
+   "cpsat_signature": ["FEASIBLE", 277, 140],
+   "tabu": null,
+   "seconds": 0.203229
+  },
+  {
+   "family": "uji-b2f3-n24",
+   "scope": "building 2, floor 3",
+   "building": 2,
+   "floor": 3,
+   "N": 24,
+   "fingerprints_in_scope": 2748,
+   "waps": ["WAP012", "WAP011", "WAP065", "WAP066", "WAP083", "WAP082", "WAP127", "WAP128", "WAP131", "WAP132", "WAP502", "WAP496", "WAP517", "WAP062", "WAP061", "WAP084", "WAP511", "WAP085", "WAP077", "WAP138", "WAP139", "WAP078", "WAP483", "WAP064"],
+   "graph": {
+    "nodes": 24,
+    "edges": 231,
+    "total_weight": 919,
+    "max_degree": 23,
+    "density": 0.836957,
+    "components": 1,
+    "isolated": 0,
+    "max_clique_size": 17,
+    "max_clique": [0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 21],
+    "clique_min_same_channel_pairs": 40
+   },
+   "round_robin": 297,
+   "greedy": 259,
+   "value": 227,
+   "lower_bound": 227,
+   "optimal": true,
+   "gap": 0,
+   "method": "russian-doll",
+   "found_by": "Russian-doll search, order 'greedy max weight to the prefix'",
+   "witness": [-1, -1, 0, 0, -1, 1, -1, -1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0, -1, 1, 1, -1, 0, -1],
+   "rds_attempts": [
+    {"order": "greedy max weight to the prefix", "status": "OPTIMAL", "value": 227, "suffix_bound": 227, "solved_from": 0, "nodes": 22646890}
+   ],
+   "rds_attempts_signature": [
+    [1, "OPTIMAL", 227, 227, 22646890]
+   ],
+   "cpsat": {
+    "status": "FEASIBLE",
+    "value": 227,
+    "bound": 94,
+    "seconds": 6.52406
+   },
+   "cpsat_signature": ["FEASIBLE", 227, 94],
+   "tabu": null,
+   "seconds": 0.570177
+  },
+  {
+   "family": "uji-b2f4-n24",
+   "scope": "building 2, floor 4",
+   "building": 2,
+   "floor": 4,
+   "N": 24,
+   "fingerprints_in_scope": 766,
+   "waps": ["WAP145", "WAP139", "WAP144", "WAP087", "WAP138", "WAP085", "WAP084", "WAP481", "WAP249", "WAP011", "WAP012", "WAP127", "WAP064", "WAP511", "WAP128", "WAP063", "WAP517", "WAP286", "WAP342", "WAP083", "WAP082", "WAP398", "WAP279", "WAP335"],
+   "graph": {
+    "nodes": 24,
+    "edges": 203,
+    "total_weight": 804,
+    "max_degree": 23,
+    "density": 0.735507,
+    "components": 1,
+    "isolated": 0,
+    "max_clique_size": 14,
+    "max_clique": [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 13, 14, 16],
+    "clique_min_same_channel_pairs": 26
+   },
+   "round_robin": 235,
+   "greedy": 208,
+   "value": 184,
+   "lower_bound": 184,
+   "optimal": true,
+   "gap": 0,
+   "method": "russian-doll",
+   "found_by": "Russian-doll search, order 'greedy max weight to the prefix'",
+   "witness": [-1, 0, 1, -1, 0, -1, 0, 0, 1, 1, 1, 0, 1, 1, -1, 1, -1, 1, -1, 0, 0, 1, -1, 1],
+   "rds_attempts": [
+    {"order": "greedy max weight to the prefix", "status": "OPTIMAL", "value": 184, "suffix_bound": 184, "solved_from": 0, "nodes": 1457815}
+   ],
+   "rds_attempts_signature": [
+    [1, "OPTIMAL", 184, 184, 1457815]
+   ],
+   "cpsat": {
+    "status": "FEASIBLE",
+    "value": 184,
+    "bound": 105,
+    "seconds": 7.118266
+   },
+   "cpsat_signature": ["FEASIBLE", 184, 105],
+   "tabu": null,
+   "seconds": 0.043506
+  }
+ ],
+ "instances": {
+  "count": 95,
+  "feasible": 75,
+  "infeasible": 20,
+  "families": 25,
+  "families_proven_optimal": 20,
+  "families_cpsat_alone_proven": 2,
+  "n_min": 24,
+  "n_max": 60,
+  "edges_min": 77,
+  "edges_max": 1169,
+  "list": [
+   {"id": "telecom/uji-b0-n24-loose", "file": "instances/uji-b0-n24-loose.json", "family": "uji-b0-n24", "rung": "loose", "building": 0, "floor": null, "N": 24, "edges": 166, "total_weight": 695, "budget": 202, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 180, "lower_bound": 180, "method": "russian-doll", "seconds": 0.43814},
+   {"id": "telecom/uji-b0-n24-near", "file": "instances/uji-b0-n24-near.json", "family": "uji-b0-n24", "rung": "near", "building": 0, "floor": null, "N": 24, "edges": 166, "total_weight": 695, "budget": 198, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 180, "lower_bound": 180, "method": "russian-doll", "seconds": 0.43814},
+   {"id": "telecom/uji-b0-n24-opt", "file": "instances/uji-b0-n24-opt.json", "family": "uji-b0-n24", "rung": "opt", "building": 0, "floor": null, "N": 24, "edges": 166, "total_weight": 695, "budget": 180, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 180, "lower_bound": 180, "method": "russian-doll", "seconds": 0.43814},
+   {"id": "telecom/uji-b0-n24-infeasible", "file": "instances/uji-b0-n24-infeasible.json", "family": "uji-b0-n24", "rung": "infeasible", "building": 0, "floor": null, "N": 24, "edges": 166, "total_weight": 695, "budget": 179, "feasible": false, "status": "INFEASIBLE", "optimal": true, "value": 180, "lower_bound": 180, "method": "russian-doll", "seconds": 0.43814},
+   {"id": "telecom/uji-b0-n30-loose", "file": "instances/uji-b0-n30-loose.json", "family": "uji-b0-n30", "rung": "loose", "building": 0, "floor": null, "N": 30, "edges": 256, "total_weight": 1052, "budget": 318, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 268, "lower_bound": 268, "method": "russian-doll", "seconds": 11.966547},
+   {"id": "telecom/uji-b0-n30-near", "file": "instances/uji-b0-n30-near.json", "family": "uji-b0-n30", "rung": "near", "building": 0, "floor": null, "N": 30, "edges": 256, "total_weight": 1052, "budget": 295, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 268, "lower_bound": 268, "method": "russian-doll", "seconds": 11.966547},
+   {"id": "telecom/uji-b0-n30-opt", "file": "instances/uji-b0-n30-opt.json", "family": "uji-b0-n30", "rung": "opt", "building": 0, "floor": null, "N": 30, "edges": 256, "total_weight": 1052, "budget": 268, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 268, "lower_bound": 268, "method": "russian-doll", "seconds": 11.966547},
+   {"id": "telecom/uji-b0-n30-infeasible", "file": "instances/uji-b0-n30-infeasible.json", "family": "uji-b0-n30", "rung": "infeasible", "building": 0, "floor": null, "N": 30, "edges": 256, "total_weight": 1052, "budget": 267, "feasible": false, "status": "INFEASIBLE", "optimal": true, "value": 268, "lower_bound": 268, "method": "russian-doll", "seconds": 11.966547},
+   {"id": "telecom/uji-b0-n40-loose", "file": "instances/uji-b0-n40-loose.json", "family": "uji-b0-n40", "rung": "loose", "building": 0, "floor": null, "N": 40, "edges": 428, "total_weight": 1767, "budget": 560, "feasible": true, "status": "FEASIBLE", "optimal": false, "value": 453, "lower_bound": 342, "method": "russian-doll+tabu+cp-sat", "seconds": 45.501598},
+   {"id": "telecom/uji-b0-n40-near", "file": "instances/uji-b0-n40-near.json", "family": "uji-b0-n40", "rung": "near", "building": 0, "floor": null, "N": 40, "edges": 428, "total_weight": 1767, "budget": 499, "feasible": true, "status": "FEASIBLE", "optimal": false, "value": 453, "lower_bound": 342, "method": "russian-doll+tabu+cp-sat", "seconds": 45.501598},
+   {"id": "telecom/uji-b0-n40-best", "file": "instances/uji-b0-n40-best.json", "family": "uji-b0-n40", "rung": "best", "building": 0, "floor": null, "N": 40, "edges": 428, "total_weight": 1767, "budget": 453, "feasible": true, "status": "FEASIBLE", "optimal": false, "value": 453, "lower_bound": 342, "method": "russian-doll+tabu+cp-sat", "seconds": 45.501598},
+   {"id": "telecom/uji-b0-n60-loose", "file": "instances/uji-b0-n60-loose.json", "family": "uji-b0-n60", "rung": "loose", "building": 0, "floor": null, "N": 60, "edges": 912, "total_weight": 3327, "budget": 1091, "feasible": true, "status": "FEASIBLE", "optimal": false, "value": 808, "lower_bound": 617, "method": "russian-doll+tabu+cp-sat", "seconds": 60.767044},
+   {"id": "telecom/uji-b0-n60-near", "file": "instances/uji-b0-n60-near.json", "family": "uji-b0-n60", "rung": "near", "building": 0, "floor": null, "N": 60, "edges": 912, "total_weight": 3327, "budget": 889, "feasible": true, "status": "FEASIBLE", "optimal": false, "value": 808, "lower_bound": 617, "method": "russian-doll+tabu+cp-sat", "seconds": 60.767044},
+   {"id": "telecom/uji-b0-n60-best", "file": "instances/uji-b0-n60-best.json", "family": "uji-b0-n60", "rung": "best", "building": 0, "floor": null, "N": 60, "edges": 912, "total_weight": 3327, "budget": 808, "feasible": true, "status": "FEASIBLE", "optimal": false, "value": 808, "lower_bound": 617, "method": "russian-doll+tabu+cp-sat", "seconds": 60.767044},
+   {"id": "telecom/uji-b1-n24-loose", "file": "instances/uji-b1-n24-loose.json", "family": "uji-b1-n24", "rung": "loose", "building": 1, "floor": null, "N": 24, "edges": 142, "total_weight": 524, "budget": 151, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 117, "lower_bound": 117, "method": "russian-doll", "seconds": 0.006881},
+   {"id": "telecom/uji-b1-n24-near", "file": "instances/uji-b1-n24-near.json", "family": "uji-b1-n24", "rung": "near", "building": 1, "floor": null, "N": 24, "edges": 142, "total_weight": 524, "budget": 129, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 117, "lower_bound": 117, "method": "russian-doll", "seconds": 0.006881},
+   {"id": "telecom/uji-b1-n24-opt", "file": "instances/uji-b1-n24-opt.json", "family": "uji-b1-n24", "rung": "opt", "building": 1, "floor": null, "N": 24, "edges": 142, "total_weight": 524, "budget": 117, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 117, "lower_bound": 117, "method": "russian-doll", "seconds": 0.006881},
+   {"id": "telecom/uji-b1-n24-infeasible", "file": "instances/uji-b1-n24-infeasible.json", "family": "uji-b1-n24", "rung": "infeasible", "building": 1, "floor": null, "N": 24, "edges": 142, "total_weight": 524, "budget": 116, "feasible": false, "status": "INFEASIBLE", "optimal": true, "value": 117, "lower_bound": 117, "method": "russian-doll", "seconds": 0.006881},
+   {"id": "telecom/uji-b1-n30-loose", "file": "instances/uji-b1-n30-loose.json", "family": "uji-b1-n30", "rung": "loose", "building": 1, "floor": null, "N": 30, "edges": 197, "total_weight": 733, "budget": 206, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 169, "lower_bound": 169, "method": "russian-doll", "seconds": 0.106125},
+   {"id": "telecom/uji-b1-n30-near", "file": "instances/uji-b1-n30-near.json", "family": "uji-b1-n30", "rung": "near", "building": 1, "floor": null, "N": 30, "edges": 197, "total_weight": 733, "budget": 186, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 169, "lower_bound": 169, "method": "russian-doll", "seconds": 0.106125},
+   {"id": "telecom/uji-b1-n30-opt", "file": "instances/uji-b1-n30-opt.json", "family": "uji-b1-n30", "rung": "opt", "building": 1, "floor": null, "N": 30, "edges": 197, "total_weight": 733, "budget": 169, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 169, "lower_bound": 169, "method": "russian-doll", "seconds": 0.106125},
+   {"id": "telecom/uji-b1-n30-infeasible", "file": "instances/uji-b1-n30-infeasible.json", "family": "uji-b1-n30", "rung": "infeasible", "building": 1, "floor": null, "N": 30, "edges": 197, "total_weight": 733, "budget": 168, "feasible": false, "status": "INFEASIBLE", "optimal": true, "value": 169, "lower_bound": 169, "method": "russian-doll", "seconds": 0.106125},
+   {"id": "telecom/uji-b1-n40-loose", "file": "instances/uji-b1-n40-loose.json", "family": "uji-b1-n40", "rung": "loose", "building": 1, "floor": null, "N": 40, "edges": 344, "total_weight": 1280, "budget": 386, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 307, "lower_bound": 307, "method": "russian-doll", "seconds": 1.31298},
+   {"id": "telecom/uji-b1-n40-near", "file": "instances/uji-b1-n40-near.json", "family": "uji-b1-n40", "rung": "near", "building": 1, "floor": null, "N": 40, "edges": 344, "total_weight": 1280, "budget": 338, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 307, "lower_bound": 307, "method": "russian-doll", "seconds": 1.31298},
+   {"id": "telecom/uji-b1-n40-opt", "file": "instances/uji-b1-n40-opt.json", "family": "uji-b1-n40", "rung": "opt", "building": 1, "floor": null, "N": 40, "edges": 344, "total_weight": 1280, "budget": 307, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 307, "lower_bound": 307, "method": "russian-doll", "seconds": 1.31298},
+   {"id": "telecom/uji-b1-n40-infeasible", "file": "instances/uji-b1-n40-infeasible.json", "family": "uji-b1-n40", "rung": "infeasible", "building": 1, "floor": null, "N": 40, "edges": 344, "total_weight": 1280, "budget": 306, "feasible": false, "status": "INFEASIBLE", "optimal": true, "value": 307, "lower_bound": 307, "method": "russian-doll", "seconds": 1.31298},
+   {"id": "telecom/uji-b1-n60-loose", "file": "instances/uji-b1-n60-loose.json", "family": "uji-b1-n60", "rung": "loose", "building": 1, "floor": null, "N": 60, "edges": 828, "total_weight": 3410, "budget": 1066, "feasible": true, "status": "FEASIBLE", "optimal": false, "value": 928, "lower_bound": 511, "method": "russian-doll+tabu+cp-sat", "seconds": 64.471961},
+   {"id": "telecom/uji-b1-n60-near", "file": "instances/uji-b1-n60-near.json", "family": "uji-b1-n60", "rung": "near", "building": 1, "floor": null, "N": 60, "edges": 828, "total_weight": 3410, "budget": 1021, "feasible": true, "status": "FEASIBLE", "optimal": false, "value": 928, "lower_bound": 511, "method": "russian-doll+tabu+cp-sat", "seconds": 64.471961},
+   {"id": "telecom/uji-b1-n60-best", "file": "instances/uji-b1-n60-best.json", "family": "uji-b1-n60", "rung": "best", "building": 1, "floor": null, "N": 60, "edges": 828, "total_weight": 3410, "budget": 928, "feasible": true, "status": "FEASIBLE", "optimal": false, "value": 928, "lower_bound": 511, "method": "russian-doll+tabu+cp-sat", "seconds": 64.471961},
+   {"id": "telecom/uji-b2-n24-loose", "file": "instances/uji-b2-n24-loose.json", "family": "uji-b2-n24", "rung": "loose", "building": 2, "floor": null, "N": 24, "edges": 239, "total_weight": 977, "budget": 292, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 238, "lower_bound": 238, "method": "russian-doll", "seconds": 0.141345},
+   {"id": "telecom/uji-b2-n24-near", "file": "instances/uji-b2-n24-near.json", "family": "uji-b2-n24", "rung": "near", "building": 2, "floor": null, "N": 24, "edges": 239, "total_weight": 977, "budget": 262, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 238, "lower_bound": 238, "method": "russian-doll", "seconds": 0.141345},
+   {"id": "telecom/uji-b2-n24-opt", "file": "instances/uji-b2-n24-opt.json", "family": "uji-b2-n24", "rung": "opt", "building": 2, "floor": null, "N": 24, "edges": 239, "total_weight": 977, "budget": 238, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 238, "lower_bound": 238, "method": "russian-doll", "seconds": 0.141345},
+   {"id": "telecom/uji-b2-n24-infeasible", "file": "instances/uji-b2-n24-infeasible.json", "family": "uji-b2-n24", "rung": "infeasible", "building": 2, "floor": null, "N": 24, "edges": 239, "total_weight": 977, "budget": 237, "feasible": false, "status": "INFEASIBLE", "optimal": true, "value": 238, "lower_bound": 238, "method": "russian-doll", "seconds": 0.141345},
+   {"id": "telecom/uji-b2-n30-loose", "file": "instances/uji-b2-n30-loose.json", "family": "uji-b2-n30", "rung": "loose", "building": 2, "floor": null, "N": 30, "edges": 365, "total_weight": 1499, "budget": 460, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 369, "lower_bound": 369, "method": "russian-doll", "seconds": 4.524343},
+   {"id": "telecom/uji-b2-n30-near", "file": "instances/uji-b2-n30-near.json", "family": "uji-b2-n30", "rung": "near", "building": 2, "floor": null, "N": 30, "edges": 365, "total_weight": 1499, "budget": 406, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 369, "lower_bound": 369, "method": "russian-doll", "seconds": 4.524343},
+   {"id": "telecom/uji-b2-n30-opt", "file": "instances/uji-b2-n30-opt.json", "family": "uji-b2-n30", "rung": "opt", "building": 2, "floor": null, "N": 30, "edges": 365, "total_weight": 1499, "budget": 369, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 369, "lower_bound": 369, "method": "russian-doll", "seconds": 4.524343},
+   {"id": "telecom/uji-b2-n30-infeasible", "file": "instances/uji-b2-n30-infeasible.json", "family": "uji-b2-n30", "rung": "infeasible", "building": 2, "floor": null, "N": 30, "edges": 365, "total_weight": 1499, "budget": 368, "feasible": false, "status": "INFEASIBLE", "optimal": true, "value": 369, "lower_bound": 369, "method": "russian-doll", "seconds": 4.524343},
+   {"id": "telecom/uji-b2-n40-loose", "file": "instances/uji-b2-n40-loose.json", "family": "uji-b2-n40", "rung": "loose", "building": 2, "floor": null, "N": 40, "edges": 649, "total_weight": 2555, "budget": 793, "feasible": true, "status": "FEASIBLE", "optimal": false, "value": 656, "lower_bound": 426, "method": "russian-doll+tabu+cp-sat", "seconds": 58.722492},
+   {"id": "telecom/uji-b2-n40-near", "file": "instances/uji-b2-n40-near.json", "family": "uji-b2-n40", "rung": "near", "building": 2, "floor": null, "N": 40, "edges": 649, "total_weight": 2555, "budget": 722, "feasible": true, "status": "FEASIBLE", "optimal": false, "value": 656, "lower_bound": 426, "method": "russian-doll+tabu+cp-sat", "seconds": 58.722492},
+   {"id": "telecom/uji-b2-n40-best", "file": "instances/uji-b2-n40-best.json", "family": "uji-b2-n40", "rung": "best", "building": 2, "floor": null, "N": 40, "edges": 649, "total_weight": 2555, "budget": 656, "feasible": true, "status": "FEASIBLE", "optimal": false, "value": 656, "lower_bound": 426, "method": "russian-doll+tabu+cp-sat", "seconds": 58.722492},
+   {"id": "telecom/uji-b2-n60-loose", "file": "instances/uji-b2-n60-loose.json", "family": "uji-b2-n60", "rung": "loose", "building": 2, "floor": null, "N": 60, "edges": 1169, "total_weight": 4245, "budget": 1327, "feasible": true, "status": "FEASIBLE", "optimal": false, "value": 1090, "lower_bound": 570, "method": "russian-doll+tabu+cp-sat", "seconds": 63.572802},
+   {"id": "telecom/uji-b2-n60-near", "file": "instances/uji-b2-n60-near.json", "family": "uji-b2-n60", "rung": "near", "building": 2, "floor": null, "N": 60, "edges": 1169, "total_weight": 4245, "budget": 1199, "feasible": true, "status": "FEASIBLE", "optimal": false, "value": 1090, "lower_bound": 570, "method": "russian-doll+tabu+cp-sat", "seconds": 63.572802},
+   {"id": "telecom/uji-b2-n60-best", "file": "instances/uji-b2-n60-best.json", "family": "uji-b2-n60", "rung": "best", "building": 2, "floor": null, "N": 60, "edges": 1169, "total_weight": 4245, "budget": 1090, "feasible": true, "status": "FEASIBLE", "optimal": false, "value": 1090, "lower_bound": 570, "method": "russian-doll+tabu+cp-sat", "seconds": 63.572802},
+   {"id": "telecom/uji-b0f0-n24-loose", "file": "instances/uji-b0f0-n24-loose.json", "family": "uji-b0f0-n24", "rung": "loose", "building": 0, "floor": 0, "N": 24, "edges": 144, "total_weight": 635, "budget": 196, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 157, "lower_bound": 157, "method": "russian-doll", "seconds": 0.003098},
+   {"id": "telecom/uji-b0f0-n24-near", "file": "instances/uji-b0f0-n24-near.json", "family": "uji-b0f0-n24", "rung": "near", "building": 0, "floor": 0, "N": 24, "edges": 144, "total_weight": 635, "budget": 173, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 157, "lower_bound": 157, "method": "russian-doll", "seconds": 0.003098},
+   {"id": "telecom/uji-b0f0-n24-opt", "file": "instances/uji-b0f0-n24-opt.json", "family": "uji-b0f0-n24", "rung": "opt", "building": 0, "floor": 0, "N": 24, "edges": 144, "total_weight": 635, "budget": 157, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 157, "lower_bound": 157, "method": "russian-doll", "seconds": 0.003098},
+   {"id": "telecom/uji-b0f0-n24-infeasible", "file": "instances/uji-b0f0-n24-infeasible.json", "family": "uji-b0f0-n24", "rung": "infeasible", "building": 0, "floor": 0, "N": 24, "edges": 144, "total_weight": 635, "budget": 156, "feasible": false, "status": "INFEASIBLE", "optimal": true, "value": 157, "lower_bound": 157, "method": "russian-doll", "seconds": 0.003098},
+   {"id": "telecom/uji-b0f1-n24-loose", "file": "instances/uji-b0f1-n24-loose.json", "family": "uji-b0f1-n24", "rung": "loose", "building": 0, "floor": 1, "N": 24, "edges": 144, "total_weight": 651, "budget": 179, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 161, "lower_bound": 161, "method": "russian-doll", "seconds": 0.011121},
+   {"id": "telecom/uji-b0f1-n24-near", "file": "instances/uji-b0f1-n24-near.json", "family": "uji-b0f1-n24", "rung": "near", "building": 0, "floor": 1, "N": 24, "edges": 144, "total_weight": 651, "budget": 178, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 161, "lower_bound": 161, "method": "russian-doll", "seconds": 0.011121},
+   {"id": "telecom/uji-b0f1-n24-opt", "file": "instances/uji-b0f1-n24-opt.json", "family": "uji-b0f1-n24", "rung": "opt", "building": 0, "floor": 1, "N": 24, "edges": 144, "total_weight": 651, "budget": 161, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 161, "lower_bound": 161, "method": "russian-doll", "seconds": 0.011121},
+   {"id": "telecom/uji-b0f1-n24-infeasible", "file": "instances/uji-b0f1-n24-infeasible.json", "family": "uji-b0f1-n24", "rung": "infeasible", "building": 0, "floor": 1, "N": 24, "edges": 144, "total_weight": 651, "budget": 160, "feasible": false, "status": "INFEASIBLE", "optimal": true, "value": 161, "lower_bound": 161, "method": "russian-doll", "seconds": 0.011121},
+   {"id": "telecom/uji-b0f2-n24-loose", "file": "instances/uji-b0f2-n24-loose.json", "family": "uji-b0f2-n24", "rung": "loose", "building": 0, "floor": 2, "N": 24, "edges": 158, "total_weight": 688, "budget": 202, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 180, "lower_bound": 180, "method": "russian-doll", "seconds": 0.690732},
+   {"id": "telecom/uji-b0f2-n24-near", "file": "instances/uji-b0f2-n24-near.json", "family": "uji-b0f2-n24", "rung": "near", "building": 0, "floor": 2, "N": 24, "edges": 158, "total_weight": 688, "budget": 198, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 180, "lower_bound": 180, "method": "russian-doll", "seconds": 0.690732},
+   {"id": "telecom/uji-b0f2-n24-opt", "file": "instances/uji-b0f2-n24-opt.json", "family": "uji-b0f2-n24", "rung": "opt", "building": 0, "floor": 2, "N": 24, "edges": 158, "total_weight": 688, "budget": 180, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 180, "lower_bound": 180, "method": "russian-doll", "seconds": 0.690732},
+   {"id": "telecom/uji-b0f2-n24-infeasible", "file": "instances/uji-b0f2-n24-infeasible.json", "family": "uji-b0f2-n24", "rung": "infeasible", "building": 0, "floor": 2, "N": 24, "edges": 158, "total_weight": 688, "budget": 179, "feasible": false, "status": "INFEASIBLE", "optimal": true, "value": 180, "lower_bound": 180, "method": "russian-doll", "seconds": 0.690732},
+   {"id": "telecom/uji-b0f3-n24-loose", "file": "instances/uji-b0f3-n24-loose.json", "family": "uji-b0f3-n24", "rung": "loose", "building": 0, "floor": 3, "N": 24, "edges": 174, "total_weight": 667, "budget": 199, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 156, "lower_bound": 156, "method": "russian-doll", "seconds": 0.003361},
+   {"id": "telecom/uji-b0f3-n24-near", "file": "instances/uji-b0f3-n24-near.json", "family": "uji-b0f3-n24", "rung": "near", "building": 0, "floor": 3, "N": 24, "edges": 174, "total_weight": 667, "budget": 172, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 156, "lower_bound": 156, "method": "russian-doll", "seconds": 0.003361},
+   {"id": "telecom/uji-b0f3-n24-opt", "file": "instances/uji-b0f3-n24-opt.json", "family": "uji-b0f3-n24", "rung": "opt", "building": 0, "floor": 3, "N": 24, "edges": 174, "total_weight": 667, "budget": 156, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 156, "lower_bound": 156, "method": "russian-doll", "seconds": 0.003361},
+   {"id": "telecom/uji-b0f3-n24-infeasible", "file": "instances/uji-b0f3-n24-infeasible.json", "family": "uji-b0f3-n24", "rung": "infeasible", "building": 0, "floor": 3, "N": 24, "edges": 174, "total_weight": 667, "budget": 155, "feasible": false, "status": "INFEASIBLE", "optimal": true, "value": 156, "lower_bound": 156, "method": "russian-doll", "seconds": 0.003361},
+   {"id": "telecom/uji-b1f0-n24-loose", "file": "instances/uji-b1f0-n24-loose.json", "family": "uji-b1f0-n24", "rung": "loose", "building": 1, "floor": 0, "N": 24, "edges": 259, "total_weight": 1185, "budget": 356, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 320, "lower_bound": 320, "method": "russian-doll", "seconds": 2.125554},
+   {"id": "telecom/uji-b1f0-n24-near", "file": "instances/uji-b1f0-n24-near.json", "family": "uji-b1f0-n24", "rung": "near", "building": 1, "floor": 0, "N": 24, "edges": 259, "total_weight": 1185, "budget": 352, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 320, "lower_bound": 320, "method": "russian-doll", "seconds": 2.125554},
+   {"id": "telecom/uji-b1f0-n24-opt", "file": "instances/uji-b1f0-n24-opt.json", "family": "uji-b1f0-n24", "rung": "opt", "building": 1, "floor": 0, "N": 24, "edges": 259, "total_weight": 1185, "budget": 320, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 320, "lower_bound": 320, "method": "russian-doll", "seconds": 2.125554},
+   {"id": "telecom/uji-b1f0-n24-infeasible", "file": "instances/uji-b1f0-n24-infeasible.json", "family": "uji-b1f0-n24", "rung": "infeasible", "building": 1, "floor": 0, "N": 24, "edges": 259, "total_weight": 1185, "budget": 319, "feasible": false, "status": "INFEASIBLE", "optimal": true, "value": 320, "lower_bound": 320, "method": "russian-doll", "seconds": 2.125554},
+   {"id": "telecom/uji-b1f1-n24-loose", "file": "instances/uji-b1f1-n24-loose.json", "family": "uji-b1f1-n24", "rung": "loose", "building": 1, "floor": 1, "N": 24, "edges": 110, "total_weight": 375, "budget": 114, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 79, "lower_bound": 79, "method": "russian-doll", "seconds": 0.001669},
+   {"id": "telecom/uji-b1f1-n24-near", "file": "instances/uji-b1f1-n24-near.json", "family": "uji-b1f1-n24", "rung": "near", "building": 1, "floor": 1, "N": 24, "edges": 110, "total_weight": 375, "budget": 87, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 79, "lower_bound": 79, "method": "russian-doll", "seconds": 0.001669},
+   {"id": "telecom/uji-b1f1-n24-opt", "file": "instances/uji-b1f1-n24-opt.json", "family": "uji-b1f1-n24", "rung": "opt", "building": 1, "floor": 1, "N": 24, "edges": 110, "total_weight": 375, "budget": 79, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 79, "lower_bound": 79, "method": "russian-doll", "seconds": 0.001669},
+   {"id": "telecom/uji-b1f1-n24-infeasible", "file": "instances/uji-b1f1-n24-infeasible.json", "family": "uji-b1f1-n24", "rung": "infeasible", "building": 1, "floor": 1, "N": 24, "edges": 110, "total_weight": 375, "budget": 78, "feasible": false, "status": "INFEASIBLE", "optimal": true, "value": 79, "lower_bound": 79, "method": "russian-doll", "seconds": 0.001669},
+   {"id": "telecom/uji-b1f2-n24-loose", "file": "instances/uji-b1f2-n24-loose.json", "family": "uji-b1f2-n24", "rung": "loose", "building": 1, "floor": 2, "N": 24, "edges": 112, "total_weight": 408, "budget": 117, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 86, "lower_bound": 86, "method": "russian-doll", "seconds": 0.002361},
+   {"id": "telecom/uji-b1f2-n24-near", "file": "instances/uji-b1f2-n24-near.json", "family": "uji-b1f2-n24", "rung": "near", "building": 1, "floor": 2, "N": 24, "edges": 112, "total_weight": 408, "budget": 95, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 86, "lower_bound": 86, "method": "russian-doll", "seconds": 0.002361},
+   {"id": "telecom/uji-b1f2-n24-opt", "file": "instances/uji-b1f2-n24-opt.json", "family": "uji-b1f2-n24", "rung": "opt", "building": 1, "floor": 2, "N": 24, "edges": 112, "total_weight": 408, "budget": 86, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 86, "lower_bound": 86, "method": "russian-doll", "seconds": 0.002361},
+   {"id": "telecom/uji-b1f2-n24-infeasible", "file": "instances/uji-b1f2-n24-infeasible.json", "family": "uji-b1f2-n24", "rung": "infeasible", "building": 1, "floor": 2, "N": 24, "edges": 112, "total_weight": 408, "budget": 85, "feasible": false, "status": "INFEASIBLE", "optimal": true, "value": 86, "lower_bound": 86, "method": "russian-doll", "seconds": 0.002361},
+   {"id": "telecom/uji-b1f3-n24-loose", "file": "instances/uji-b1f3-n24-loose.json", "family": "uji-b1f3-n24", "rung": "loose", "building": 1, "floor": 3, "N": 24, "edges": 77, "total_weight": 325, "budget": 90, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 66, "lower_bound": 66, "method": "russian-doll", "seconds": 0.001864},
+   {"id": "telecom/uji-b1f3-n24-near", "file": "instances/uji-b1f3-n24-near.json", "family": "uji-b1f3-n24", "rung": "near", "building": 1, "floor": 3, "N": 24, "edges": 77, "total_weight": 325, "budget": 73, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 66, "lower_bound": 66, "method": "russian-doll", "seconds": 0.001864},
+   {"id": "telecom/uji-b1f3-n24-opt", "file": "instances/uji-b1f3-n24-opt.json", "family": "uji-b1f3-n24", "rung": "opt", "building": 1, "floor": 3, "N": 24, "edges": 77, "total_weight": 325, "budget": 66, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 66, "lower_bound": 66, "method": "russian-doll", "seconds": 0.001864},
+   {"id": "telecom/uji-b1f3-n24-infeasible", "file": "instances/uji-b1f3-n24-infeasible.json", "family": "uji-b1f3-n24", "rung": "infeasible", "building": 1, "floor": 3, "N": 24, "edges": 77, "total_weight": 325, "budget": 65, "feasible": false, "status": "INFEASIBLE", "optimal": true, "value": 66, "lower_bound": 66, "method": "russian-doll", "seconds": 0.001864},
+   {"id": "telecom/uji-b2f0-n24-loose", "file": "instances/uji-b2f0-n24-loose.json", "family": "uji-b2f0-n24", "rung": "loose", "building": 2, "floor": 0, "N": 24, "edges": 256, "total_weight": 1033, "budget": 316, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 268, "lower_bound": 268, "method": "russian-doll", "seconds": 0.792564},
+   {"id": "telecom/uji-b2f0-n24-near", "file": "instances/uji-b2f0-n24-near.json", "family": "uji-b2f0-n24", "rung": "near", "building": 2, "floor": 0, "N": 24, "edges": 256, "total_weight": 1033, "budget": 295, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 268, "lower_bound": 268, "method": "russian-doll", "seconds": 0.792564},
+   {"id": "telecom/uji-b2f0-n24-opt", "file": "instances/uji-b2f0-n24-opt.json", "family": "uji-b2f0-n24", "rung": "opt", "building": 2, "floor": 0, "N": 24, "edges": 256, "total_weight": 1033, "budget": 268, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 268, "lower_bound": 268, "method": "russian-doll", "seconds": 0.792564},
+   {"id": "telecom/uji-b2f0-n24-infeasible", "file": "instances/uji-b2f0-n24-infeasible.json", "family": "uji-b2f0-n24", "rung": "infeasible", "building": 2, "floor": 0, "N": 24, "edges": 256, "total_weight": 1033, "budget": 267, "feasible": false, "status": "INFEASIBLE", "optimal": true, "value": 268, "lower_bound": 268, "method": "russian-doll", "seconds": 0.792564},
+   {"id": "telecom/uji-b2f1-n24-loose", "file": "instances/uji-b2f1-n24-loose.json", "family": "uji-b2f1-n24", "rung": "loose", "building": 2, "floor": 1, "N": 24, "edges": 250, "total_weight": 1128, "budget": 345, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 297, "lower_bound": 297, "method": "russian-doll", "seconds": 0.859307},
+   {"id": "telecom/uji-b2f1-n24-near", "file": "instances/uji-b2f1-n24-near.json", "family": "uji-b2f1-n24", "rung": "near", "building": 2, "floor": 1, "N": 24, "edges": 250, "total_weight": 1128, "budget": 327, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 297, "lower_bound": 297, "method": "russian-doll", "seconds": 0.859307},
+   {"id": "telecom/uji-b2f1-n24-opt", "file": "instances/uji-b2f1-n24-opt.json", "family": "uji-b2f1-n24", "rung": "opt", "building": 2, "floor": 1, "N": 24, "edges": 250, "total_weight": 1128, "budget": 297, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 297, "lower_bound": 297, "method": "russian-doll", "seconds": 0.859307},
+   {"id": "telecom/uji-b2f1-n24-infeasible", "file": "instances/uji-b2f1-n24-infeasible.json", "family": "uji-b2f1-n24", "rung": "infeasible", "building": 2, "floor": 1, "N": 24, "edges": 250, "total_weight": 1128, "budget": 296, "feasible": false, "status": "INFEASIBLE", "optimal": true, "value": 297, "lower_bound": 297, "method": "russian-doll", "seconds": 0.859307},
+   {"id": "telecom/uji-b2f2-n24-loose", "file": "instances/uji-b2f2-n24-loose.json", "family": "uji-b2f2-n24", "rung": "loose", "building": 2, "floor": 2, "N": 24, "edges": 252, "total_weight": 1116, "budget": 334, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 277, "lower_bound": 277, "method": "russian-doll", "seconds": 0.203229},
+   {"id": "telecom/uji-b2f2-n24-near", "file": "instances/uji-b2f2-n24-near.json", "family": "uji-b2f2-n24", "rung": "near", "building": 2, "floor": 2, "N": 24, "edges": 252, "total_weight": 1116, "budget": 305, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 277, "lower_bound": 277, "method": "russian-doll", "seconds": 0.203229},
+   {"id": "telecom/uji-b2f2-n24-opt", "file": "instances/uji-b2f2-n24-opt.json", "family": "uji-b2f2-n24", "rung": "opt", "building": 2, "floor": 2, "N": 24, "edges": 252, "total_weight": 1116, "budget": 277, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 277, "lower_bound": 277, "method": "russian-doll", "seconds": 0.203229},
+   {"id": "telecom/uji-b2f2-n24-infeasible", "file": "instances/uji-b2f2-n24-infeasible.json", "family": "uji-b2f2-n24", "rung": "infeasible", "building": 2, "floor": 2, "N": 24, "edges": 252, "total_weight": 1116, "budget": 276, "feasible": false, "status": "INFEASIBLE", "optimal": true, "value": 277, "lower_bound": 277, "method": "russian-doll", "seconds": 0.203229},
+   {"id": "telecom/uji-b2f3-n24-loose", "file": "instances/uji-b2f3-n24-loose.json", "family": "uji-b2f3-n24", "rung": "loose", "building": 2, "floor": 3, "N": 24, "edges": 231, "total_weight": 919, "budget": 297, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 227, "lower_bound": 227, "method": "russian-doll", "seconds": 0.570177},
+   {"id": "telecom/uji-b2f3-n24-near", "file": "instances/uji-b2f3-n24-near.json", "family": "uji-b2f3-n24", "rung": "near", "building": 2, "floor": 3, "N": 24, "edges": 231, "total_weight": 919, "budget": 250, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 227, "lower_bound": 227, "method": "russian-doll", "seconds": 0.570177},
+   {"id": "telecom/uji-b2f3-n24-opt", "file": "instances/uji-b2f3-n24-opt.json", "family": "uji-b2f3-n24", "rung": "opt", "building": 2, "floor": 3, "N": 24, "edges": 231, "total_weight": 919, "budget": 227, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 227, "lower_bound": 227, "method": "russian-doll", "seconds": 0.570177},
+   {"id": "telecom/uji-b2f3-n24-infeasible", "file": "instances/uji-b2f3-n24-infeasible.json", "family": "uji-b2f3-n24", "rung": "infeasible", "building": 2, "floor": 3, "N": 24, "edges": 231, "total_weight": 919, "budget": 226, "feasible": false, "status": "INFEASIBLE", "optimal": true, "value": 227, "lower_bound": 227, "method": "russian-doll", "seconds": 0.570177},
+   {"id": "telecom/uji-b2f4-n24-loose", "file": "instances/uji-b2f4-n24-loose.json", "family": "uji-b2f4-n24", "rung": "loose", "building": 2, "floor": 4, "N": 24, "edges": 203, "total_weight": 804, "budget": 235, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 184, "lower_bound": 184, "method": "russian-doll", "seconds": 0.043506},
+   {"id": "telecom/uji-b2f4-n24-near", "file": "instances/uji-b2f4-n24-near.json", "family": "uji-b2f4-n24", "rung": "near", "building": 2, "floor": 4, "N": 24, "edges": 203, "total_weight": 804, "budget": 203, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 184, "lower_bound": 184, "method": "russian-doll", "seconds": 0.043506},
+   {"id": "telecom/uji-b2f4-n24-opt", "file": "instances/uji-b2f4-n24-opt.json", "family": "uji-b2f4-n24", "rung": "opt", "building": 2, "floor": 4, "N": 24, "edges": 203, "total_weight": 804, "budget": 184, "feasible": true, "status": "OPTIMAL", "optimal": true, "value": 184, "lower_bound": 184, "method": "russian-doll", "seconds": 0.043506},
+   {"id": "telecom/uji-b2f4-n24-infeasible", "file": "instances/uji-b2f4-n24-infeasible.json", "family": "uji-b2f4-n24", "rung": "infeasible", "building": 2, "floor": 4, "N": 24, "edges": 203, "total_weight": 804, "budget": 183, "feasible": false, "status": "INFEASIBLE", "optimal": true, "value": 184, "lower_bound": 184, "method": "russian-doll", "seconds": 0.043506}
+  ]
+ },
+ "software": {
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "networkx": "3.7",
+  "ortools": "9.15.6755",
+  "rds_budget_nodes": 600000000,
+  "lb_budget_nodes": 100000000,
+  "tabu_iterations": 200000,
+  "rds_orders": ["greedy max weight to the prefix", "greedy max weight to the suffix", "decreasing weighted degree"],
+  "cpsat": "num_workers=4, interleave_search=true, random_seed=0, max_deterministic_time=10"
+ }
+}

@@ -1,0 +1,1168 @@
+{
+ "@context": {
+  "@language": "en",
+  "@vocab": "https://schema.org/",
+  "sc": "https://schema.org/",
+  "cr": "http://mlcommons.org/croissant/",
+  "rai": "http://mlcommons.org/croissant/RAI/",
+  "dct": "http://purl.org/dc/terms/",
+  "citeAs": "cr:citeAs",
+  "column": "cr:column",
+  "conformsTo": "dct:conformsTo",
+  "data": {
+   "@id": "cr:data",
+   "@type": "@json"
+  },
+  "dataType": {
+   "@id": "cr:dataType",
+   "@type": "@vocab"
+  },
+  "examples": {
+   "@id": "cr:examples",
+   "@type": "@json"
+  },
+  "extract": "cr:extract",
+  "field": "cr:field",
+  "fileObject": "cr:fileObject",
+  "fileSet": "cr:fileSet",
+  "format": "cr:format",
+  "includes": "cr:includes",
+  "isLiveDataset": "cr:isLiveDataset",
+  "jsonPath": "cr:jsonPath",
+  "key": "cr:key",
+  "md5": "cr:md5",
+  "parentField": "cr:parentField",
+  "path": "cr:path",
+  "recordSet": "cr:recordSet",
+  "references": "cr:references",
+  "regex": "cr:regex",
+  "repeated": "cr:repeated",
+  "replace": "cr:replace",
+  "samplingRate": "cr:samplingRate",
+  "separator": "cr:separator",
+  "source": "cr:source",
+  "subField": "cr:subField",
+  "transform": "cr:transform"
+ },
+ "@type": "sc:Dataset",
+ "conformsTo": "http://mlcommons.org/croissant/1.0",
+ "name": "qtl-telecom",
+ "description": "Wi-Fi channel-planning instances (template noClashWithin; trit -1/0/+1 = 2.4 GHz channel 1/6/11) built from real UJIIndoorLoc fingerprints: 95 instances in 25 families of 24 to 60 access points, interference edges from co-hearing at >= -75 dBm, with exact reference solutions or proven bounds.",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "url": "https://github.com/hrahman01/EE143-Silicon-Qubits/tree/main/quantum-lean/datasets/qtl-telecom",
+ "version": "1.0.0",
+ "datePublished": "2026-11-30",
+ "citeAs": "@misc{ujiindoorloc_310,\n  author       = {Torres-Sospedra, Joaqu{\\'\\i}n and Montoliu, Ra{\\'u}l and Mart{\\'\\i}nez-Us{\\'o}, Adolfo and Arnau, Tomar J. and Avariento, Joan P.},\n  title        = {{UJIIndoorLoc}},\n  year         = {2014},\n  howpublished = {UCI Machine Learning Repository},\n  note         = {{DOI}: https://doi.org/10.24432/C5MS59}\n}",
+ "isBasedOn": ["https://archive.ics.uci.edu/static/public/310/ujiindoorloc.zip", "https://archive.ics.uci.edu/dataset/310/ujiindoorloc"],
+ "keywords": ["Wi-Fi", "channel assignment", "graph colouring", "max-3-cut", "UJIIndoorLoc", "ternary", "Lean 4", "benchmark", "quantum-lean"],
+ "distribution": [
+  {"@type": "cr:FileObject", "@id": "waps.csv", "name": "waps.csv", "description": "One record per WAP identifier (520) in UJIIndoorLoc.", "contentUrl": "data/waps.csv", "encodingFormat": "text/csv", "sha256": "3b15e3e6039a82d21ca9eef6b3aebc2b42a2fb8d3183824fe248e35c196dd7a8"},
+  {"@type": "cr:FileObject", "@id": "cohearing_pairs.csv", "name": "cohearing_pairs.csv", "description": "One record per WAP pair co-heard at >= -80 dBm in at least one fingerprint.", "contentUrl": "data/cohearing_pairs.csv", "encodingFormat": "text/csv", "sha256": "a3976686c4ee9eb464cdec06fb29015323a37a8849845a1f1fe69f560a5eae58"},
+  {"@type": "cr:FileObject", "@id": "fingerprint_counts.csv", "name": "fingerprint_counts.csv", "description": "Fingerprints and heard WAPs per building floor.", "contentUrl": "data/fingerprint_counts.csv", "encodingFormat": "text/csv", "sha256": "50bb2bb140339af52199f441d37a14fbda57953de2fced4dd14f08fe66079d06"},
+  {"@type": "cr:FileObject", "@id": "families.csv", "name": "families.csv", "description": "One record per instance family (scope + N).", "contentUrl": "data/families.csv", "encodingFormat": "text/csv", "sha256": "ff7fca4534cb8f89c2db57204e8e1e5c9094a2d047b87e5bb7b07c1b47a2eb99"},
+  {"@type": "cr:FileObject", "@id": "instances_index.csv", "name": "instances_index.csv", "description": "One record per instance file.", "contentUrl": "data/instances_index.csv", "encodingFormat": "text/csv", "sha256": "e0fd32019e00b18e4344aac8e1aeb46809ed849a8850c855341aa4eb0083ac7b"},
+  {"@type": "cr:FileObject", "@id": "stats.json", "name": "stats.json", "description": "Every summary number quoted by the dataset card.", "contentUrl": "stats.json", "encodingFormat": "application/json", "sha256": "9c2f0fcd2ce0eba81ccaf26612b26aca2cf1c257be90d6454515f1a7e552394b"},
+  {"@type": "cr:FileSet", "@id": "instance-files", "name": "instance-files", "description": "qtl.instance/v1 JSON files (template noClashWithin), one per instance.", "encodingFormat": "application/json", "includes": "instances/*.json"}
+ ],
+ "recordSet": [
+  {
+   "@type": "cr:RecordSet",
+   "@id": "waps",
+   "name": "waps",
+   "description": "One record per WAP identifier (520) in UJIIndoorLoc.",
+   "key": {
+    "@id": "waps/wap"
+   },
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "waps/wap",
+     "name": "wap",
+     "description": "WAP column name in UJIIndoorLoc (WAP001..WAP520)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "waps.csv"
+      },
+      "extract": {
+       "column": "wap"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "waps/index",
+     "name": "index",
+     "description": "0-based column index",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "waps.csv"
+      },
+      "extract": {
+       "column": "index"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "waps/detections",
+     "name": "detections",
+     "description": "fingerprints in which the WAP was detected (RSSI != +100)",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "waps.csv"
+      },
+      "extract": {
+       "column": "detections"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "waps/strong_80",
+     "name": "strong_80",
+     "description": "fingerprints with RSSI >= -80 dBm",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "waps.csv"
+      },
+      "extract": {
+       "column": "strong_80"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "waps/strong_75",
+     "name": "strong_75",
+     "description": "fingerprints with RSSI >= -75 dBm",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "waps.csv"
+      },
+      "extract": {
+       "column": "strong_75"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "waps/strong_70",
+     "name": "strong_70",
+     "description": "fingerprints with RSSI >= -70 dBm",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "waps.csv"
+      },
+      "extract": {
+       "column": "strong_70"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "waps/median_rssi_dbm",
+     "name": "median_rssi_dbm",
+     "description": "median RSSI over detections (dBm)",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "waps.csv"
+      },
+      "extract": {
+       "column": "median_rssi_dbm"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "waps/max_rssi_dbm",
+     "name": "max_rssi_dbm",
+     "description": "largest RSSI over detections (dBm)",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "waps.csv"
+      },
+      "extract": {
+       "column": "max_rssi_dbm"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "waps/home_building",
+     "name": "home_building",
+     "description": "building with the most strong (>= -75 dBm) detections",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "waps.csv"
+      },
+      "extract": {
+       "column": "home_building"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "waps/home_floor",
+     "name": "home_floor",
+     "description": "most frequent floor of the strong detections in the home building",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "waps.csv"
+      },
+      "extract": {
+       "column": "home_floor"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "waps/x",
+     "name": "x",
+     "description": "mean LONGITUDE of the strong detections (source units)",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "waps.csv"
+      },
+      "extract": {
+       "column": "x"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "waps/y",
+     "name": "y",
+     "description": "mean LATITUDE of the strong detections (source units)",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "waps.csv"
+      },
+      "extract": {
+       "column": "y"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "waps/strong_75_b0",
+     "name": "strong_75_b0",
+     "description": "strong detections in building 0",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "waps.csv"
+      },
+      "extract": {
+       "column": "strong_75_b0"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "waps/strong_75_b1",
+     "name": "strong_75_b1",
+     "description": "strong detections in building 1",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "waps.csv"
+      },
+      "extract": {
+       "column": "strong_75_b1"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "waps/strong_75_b2",
+     "name": "strong_75_b2",
+     "description": "strong detections in building 2",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "waps.csv"
+      },
+      "extract": {
+       "column": "strong_75_b2"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "waps/degree_75_m5",
+     "name": "degree_75_m5",
+     "description": "number of interference edges in the global graph (theta -75 dBm, m 5)",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "waps.csv"
+      },
+      "extract": {
+       "column": "degree_75_m5"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "cohearing_pairs",
+   "name": "cohearing_pairs",
+   "description": "One record per WAP pair co-heard at >= -80 dBm in at least one fingerprint.",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "cohearing_pairs/wap_a",
+     "name": "wap_a",
+     "description": "first WAP (lower number)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "cohearing_pairs.csv"
+      },
+      "extract": {
+       "column": "wap_a"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cohearing_pairs/wap_b",
+     "name": "wap_b",
+     "description": "second WAP",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "cohearing_pairs.csv"
+      },
+      "extract": {
+       "column": "wap_b"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cohearing_pairs/co_any",
+     "name": "co_any",
+     "description": "fingerprints where both were detected at any RSSI",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "cohearing_pairs.csv"
+      },
+      "extract": {
+       "column": "co_any"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cohearing_pairs/co_80",
+     "name": "co_80",
+     "description": "fingerprints where both were heard at >= -80 dBm",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "cohearing_pairs.csv"
+      },
+      "extract": {
+       "column": "co_80"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cohearing_pairs/co_75",
+     "name": "co_75",
+     "description": "fingerprints where both were heard at >= -75 dBm (the c of the weight rule)",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "cohearing_pairs.csv"
+      },
+      "extract": {
+       "column": "co_75"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cohearing_pairs/co_70",
+     "name": "co_70",
+     "description": "fingerprints where both were heard at >= -70 dBm",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "cohearing_pairs.csv"
+      },
+      "extract": {
+       "column": "co_70"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cohearing_pairs/jaccard_any",
+     "name": "jaccard_any",
+     "description": "co_any / (detections_a + detections_b - co_any)",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "cohearing_pairs.csv"
+      },
+      "extract": {
+       "column": "jaccard_any"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cohearing_pairs/median_abs_drssi_75",
+     "name": "median_abs_drssi_75",
+     "description": "median |RSSI_a - RSSI_b| over the co_75 fingerprints (dB)",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "cohearing_pairs.csv"
+      },
+      "extract": {
+       "column": "median_abs_drssi_75"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cohearing_pairs/weight_75_m5",
+     "name": "weight_75_m5",
+     "description": "interference weight 1..5 (0 = no edge: co_75 < 5)",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "cohearing_pairs.csv"
+      },
+      "extract": {
+       "column": "weight_75_m5"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "fingerprint_counts",
+   "name": "fingerprint_counts",
+   "description": "Fingerprints and heard WAPs per building floor.",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "fingerprint_counts/building",
+     "name": "building",
+     "description": "BUILDINGID",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "fingerprint_counts.csv"
+      },
+      "extract": {
+       "column": "building"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "fingerprint_counts/floor",
+     "name": "floor",
+     "description": "FLOOR",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "fingerprint_counts.csv"
+      },
+      "extract": {
+       "column": "floor"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "fingerprint_counts/train_rows_raw",
+     "name": "train_rows_raw",
+     "description": "training rows before de-duplication",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "fingerprint_counts.csv"
+      },
+      "extract": {
+       "column": "train_rows_raw"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "fingerprint_counts/train_duplicates_removed",
+     "name": "train_duplicates_removed",
+     "description": "exact duplicate training rows removed",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "fingerprint_counts.csv"
+      },
+      "extract": {
+       "column": "train_duplicates_removed"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "fingerprint_counts/train_rows",
+     "name": "train_rows",
+     "description": "training rows used",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "fingerprint_counts.csv"
+      },
+      "extract": {
+       "column": "train_rows"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "fingerprint_counts/validation_rows",
+     "name": "validation_rows",
+     "description": "validation rows used",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "fingerprint_counts.csv"
+      },
+      "extract": {
+       "column": "validation_rows"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "fingerprint_counts/fingerprints",
+     "name": "fingerprints",
+     "description": "rows used (both splits)",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "fingerprint_counts.csv"
+      },
+      "extract": {
+       "column": "fingerprints"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "fingerprint_counts/waps_heard",
+     "name": "waps_heard",
+     "description": "WAPs detected at least once on this floor",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "fingerprint_counts.csv"
+      },
+      "extract": {
+       "column": "waps_heard"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "fingerprint_counts/waps_strong",
+     "name": "waps_strong",
+     "description": "WAPs heard at >= -75 dBm at least once on this floor",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "fingerprint_counts.csv"
+      },
+      "extract": {
+       "column": "waps_strong"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "families",
+   "name": "families",
+   "description": "One record per instance family (scope + N).",
+   "key": {
+    "@id": "families/family"
+   },
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "families/family",
+     "name": "family",
+     "description": "family id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "families.csv"
+      },
+      "extract": {
+       "column": "family"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "families/scope",
+     "name": "scope",
+     "description": "building or building floor",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "families.csv"
+      },
+      "extract": {
+       "column": "scope"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "families/building",
+     "name": "building",
+     "description": "BUILDINGID",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "families.csv"
+      },
+      "extract": {
+       "column": "building"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "families/floor",
+     "name": "floor",
+     "description": "FLOOR (empty for whole-building families)",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "families.csv"
+      },
+      "extract": {
+       "column": "floor"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "families/N",
+     "name": "N",
+     "description": "access points (trits)",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "families.csv"
+      },
+      "extract": {
+       "column": "N"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "families/fingerprints_in_scope",
+     "name": "fingerprints_in_scope",
+     "description": "fingerprints used to rank the WAPs",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "families.csv"
+      },
+      "extract": {
+       "column": "fingerprints_in_scope"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "families/edges",
+     "name": "edges",
+     "description": "interference edges",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "families.csv"
+      },
+      "extract": {
+       "column": "edges"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "families/total_weight",
+     "name": "total_weight",
+     "description": "sum of edge weights",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "families.csv"
+      },
+      "extract": {
+       "column": "total_weight"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "families/max_degree",
+     "name": "max_degree",
+     "description": "largest vertex degree",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "families.csv"
+      },
+      "extract": {
+       "column": "max_degree"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "families/max_clique_size",
+     "name": "max_clique_size",
+     "description": "size of a maximum clique (exact)",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "families.csv"
+      },
+      "extract": {
+       "column": "max_clique_size"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "families/components",
+     "name": "components",
+     "description": "connected components",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "families.csv"
+      },
+      "extract": {
+       "column": "components"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "families/round_robin",
+     "name": "round_robin",
+     "description": "same-channel weight of the round-robin plan",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "families.csv"
+      },
+      "extract": {
+       "column": "round_robin"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "families/greedy",
+     "name": "greedy",
+     "description": "same-channel weight of the greedy plan",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "families.csv"
+      },
+      "extract": {
+       "column": "greedy"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "families/value",
+     "name": "value",
+     "description": "minimum (or best known) same-channel weight",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "families.csv"
+      },
+      "extract": {
+       "column": "value"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "families/lower_bound",
+     "name": "lower_bound",
+     "description": "proven lower bound",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "families.csv"
+      },
+      "extract": {
+       "column": "lower_bound"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "families/optimal",
+     "name": "optimal",
+     "description": "1 if value is proven minimal",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "families.csv"
+      },
+      "extract": {
+       "column": "optimal"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "families/method",
+     "name": "method",
+     "description": "reference solver",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "families.csv"
+      },
+      "extract": {
+       "column": "method"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "families/cpsat_value",
+     "name": "cpsat_value",
+     "description": "CP-SAT cross-check value",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "families.csv"
+      },
+      "extract": {
+       "column": "cpsat_value"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "families/cpsat_bound",
+     "name": "cpsat_bound",
+     "description": "CP-SAT cross-check bound",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "families.csv"
+      },
+      "extract": {
+       "column": "cpsat_bound"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "families/waps",
+     "name": "waps",
+     "description": "the N WAPs in node order, space separated",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "families.csv"
+      },
+      "extract": {
+       "column": "waps"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "instances_index",
+   "name": "instances_index",
+   "description": "One record per instance file.",
+   "key": {
+    "@id": "instances_index/id"
+   },
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "instances_index/id",
+     "name": "id",
+     "description": "instance id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "instances_index.csv"
+      },
+      "extract": {
+       "column": "id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "instances_index/file",
+     "name": "file",
+     "description": "path of the qtl.instance/v1 JSON file",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "instances_index.csv"
+      },
+      "extract": {
+       "column": "file"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "instances_index/family",
+     "name": "family",
+     "description": "family id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "instances_index.csv"
+      },
+      "extract": {
+       "column": "family"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "instances_index/rung",
+     "name": "rung",
+     "description": "loose / near / opt / best / infeasible",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "instances_index.csv"
+      },
+      "extract": {
+       "column": "rung"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "instances_index/building",
+     "name": "building",
+     "description": "BUILDINGID",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "instances_index.csv"
+      },
+      "extract": {
+       "column": "building"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "instances_index/floor",
+     "name": "floor",
+     "description": "FLOOR (empty for whole-building families)",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "instances_index.csv"
+      },
+      "extract": {
+       "column": "floor"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "instances_index/N",
+     "name": "N",
+     "description": "trits",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "instances_index.csv"
+      },
+      "extract": {
+       "column": "N"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "instances_index/edges",
+     "name": "edges",
+     "description": "interference edges",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "instances_index.csv"
+      },
+      "extract": {
+       "column": "edges"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "instances_index/total_weight",
+     "name": "total_weight",
+     "description": "sum of edge weights",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "instances_index.csv"
+      },
+      "extract": {
+       "column": "total_weight"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "instances_index/budget",
+     "name": "budget",
+     "description": "budget B",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "instances_index.csv"
+      },
+      "extract": {
+       "column": "budget"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "instances_index/feasible",
+     "name": "feasible",
+     "description": "1 if a plan with weight <= B exists (witness given)",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "instances_index.csv"
+      },
+      "extract": {
+       "column": "feasible"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "instances_index/status",
+     "name": "status",
+     "description": "OPTIMAL, FEASIBLE or INFEASIBLE",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "instances_index.csv"
+      },
+      "extract": {
+       "column": "status"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "instances_index/optimal",
+     "name": "optimal",
+     "description": "1 if the family minimum is proven",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "instances_index.csv"
+      },
+      "extract": {
+       "column": "optimal"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "instances_index/value",
+     "name": "value",
+     "description": "family minimum (or best known)",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "instances_index.csv"
+      },
+      "extract": {
+       "column": "value"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "instances_index/lower_bound",
+     "name": "lower_bound",
+     "description": "proven lower bound",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "instances_index.csv"
+      },
+      "extract": {
+       "column": "lower_bound"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "instances_index/method",
+     "name": "method",
+     "description": "reference solver",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "instances_index.csv"
+      },
+      "extract": {
+       "column": "method"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
