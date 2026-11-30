@@ -1,0 +1,1372 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "sc": "https://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "dct": "http://purl.org/dc/terms/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "equivalentProperty": "cr:equivalentProperty",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "samplingRate": "cr:samplingRate",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "qtl-finance",
+  "description": "Market-neutral long/flat/short book instances (template hedgedWithin, trits -1/0/+1) built from real daily S&P 500 prices (2016 formation, 2017 out of sample), with exact reference solutions (exhaustive 3^16 count or OR-Tools CP-SAT) and an out-of-sample neutrality test.",
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "url": "https://github.com/hrahman01/EE143-Silicon-Qubits/tree/main/quantum-lean/datasets/qtl-finance",
+  "version": "1.0.0",
+  "datePublished": "2026-11-30",
+  "citeAs": "@misc{qtl_finance, title={qtl-finance: market-neutral book instances from S\\&P 500 daily prices}, note={Quantum LEAN dataset package, built 2026-11-30; sources: plotly/datasets all\\_stocks\\_5yr.csv and datasets/s-and-p-500-companies constituents.csv}}",
+  "isBasedOn": [
+    "https://raw.githubusercontent.com/plotly/datasets/0c447c47b757ad74edecab31f0d72f849d2e67c2/all_stocks_5yr.csv",
+    "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/b810910b88f2959c93223efebd94ffdb78eb3e3a/data/constituents.csv"
+  ],
+  "keywords": [
+    "finance",
+    "S&P 500",
+    "market neutral",
+    "beta",
+    "ternary",
+    "constraint satisfaction",
+    "Lean",
+    "benchmark"
+  ],
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "universe_2016.csv",
+      "name": "universe_2016.csv",
+      "description": "All names with complete 2016 closes: sector, liquidity, ranks and OLS betas.",
+      "contentUrl": "data/universe_2016.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "b2c396e476b60384338fec96f56e9e758dd84e22a0eac0e3fdba3dbc654c5e82"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "returns_2016_2017.csv",
+      "name": "returns_2016_2017.csv",
+      "description": "Daily simple returns 2016-2017 of the 48 selected names and the equal-weighted market.",
+      "contentUrl": "data/returns_2016_2017.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "90d285695c7fce7a8162a6ce72aecbcf8c9efb1e7f9319ee776af66bceb300de"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "n16_exhaustive_counts.csv",
+      "name": "n16_exhaustive_counts.csv",
+      "description": "Exact number of the 3^16 books on the N=16 universe meeting each (family, k, tol).",
+      "contentUrl": "data/n16_exhaustive_counts.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "ad26d2c6b0cb51da1631cd4153dfeeb868c47007efe039a55734d86dbc9aef1a"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "flagged_prices.csv",
+      "name": "flagged_prices.csv",
+      "description": "Closes treated as missing by the one-day spike-and-revert bad-print rule.",
+      "contentUrl": "data/flagged_prices.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "bc7eb7f1ca60f135cca88203b47c5480640d323dfbca293d8dadb2279eab1335"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "stats.json",
+      "name": "stats.json",
+      "description": "Every summary number quoted by the card.",
+      "contentUrl": "stats.json",
+      "encodingFormat": "application/json",
+      "sha256": "70526f22aa0582e86f3ca1840d96ab5a5ee26a8af9f61373591d0e552f7e0549"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "instance-files",
+      "name": "instance-files",
+      "description": "qtl.instance/v1 JSON files (template hedgedWithin), one per instance.",
+      "encodingFormat": "application/json",
+      "includes": "instances/*.json"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "universe_2016",
+      "name": "universe_2016",
+      "description": "One record per name with complete 2016 closes.",
+      "key": {
+        "@id": "universe_2016/ticker"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "universe_2016/ticker",
+          "name": "ticker",
+          "description": "Ticker symbol as in the price file",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "universe_2016.csv"
+            },
+            "extract": {
+              "column": "ticker"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "universe_2016/in_constituents",
+          "name": "in_constituents",
+          "description": "1 if the ticker is in the 2026 constituents.csv",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "universe_2016.csv"
+            },
+            "extract": {
+              "column": "in_constituents"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "universe_2016/gics_sector",
+          "name": "gics_sector",
+          "description": "GICS sector from constituents.csv (empty if absent)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "universe_2016.csv"
+            },
+            "extract": {
+              "column": "gics_sector"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "universe_2016/security",
+          "name": "security",
+          "description": "Security name from constituents.csv",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "universe_2016.csv"
+            },
+            "extract": {
+              "column": "security"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "universe_2016/cik",
+          "name": "cik",
+          "description": "SEC Central Index Key from constituents.csv",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "universe_2016.csv"
+            },
+            "extract": {
+              "column": "cik"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "universe_2016/adv_2016_usd",
+          "name": "adv_2016_usd",
+          "description": "Mean of close*volume over 2016 trading days (US dollars)",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "universe_2016.csv"
+            },
+            "extract": {
+              "column": "adv_2016_usd"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "universe_2016/adv_rank_2016",
+          "name": "adv_rank_2016",
+          "description": "Rank by adv_2016_usd among names with complete 2016 closes",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "universe_2016.csv"
+            },
+            "extract": {
+              "column": "adv_rank_2016"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "universe_2016/selection_rank",
+          "name": "selection_rank",
+          "description": "Rank after the sector and one-per-CIK filters (empty if excluded)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "universe_2016.csv"
+            },
+            "extract": {
+              "column": "selection_rank"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "universe_2016/beta_2016",
+          "name": "beta_2016",
+          "description": "OLS slope of daily 2016 returns on the equal-weighted market",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "universe_2016.csv"
+            },
+            "extract": {
+              "column": "beta_2016"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "universe_2016/alpha_2016_daily",
+          "name": "alpha_2016_daily",
+          "description": "OLS intercept (daily)",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "universe_2016.csv"
+            },
+            "extract": {
+              "column": "alpha_2016_daily"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "universe_2016/r2_2016",
+          "name": "r2_2016",
+          "description": "OLS R^2",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "universe_2016.csv"
+            },
+            "extract": {
+              "column": "r2_2016"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "universe_2016/beta_coef_x100",
+          "name": "beta_coef_x100",
+          "description": "floor(100*beta_2016 + 0.5), the instance coefficient",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "universe_2016.csv"
+            },
+            "extract": {
+              "column": "beta_coef_x100"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "universe_2016/complete_2017",
+          "name": "complete_2017",
+          "description": "1 if the name has complete 2017 closes",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "universe_2016.csv"
+            },
+            "extract": {
+              "column": "complete_2017"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "universe_2016/beta_2017",
+          "name": "beta_2017",
+          "description": "OLS slope of daily 2017 returns on the 2017 equal-weighted market",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "universe_2016.csv"
+            },
+            "extract": {
+              "column": "beta_2017"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "returns_2016_2017",
+      "name": "returns_2016_2017",
+      "description": "One record per trading day of 2016 and 2017.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/date",
+          "name": "date",
+          "description": "Trading date (return from the previous close to this close)",
+          "dataType": "sc:Date",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "date"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/mkt_ew",
+          "name": "mkt_ew",
+          "description": "Equal-weighted market daily simple return",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "mkt_ew"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/AAPL",
+          "name": "AAPL",
+          "description": "Daily simple return of AAPL",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "AAPL"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/AMZN",
+          "name": "AMZN",
+          "description": "Daily simple return of AMZN",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "AMZN"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/MSFT",
+          "name": "MSFT",
+          "description": "Daily simple return of MSFT",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "MSFT"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/BAC",
+          "name": "BAC",
+          "description": "Daily simple return of BAC",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "BAC"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/GOOGL",
+          "name": "GOOGL",
+          "description": "Daily simple return of GOOGL",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "GOOGL"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/NFLX",
+          "name": "NFLX",
+          "description": "Daily simple return of NFLX",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "NFLX"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/WFC",
+          "name": "WFC",
+          "description": "Daily simple return of WFC",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "WFC"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/JPM",
+          "name": "JPM",
+          "description": "Daily simple return of JPM",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "JPM"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/GE",
+          "name": "GE",
+          "description": "Daily simple return of GE",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "GE"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/XOM",
+          "name": "XOM",
+          "description": "Daily simple return of XOM",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "XOM"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/PG",
+          "name": "PG",
+          "description": "Daily simple return of PG",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "PG"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/C",
+          "name": "C",
+          "description": "Daily simple return of C",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "C"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/PFE",
+          "name": "PFE",
+          "description": "Daily simple return of PFE",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "PFE"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/T",
+          "name": "T",
+          "description": "Daily simple return of T",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "T"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/GILD",
+          "name": "GILD",
+          "description": "Daily simple return of GILD",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "GILD"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/JNJ",
+          "name": "JNJ",
+          "description": "Daily simple return of JNJ",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "JNJ"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/DIS",
+          "name": "DIS",
+          "description": "Daily simple return of DIS",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "DIS"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/CVX",
+          "name": "CVX",
+          "description": "Daily simple return of CVX",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "CVX"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/INTC",
+          "name": "INTC",
+          "description": "Daily simple return of INTC",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "INTC"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/VZ",
+          "name": "VZ",
+          "description": "Daily simple return of VZ",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "VZ"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/V",
+          "name": "V",
+          "description": "Daily simple return of V",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "V"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/CSCO",
+          "name": "CSCO",
+          "description": "Daily simple return of CSCO",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "CSCO"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/HD",
+          "name": "HD",
+          "description": "Daily simple return of HD",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "HD"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/MCD",
+          "name": "MCD",
+          "description": "Daily simple return of MCD",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "MCD"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/NVDA",
+          "name": "NVDA",
+          "description": "Daily simple return of NVDA",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "NVDA"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/WMT",
+          "name": "WMT",
+          "description": "Daily simple return of WMT",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "WMT"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/CMCSA",
+          "name": "CMCSA",
+          "description": "Daily simple return of CMCSA",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "CMCSA"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/GS",
+          "name": "GS",
+          "description": "Daily simple return of GS",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "GS"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/IBM",
+          "name": "IBM",
+          "description": "Daily simple return of IBM",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "IBM"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/MRK",
+          "name": "MRK",
+          "description": "Daily simple return of MRK",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "MRK"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/KO",
+          "name": "KO",
+          "description": "Daily simple return of KO",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "KO"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/QCOM",
+          "name": "QCOM",
+          "description": "Daily simple return of QCOM",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "QCOM"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/BA",
+          "name": "BA",
+          "description": "Daily simple return of BA",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "BA"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/BMY",
+          "name": "BMY",
+          "description": "Daily simple return of BMY",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "BMY"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/CHTR",
+          "name": "CHTR",
+          "description": "Daily simple return of CHTR",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "CHTR"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/NKE",
+          "name": "NKE",
+          "description": "Daily simple return of NKE",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "NKE"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/CMG",
+          "name": "CMG",
+          "description": "Daily simple return of CMG",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "CMG"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/SLB",
+          "name": "SLB",
+          "description": "Daily simple return of SLB",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "SLB"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/ORCL",
+          "name": "ORCL",
+          "description": "Daily simple return of ORCL",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "ORCL"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/BRK.B",
+          "name": "BRK.B",
+          "description": "Daily simple return of BRK.B",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "BRK.B"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/AMGN",
+          "name": "AMGN",
+          "description": "Daily simple return of AMGN",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "AMGN"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/CVS",
+          "name": "CVS",
+          "description": "Daily simple return of CVS",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "CVS"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/SBUX",
+          "name": "SBUX",
+          "description": "Daily simple return of SBUX",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "SBUX"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/BIIB",
+          "name": "BIIB",
+          "description": "Daily simple return of BIIB",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "BIIB"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/AVGO",
+          "name": "AVGO",
+          "description": "Daily simple return of AVGO",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "AVGO"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/ABBV",
+          "name": "ABBV",
+          "description": "Daily simple return of ABBV",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "ABBV"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/LMT",
+          "name": "LMT",
+          "description": "Daily simple return of LMT",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "LMT"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "returns_2016_2017/UNH",
+          "name": "UNH",
+          "description": "Daily simple return of UNH",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "returns_2016_2017.csv"
+            },
+            "extract": {
+              "column": "UNH"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "n16_exhaustive_counts",
+      "name": "n16_exhaustive_counts",
+      "description": "Exact book counts on the 16-name universe.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "n16_exhaustive_counts/family",
+          "name": "family",
+          "description": "db = dollar+beta neutral, dbs = dollar+beta+sector neutral",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "n16_exhaustive_counts.csv"
+            },
+            "extract": {
+              "column": "family"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "n16_exhaustive_counts/k_min",
+          "name": "k_min",
+          "description": "Minimum number of open positions",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "n16_exhaustive_counts.csv"
+            },
+            "extract": {
+              "column": "k_min"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "n16_exhaustive_counts/tol",
+          "name": "tol",
+          "description": "Beta-exposure tolerance in 0.01-beta units",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "n16_exhaustive_counts.csv"
+            },
+            "extract": {
+              "column": "tol"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "n16_exhaustive_counts/books",
+          "name": "books",
+          "description": "Number of the 3^16 books satisfying the constraints",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "n16_exhaustive_counts.csv"
+            },
+            "extract": {
+              "column": "books"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "flagged_prices",
+      "name": "flagged_prices",
+      "description": "Closes removed as bad prints.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "flagged_prices/ticker",
+          "name": "ticker",
+          "description": "Ticker",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "flagged_prices.csv"
+            },
+            "extract": {
+              "column": "ticker"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "flagged_prices/date",
+          "name": "date",
+          "description": "Date of the flagged close",
+          "dataType": "sc:Date",
+          "source": {
+            "fileObject": {
+              "@id": "flagged_prices.csv"
+            },
+            "extract": {
+              "column": "date"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "flagged_prices/close",
+          "name": "close",
+          "description": "Flagged close (US dollars)",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "flagged_prices.csv"
+            },
+            "extract": {
+              "column": "close"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "flagged_prices/prev_close",
+          "name": "prev_close",
+          "description": "Previous close",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "flagged_prices.csv"
+            },
+            "extract": {
+              "column": "prev_close"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "flagged_prices/next_close",
+          "name": "next_close",
+          "description": "Next close",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "flagged_prices.csv"
+            },
+            "extract": {
+              "column": "next_close"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "flagged_prices/rule",
+          "name": "rule",
+          "description": "Rule that flagged it",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "flagged_prices.csv"
+            },
+            "extract": {
+              "column": "rule"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "instances",
+      "name": "instances",
+      "description": "One record per qtl.instance/v1 file.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "instances/id",
+          "name": "id",
+          "description": "Instance id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "instance-files"
+            },
+            "extract": {
+              "jsonPath": "$.id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "instances/title",
+          "name": "title",
+          "description": "Instance title",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "instance-files"
+            },
+            "extract": {
+              "jsonPath": "$.title"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "instances/k",
+          "name": "k",
+          "description": "Minimum open positions",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "instance-files"
+            },
+            "extract": {
+              "jsonPath": "$.data.k"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "instances/feasible",
+          "name": "feasible",
+          "description": "Whether a book satisfying the instance exists",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "instance-files"
+            },
+            "extract": {
+              "jsonPath": "$.reference.feasible"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "instances/value",
+          "name": "value",
+          "description": "Proven minimum |beta exposure| (null if infeasible)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "instance-files"
+            },
+            "extract": {
+              "jsonPath": "$.reference.value"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "instances/method",
+          "name": "method",
+          "description": "Reference solver",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "instance-files"
+            },
+            "extract": {
+              "jsonPath": "$.reference.method"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

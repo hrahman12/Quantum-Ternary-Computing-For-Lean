@@ -1,0 +1,5 @@
+ticker,date,close,prev_close,next_close,rule
+FLR,2017-09-14,50.6200,40.1400,40.4300,|close/prev-1| > 0.25 and |next/prev-1| < 0.05
+LNT,2016-05-19,17.8700,35.3500,35.9100,|close/prev-1| > 0.25 and |next/prev-1| < 0.05
+MRO,2017-09-14,16.0200,11.9100,12.0000,|close/prev-1| > 0.25 and |next/prev-1| < 0.05
+NWL,2017-09-14,30.8100,44.2200,43.2000,|close/prev-1| > 0.25 and |next/prev-1| < 0.05

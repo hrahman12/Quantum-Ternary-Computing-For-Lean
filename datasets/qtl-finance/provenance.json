@@ -1,0 +1,55 @@
+{
+  "dataset": "qtl-finance",
+  "sources": [
+    {
+      "key": "prices",
+      "file": "raw/all_stocks_5yr.csv",
+      "url": "https://raw.githubusercontent.com/plotly/datasets/0c447c47b757ad74edecab31f0d72f849d2e67c2/all_stocks_5yr.csv",
+      "sha256": "6aea253cd19de60b568143991aaf1fa482456565c389205658d236e595e716cf",
+      "bytes": 29580549,
+      "retrieved": "2026-11-30",
+      "licence": "MIT (licence of the plotly/datasets repository, LICENSE file, 'Copyright (c) 2019-2024 Plotly Technologies Inc.'). The repository README does not document the origin of this file; the licence of the original upstream dataset could not be verified from the build environment.",
+      "notes": "Daily open/high/low/close/volume for 505 tickers, 2013-02-08 to 2018-02-07, columns date,open,high,low,close,volume,Name. File name, columns and date range match the Kaggle dataset 'S&P 500 stock data' (Cam Nugent), which is the usual attribution, but that page was not reachable from the build environment, so the attribution is not verified here. Pinned to plotly/datasets commit 0c447c47b757ad74edecab31f0d72f849d2e67c2 (HEAD of master on 2026-11-30)."
+    },
+    {
+      "key": "constituents",
+      "file": "raw/constituents.csv",
+      "url": "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/b810910b88f2959c93223efebd94ffdb78eb3e3a/data/constituents.csv",
+      "sha256": "5307d7ebfe868913b59c53463993b4ce4544a9bd031cf9d4fe4f093d743c4995",
+      "bytes": 53594,
+      "retrieved": "2026-11-30",
+      "licence": "CC-BY-SA-4.0 (datapackage.json 'licenses' and README 'Source and licence': derived from Wikipedia's 'List of S&P 500 companies').",
+      "notes": "S&P 500 constituents as of the pinned commit (retrieved 2026-11-30), with GICS sector, sub-industry and SEC CIK, scraped from Wikipedia by the datasets/s-and-p-500-companies GitHub Action. It is NOT a 2016 membership list: tickers that left the index or changed symbol after 2016 have no row (survivorship), and sectors are today's GICS labels. Pinned to commit b810910b88f2959c93223efebd94ffdb78eb3e3a (HEAD of main on 2026-11-30)."
+    },
+    {
+      "key": "plotly_license",
+      "file": "raw/plotly_datasets_LICENSE",
+      "url": "https://raw.githubusercontent.com/plotly/datasets/0c447c47b757ad74edecab31f0d72f849d2e67c2/LICENSE",
+      "sha256": "842e29495d9d99eef9b6d5f2e442785cdd0ab39d81792b2c6302d17bb0cc6030",
+      "bytes": 1086,
+      "retrieved": "2026-11-30",
+      "licence": "MIT",
+      "notes": "Licence text of the plotly/datasets repository (evidence for the prices licence)."
+    },
+    {
+      "key": "constituents_datapackage",
+      "file": "raw/s-and-p-500-companies_datapackage.json",
+      "url": "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/b810910b88f2959c93223efebd94ffdb78eb3e3a/datapackage.json",
+      "sha256": "d2ff46bdf2ac7b713f04aaca3021d8a11f500e5abd6b2866aee5b86b2651b565",
+      "bytes": 4694,
+      "retrieved": "2026-11-30",
+      "licence": "CC-BY-SA-4.0",
+      "notes": "Frictionless datapackage descriptor of the constituents data (licence and source fields)."
+    },
+    {
+      "key": "constituents_readme",
+      "file": "raw/s-and-p-500-companies_README.md",
+      "url": "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/b810910b88f2959c93223efebd94ffdb78eb3e3a/README.md",
+      "sha256": "0bfca71aa389c9de900d57ebc0029b4fb4073f9bfae36df552058c9b110fcbac",
+      "bytes": 3207,
+      "retrieved": "2026-11-30",
+      "licence": "CC-BY-SA-4.0",
+      "notes": "README of the constituents repository ('Source and licence' section)."
+    }
+  ]
+}

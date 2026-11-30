@@ -1,0 +1,187 @@
+{
+  "schema": "qtl.instance/v1",
+  "id": "finance/sp500-n16-db-k8-tol5",
+  "template": "hedgedWithin",
+  "domain": "finance",
+  "title": "16 liquid S&P 500 stocks, dollar + beta neutral, at least 8 open, net beta within +-0.05",
+  "trit_meaning": {
+    "-1": "short",
+    "0": "flat",
+    "1": "long"
+  },
+  "units": {
+    "dollars": "equal-notional positions (+1 long, -1 short)",
+    "beta": "0.01 beta per unit notional; coef_i = floor(100*beta_i,2016 + 0.5)",
+    "sector": "equal-notional positions within one GICS sector"
+  },
+  "data": {
+    "factors": [
+      {
+        "name": "dollars",
+        "coef": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        "tol": 0,
+        "lambda": 100
+      },
+      {
+        "name": "beta",
+        "coef": [78, 83, 99, 159, 73, 101, 110, 128, 85, 72, 44, 172, 58, 39, 78, 43],
+        "tol": 5,
+        "lambda": 1
+      }
+    ],
+    "k": 8,
+    "mu": 100,
+    "tickers": ["AAPL", "AMZN", "MSFT", "BAC", "GOOGL", "NFLX", "WFC", "JPM", "GE", "XOM", "PG", "C", "PFE", "T", "GILD", "JNJ"]
+  },
+  "assets": [
+    {
+      "ticker": "AAPL",
+      "security": "Apple Inc.",
+      "sector": "Information Technology",
+      "beta_2016": 0.783286,
+      "beta_2017": 0.857188,
+      "adv_2016_usd": 3983117824.06
+    },
+    {
+      "ticker": "AMZN",
+      "security": "Amazon",
+      "sector": "Consumer Discretionary",
+      "beta_2016": 0.83195,
+      "beta_2017": 0.667435,
+      "adv_2016_usd": 2808690359.76
+    },
+    {
+      "ticker": "MSFT",
+      "security": "Microsoft",
+      "sector": "Information Technology",
+      "beta_2016": 0.985811,
+      "beta_2017": 0.878313,
+      "adv_2016_usd": 1696598762.7
+    },
+    {
+      "ticker": "BAC",
+      "security": "Bank of America",
+      "sector": "Financials",
+      "beta_2016": 1.591596,
+      "beta_2017": 1.795644,
+      "adv_2016_usd": 1674497333.13
+    },
+    {
+      "ticker": "GOOGL",
+      "security": "Alphabet Inc. (Class A)",
+      "sector": "Communication Services",
+      "beta_2016": 0.728066,
+      "beta_2017": 0.729581,
+      "adv_2016_usd": 1492607927.52
+    },
+    {
+      "ticker": "NFLX",
+      "security": "Netflix",
+      "sector": "Communication Services",
+      "beta_2016": 1.010622,
+      "beta_2017": 1.162327,
+      "adv_2016_usd": 1287725402.71
+    },
+    {
+      "ticker": "WFC",
+      "security": "Wells Fargo",
+      "sector": "Financials",
+      "beta_2016": 1.096076,
+      "beta_2017": 1.376075,
+      "adv_2016_usd": 1120594995.59
+    },
+    {
+      "ticker": "JPM",
+      "security": "JPMorgan Chase",
+      "sector": "Financials",
+      "beta_2016": 1.284989,
+      "beta_2017": 1.320526,
+      "adv_2016_usd": 1112664664.3
+    },
+    {
+      "ticker": "GE",
+      "security": "GE Aerospace",
+      "sector": "Industrials",
+      "beta_2016": 0.852157,
+      "beta_2017": 0.937292,
+      "adv_2016_usd": 1073313764.98
+    },
+    {
+      "ticker": "XOM",
+      "security": "ExxonMobil",
+      "sector": "Energy",
+      "beta_2016": 0.723551,
+      "beta_2017": 0.580636,
+      "adv_2016_usd": 1056539327.41
+    },
+    {
+      "ticker": "PG",
+      "security": "Procter & Gamble",
+      "sector": "Consumer Staples",
+      "beta_2016": 0.438617,
+      "beta_2017": 0.286092,
+      "adv_2016_usd": 1021503110.01
+    },
+    {
+      "ticker": "C",
+      "security": "Citigroup",
+      "sector": "Financials",
+      "beta_2016": 1.722928,
+      "beta_2017": 1.390913,
+      "adv_2016_usd": 1016527734.95
+    },
+    {
+      "ticker": "PFE",
+      "security": "Pfizer",
+      "sector": "Health Care",
+      "beta_2016": 0.578796,
+      "beta_2017": 0.582318,
+      "adv_2016_usd": 1002962670.47
+    },
+    {
+      "ticker": "T",
+      "security": "AT&T",
+      "sector": "Communication Services",
+      "beta_2016": 0.385382,
+      "beta_2017": 0.73818,
+      "adv_2016_usd": 917576868.27
+    },
+    {
+      "ticker": "GILD",
+      "security": "Gilead Sciences",
+      "sector": "Health Care",
+      "beta_2016": 0.78015,
+      "beta_2017": 0.787444,
+      "adv_2016_usd": 900634929.12
+    },
+    {
+      "ticker": "JNJ",
+      "security": "Johnson & Johnson",
+      "sector": "Health Care",
+      "beta_2016": 0.432973,
+      "beta_2017": 0.304563,
+      "adv_2016_usd": 849360644.2
+    }
+  ],
+  "provenance": {
+    "dataset": "qtl-finance",
+    "source": "plotly/datasets all_stocks_5yr.csv (daily S&P 500 OHLCV 2013-02-08..2018-02-07) + datasets/s-and-p-500-companies constituents.csv (GICS sector, CIK)",
+    "selection": "top 16 by 2016 average daily dollar volume (close*volume) among the 493 names with complete 2016 closes whose ticker is in constituents.csv, one ticker per CIK",
+    "rows": "close prices 2015-12-31..2016-12-30 (252 daily returns per name); market = equal-weighted mean of 493 names; beta by OLS",
+    "family": "db"
+  },
+  "reference": {
+    "method": "exhaustive",
+    "feasible": true,
+    "status": "OPTIMAL",
+    "optimal": true,
+    "value": 0,
+    "lower_bound": 0,
+    "witness": [-1, -1, -1, -1, -1, -1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 0],
+    "seconds": 2.543071,
+    "objective": "min |beta exposure| s.t. dollars (and sectors) within tol, >= k open",
+    "witness_rule": "lexicographically smallest optimal book (-1 < 0 < +1, tickers in data.tickers order)",
+    "notes": "Exhaustive enumeration of all 3^16 = 43,046,721 books (meet in the middle); CP-SAT proves the same optimum and finds the same canonical witness. seconds = enumeration wall time.",
+    "count": 167846
+  }
+}

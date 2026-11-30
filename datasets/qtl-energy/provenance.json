@@ -1,0 +1,87 @@
+{
+  "dataset": "qtl-energy",
+  "retrieved": "2026-11-30",
+  "notes": "Every file below was downloaded on 2026-11-30 into raw/ (git-ignored) and is re-downloaded and sha256-verified by build.py. 'role: data' files are required inputs and a hash mismatch stops the build; 'role: evidence' files document the licence or units and a mismatch only prints a warning (they live on a moving branch).",
+  "sources": [
+    {
+      "id": "bdg2-electricity",
+      "role": "data",
+      "file": "raw/bdg2_electricity.csv",
+      "url": "https://media.githubusercontent.com/media/buds-lab/building-data-genome-project-2/master/data/meters/raw/electricity.csv",
+      "sha256": "039d909d8981e2d69eaeb366144e6ab7e84fa5e7e216aee42bddd95384a66418",
+      "bytes": 174239039,
+      "retrieved": "2026-11-30",
+      "licence": "CC-BY-SA-4.0",
+      "licence_evidence": "raw/bdg2_LICENSE (repository LICENSE file, first line 'Attribution-ShareAlike 4.0 Unported')",
+      "notes": "Building Data Genome Project 2, raw hourly electricity meter readings, 17,544 rows (2016-01-01 00:00 to 2017-12-31 23:00) x 1,578 meter columns. Unit kWh per hour, per the repository notebook notebooks/03_EDA-meter-reading.ipynb ('meter_reading: meter reading in kilowatt hour (kWh)'). Git LFS object served by media.githubusercontent.com."
+    },
+    {
+      "id": "bdg2-metadata",
+      "role": "data",
+      "file": "raw/bdg2_metadata.csv",
+      "url": "https://media.githubusercontent.com/media/buds-lab/building-data-genome-project-2/master/data/metadata/metadata.csv",
+      "sha256": "992d0b29f24f96ad4332bc4dbb534b7bdd7dd2689aad093f94e93068ecddca02",
+      "bytes": 272024,
+      "retrieved": "2026-11-30",
+      "licence": "CC-BY-SA-4.0",
+      "licence_evidence": "raw/bdg2_LICENSE",
+      "notes": "BDG2 building metadata, 1,636 buildings (building_id, site_id, primaryspaceusage, sub_primaryspaceusage, sqm, timezone, yearbuilt, ...)."
+    },
+    {
+      "id": "uci-ld2011-2014",
+      "role": "data",
+      "file": "raw/uci_electricityloaddiagrams20112014.zip",
+      "url": "https://archive.ics.uci.edu/static/public/321/electricityloaddiagrams20112014.zip",
+      "sha256": "f6c4d0e0df12ecdb9ea008dd6eef3518adb52c559d04a9bac2e1b81dcfc8d4e1",
+      "bytes": 261335609,
+      "retrieved": "2026-11-30",
+      "licence": "CC-BY-4.0",
+      "licence_evidence": "UCI dataset page https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014 (retrieved 2026-11-30) states: 'This dataset is licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) license.' The page is rendered dynamically, so it is quoted here rather than hashed.",
+      "notes": "Zip holds LD2011_2014.txt (710,998,915 bytes): 140,256 rows x 370 clients (MT_001..MT_370), ';' separated, decimal comma, first label 2011-01-01 00:15:00, last 2015-01-01 00:00:00. Unit statement (raw/uci_api_dataset_321.json): 'Values are in kW of each 15 min. To convert values in kWh values must be divided by 4.' Creator: Artur Trindade; DOI 10.24432/C58C86."
+    },
+    {
+      "id": "bdg2-license",
+      "role": "evidence",
+      "file": "raw/bdg2_LICENSE",
+      "url": "https://raw.githubusercontent.com/buds-lab/building-data-genome-project-2/master/LICENSE",
+      "sha256": "1df42bd84afc40e676a0cbf3d34e30e5151e3f0d995a68b406178dad3b0e23dc",
+      "bytes": 21227,
+      "retrieved": "2026-11-30",
+      "licence": "n/a (licence text)",
+      "notes": "Titled 'Attribution-ShareAlike 4.0 Unported'. The body uses the wording of the CC BY-SA 3.0 Unported legal code ('THE WORK (AS DEFINED BELOW)...'); its section 4(b) allows adaptations under 'a later version of this License with the same License Elements', so releasing BDG2-derived files under CC BY-SA 4.0 satisfies either reading."
+    },
+    {
+      "id": "bdg2-readme",
+      "role": "evidence",
+      "file": "raw/bdg2_README.md",
+      "url": "https://raw.githubusercontent.com/buds-lab/building-data-genome-project-2/master/README.md",
+      "sha256": "7f2a1539a17c3183fbfe69b06deea1d976ec9a4c92d34c4ad8d23e5b24fe8ca3",
+      "bytes": 6359,
+      "retrieved": "2026-11-30",
+      "licence": "CC-BY-SA-4.0",
+      "notes": "Source of the BDG2 citation and BibTeX entry Miller2020-yc (Scientific Data 7, 368, 2020, doi:10.1038/s41597-020-00712-x)."
+    },
+    {
+      "id": "bdg2-units-notebook",
+      "role": "evidence",
+      "file": "raw/bdg2_03_EDA-meter-reading.ipynb",
+      "url": "https://raw.githubusercontent.com/buds-lab/building-data-genome-project-2/master/notebooks/03_EDA-meter-reading.ipynb",
+      "sha256": "26be5855bc3cdd28b8d1ea5b6b3137bfc99e999cd21fc95ea3e5d516133ea9cb",
+      "bytes": 971725,
+      "retrieved": "2026-11-30",
+      "licence": "CC-BY-SA-4.0",
+      "notes": "Markdown cell: 'meter_reading: meter reading in kilowatt hour (kWh)'. Used only as evidence for the unit."
+    },
+    {
+      "id": "uci-api-metadata",
+      "role": "evidence",
+      "file": "raw/uci_api_dataset_321.json",
+      "url": "https://archive.ics.uci.edu/api/dataset?id=321",
+      "sha256": "b2dcc4da3b2bb104f2bab064bdf5f1da280fb2446a1a9d464f4319963023f56f",
+      "bytes": 1765,
+      "retrieved": "2026-11-30",
+      "licence": "CC-BY-4.0",
+      "notes": "UCI repository metadata: units ('Values are in kW of each 15 min'), daylight-saving handling ('Every year in March time change day ... the values between 1:00 am and 2:00 am are zero for all points'), creator, DOI 10.24432/C58C86. The UCI BibTeX entry quoted in the card is the one shown on the dataset page."
+    }
+  ]
+}
