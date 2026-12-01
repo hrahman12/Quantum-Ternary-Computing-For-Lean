@@ -4,6 +4,18 @@ This is **Quantum LEAN**: fluxon physics for Lean, any industry.
 
 **Physics proposes. Lean proves.**
 
+**▶ Live demo: https://claude.ai/artifact/QDqLt2MMUt8XBmX9CMWexN**
+
+The fluxon chip pulled apart layer by layer, with the Lean that belongs to each layer. Then
+telecom, energy and finance run live in the browser, beside their Lean lines.
+
+To run the same page from this repository:
+
+```sh
+python3 web/build_demo.py
+cd web/dist && python3 -m http.server 8000     # open http://127.0.0.1:8000/demo_preview.html
+```
+
 A Lean goal of the form `∃ plan, check plan = true` is compiled to a ternary
 Blume–Emery–Griffiths (BEG) energy over trits (−1, 0, +1 flux quanta in rf-SQUID loops). A
 simulated fluxon chip searches that energy landscape with thermal and quantum (tunnelling)
@@ -32,6 +44,8 @@ from OR-Tools CP-SAT.
 | `datasets/qtl-telecom` | Wi-Fi channels 1/6/11 (`noClashWithin`) from the UJIIndoorLoc scans |
 | `datasets/qtl-math` | `linear_combination` certificates (`lincomb`) from Mathlib's own tests |
 | `web/` | The browser app (the "link") with a guided demo; see `web/README.md` |
+| `web/build_demo.py`, `web/src/chip.*`, `web/src/live.*` | The stage demo page linked above: the exploded chip view and the three live demos |
+| `demo/make_toy.py` | The three toy problems the stage demo runs (telecom, energy, finance), checked with `qflux.core` |
 | `design/` | Design brief for the web app, plus our own render assets |
 | `tests/` | pytest suite: brute-force energy and checker equivalence, datasets, engine, web parity |
 
