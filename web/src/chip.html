@@ -1,0 +1,49 @@
+<section id="chip-section" class="cs" aria-labelledby="cs-title">
+  <div class="cs-arc" aria-hidden="true"></div>
+  <div class="cs-track">
+    <div class="cs-stage">
+      <div class="cs-grid" aria-hidden="true"></div>
+      <div class="cs-shadow" aria-hidden="true"></div>
+      <canvas class="cs-canvas" aria-hidden="true"></canvas>
+      <img class="cs-still" src="assets/exploded_layers.jpg" alt="The QFX-1 chip design pulled apart: connectors, six copper layers of the carrier, and the die in the centre." hidden>
+      <svg class="cs-leader" aria-hidden="true"><line x1="0" y1="0" x2="0" y2="0"/><circle r="3.5"/></svg>
+      <div class="cs-minis" aria-hidden="true"></div>
+
+      <header class="cs-head">
+        <p class="cs-kicker">Inside the chip</p>
+        <h2 id="cs-title">Where Lean lives in the chip</h2>
+        <p class="cs-eq" aria-label="The energy the Lean goal compiles to">
+          <span class="cs-eq-l">E(<b data-term="n">n</b>) =</span>
+          <span data-term="D">Σ Δ<sub>i</sub> n<sub>i</sub>²</span><i>+</i>
+          <span data-term="h">Σ h<sub>i</sub> n<sub>i</sub></span><i>+</i>
+          <span data-term="J">Σ J<sub>ij</sub> n<sub>i</sub> n<sub>j</sub></span><i>+</i>
+          <span data-term="K">Σ K<sub>ij</sub> n<sub>i</sub>² n<sub>j</sub>²</span>
+        </p>
+      </header>
+
+      <div class="cs-tag" aria-hidden="true"><span class="cs-tag-k"></span><span class="cs-tag-v"></span></div>
+
+      <article class="cs-card" aria-live="polite">
+        <p class="cs-step"></p>
+        <h3 class="cs-name"></h3>
+        <p class="cs-text"></p>
+        <div class="cs-code">
+          <span class="cs-code-lab"></span>
+          <pre class="cs-lean" tabindex="0"><code></code></pre>
+        </div>
+        <a class="cs-cta" href="#demo" hidden>Run it live <span aria-hidden="true">→</span></a>
+      </article>
+
+      <nav class="cs-rail" aria-label="Chip layers"></nav>
+
+      <div class="cs-ctl">
+        <button type="button" class="cs-prev" aria-label="Previous layer">←</button>
+        <span class="cs-count" aria-hidden="true"></span>
+        <button type="button" class="cs-next" aria-label="Next layer">→</button>
+      </div>
+
+      <p class="cs-load" role="status"></p>
+      <p class="cs-note">QFX-1 is our chip design, drawn from our own CAD. It has not been fabricated. Layer roles follow the design and the energy model.</p>
+    </div>
+  </div>
+</section>
