@@ -475,7 +475,7 @@
   var stat = document.querySelector('.hero .stat');
   if (stat) {
     var loops = 0; DEMOS.forEach(function (d) { loops += Q.core.nTrits(TOY[d.key]); });
-    stat.textContent = DEMOS.length + ' live demos · ' + loops + ' fluxon loops · runs in your browser';
+    stat.textContent = DEMOS.length + ' live demos · ' + loops + ' simulated fluxon loops · runs in your browser';
   }
   select(0, false);
   if ('IntersectionObserver' in window) {

@@ -126,8 +126,10 @@ Rules for the 3D stage:
 - cap the pixel ratio at 2, pause rendering when the stage is off screen;
 - with `prefers-reduced-motion`, do not scrub: show the assembled chip and list the five beats as
   a plain column;
-- the model is QFX-1, a **design that has not been fabricated**. Say so in a small caption
-  ("QFX-1 chip design, rendered from our own CAD. Not fabricated.").
+- the model is QFX-1, which **has been fabricated**. The 3D view is still drawn from CAD, so say
+  so in a small caption ("QFX-1 has been fabricated. This 3D view is drawn from our own CAD, not
+  a photo."). Show no measured numbers until there are published measurements. The chip in the
+  live demos is simulated and has more loops than QFX-1: label it as simulated.
 
 ### 4. Light feature card: "Run it on real data"
 

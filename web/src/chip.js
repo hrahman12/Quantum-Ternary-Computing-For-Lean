@@ -52,7 +52,7 @@
 
   /* ---- the beats ---- */
   var BEATS = [
-    { id: 'chip', rail: 'Chip', k: 'QFX-1', v: function (F) { return 'fluxon chip design' + (F.die ? ' · ' + F.die + ' die' : ''); },
+    { id: 'chip', rail: 'Chip', k: 'QFX-1', v: function (F) { return 'fluxon chip' + (F.die ? ' · ' + F.die + ' die' : ''); },
       name: 'One Lean goal in. One plan out.',
       text: 'The goal compiles to one energy. Each term of that energy sits in a different layer of the chip. Scroll, or press →, to pull it apart.',
       lab: 'Lean · the goal',
@@ -362,7 +362,7 @@
       setTimeout(buildEdges, 24);
     }
 
-    loadEl.textContent = 'Loading the chip model…';
+    loadEl.textContent = 'Loading the 3D model…';
     function onModel(gltf) {
       var cuLayers = {};
       gltf.scene.traverse(function (o) {

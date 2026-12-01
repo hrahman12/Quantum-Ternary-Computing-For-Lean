@@ -66,6 +66,7 @@ PAGE = """<title>Quantum LEAN Live</title>
 
 <section class="hero" id="home">
   <div>
+    <button type="button" class="hero-news" data-go="chip-section"><i aria-hidden="true"></i><span class="k">QFX-1 is fabricated</span><span class="v">Measurements next</span><b aria-hidden="true">→</b></button>
     <h1>Quantum ternary computing for Lean</h1>
     <p class="sub">Physics proposes. Lean proves.</p>
     <div class="cta">
@@ -89,7 +90,7 @@ PAGE = """<title>Quantum LEAN Live</title>
     <h3 class="lv-title"></h3>
     <div class="lv-split">
       <div class="lv-pane">
-        <div class="lv-head"><span><i class="lv-dot"></i>Fluxon chip · simulation</span><span class="lv-simhead"></span></div>
+        <div class="lv-head"><span><i class="lv-dot"></i>Fluxon chip · simulated</span><span class="lv-simhead"></span></div>
         <div class="lv-fig"><canvas role="img" aria-label="The problem, coloured by the chip’s current trits"></canvas></div>
         <div class="lv-legend"></div>
         <div class="lv-chip"><canvas role="img" aria-label="The loops of the chip between a pair of rails, and the energy sweep by sweep"></canvas></div>
@@ -111,7 +112,7 @@ PAGE = """<title>Quantum LEAN Live</title>
 </section>
 
 <footer class="foot">
-  <p>Quantum LEAN, stage demo. The chip is simulated: a stochastic model of phase-slip kinetics with a tunnelling-rate term. No speedup over classical solvers is claimed. Each run above is computed in this page and shown at viewing speed; its answer is judged by the exact checker. The Lean kernel does not run in this page: the lines under “On stage in Lean” are quoted from the deck. QFX-1 is a chip design and has not been fabricated. The three problems are toy data in the shapes the deck states.</p>
+  <p>Quantum LEAN, stage demo. QFX-1, our first fluxon chip, has been fabricated. No measurements from it appear on this page, and the 3D view is drawn from our CAD, not a photo. The chip in the live demos is simulated: a stochastic model of phase-slip kinetics with a tunnelling-rate term. It has more loops than QFX-1 and is not yet calibrated against it. No speedup over classical solvers is claimed. Each run above is computed in this page and shown at viewing speed; its answer is judged by the exact checker. The Lean kernel does not run in this page: the lines under “On stage in Lean” are quoted from the deck. The three problems are toy data in the shapes the deck states.</p>
 </footer>
 """
 
