@@ -1,4 +1,6 @@
-# Quantum LEAN: quantum ternary computing for Lean
+# Quantum Ternary Computing for Lean
+
+This is **Quantum LEAN**: fluxon physics for Lean, any industry.
 
 **Physics proposes. Lean proves.**
 
@@ -78,7 +80,8 @@ Raw downloads are not committed. Each `datasets/*/build.py` fetches its sources 
   "not yet kernel-checked".
 - **Web app look:** being restyled to the brief in `design/BRIEF.md`.
 
-## Data licences
+## Licence
 
-Each dataset card lists its sources and their licences. Mathlib-derived material is Apache-2.0;
-see `datasets/qtl-math/LICENSE-mathlib.txt`.
+The code is MIT-licensed (see `LICENSE`). Each dataset keeps its source's licence, as listed in
+its dataset card. Mathlib-derived material is Apache-2.0; see
+`datasets/qtl-math/LICENSE-mathlib.txt`.
