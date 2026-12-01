@@ -9,6 +9,16 @@ Lean kernel decides it with `decide`. The engine is never trusted.
 This file is the contract between the parts. `qflux/core.py` is its executable form and is
 **owned by the lead**. Do not edit it; report problems instead.
 
+**Repository.** `https://github.com/hrahman12/Quantum-Ternary-Computing-For-Lean`, branch `main`.
+All paths below are relative to the repository root (a dataset lives at
+`datasets/qtl-<domain>/`, so its URL is `<repository>/tree/main/datasets/qtl-<domain>`).
+The code is MIT-licensed (`LICENSE`); each dataset keeps its sources' licences.
+
+**Lean status.** No Lean toolchain is installed where this is built, and `lean/` does not exist
+yet. Until `lake build` has run on a generated theorem, every surface (README, cards, CLI, web)
+says **"not yet kernel-checked"** and never states in the present tense that the kernel checked
+something. What is checked today is the exact checker (`qflux/core.py`, ported to `web/src/core.js`).
+
 ## 1. Layout and ownership
 
 | Path | What | Owner |
@@ -20,7 +30,8 @@ This file is the contract between the parts. `qflux/core.py` is its executable f
 | `datasets/qtl-telecom/` | real Wi-Fi measurements (UJIIndoorLoc) → channel-plan instances | telecom data |
 | `datasets/qtl-math/` | real Mathlib goal shapes → linear-combination certificate instances | math data |
 | `lean/` | Lake package `QFlux`: templates, physics theorems, generated data, demos, `qflux` tactic | lean |
-| `web/` | the browser app (the “link”) and its guided demo | web |
+| `web/` | the site: front page, the working public tier (app), the guided demo | web |
+| `design/` | design brief (`BRIEF.md`) and our own image and 3D assets | lead |
 
 Python: `python3` with numpy, pandas, pyarrow and OR-Tools are installed. Node 22 is available.
 Playwright and Chromium are pre-installed (`require('playwright')`). Raw downloads go in a
@@ -104,7 +115,12 @@ scale (the median absolute non-zero coefficient). It implements the deck's “en
   - physics="thermal" sets A_q = 0.
 - **Moves.** A single slip changes one trit by ±1 (−1↔0↔+1; no direct −1↔+1). An optional pair hop
   (n_i+1, n_j−1) conserves Σn and is used by balance and hedge.
-- **Schedule.** β(s) is geometric. There are 32 replicas and up to 6 restarts; the best read-out is kept.
+- **Schedule.** β(s) is geometric. There are 32 replicas and up to 6 tries (so at most 5
+  restarts); the best read-out is kept.
+- **Read-out protocol.** `deck` (default): the chip is read every 31 sweeps and at the end of the
+  schedule, up to 3 distinct read-outs are offered to the checker at each read point, and a try
+  stops at the first accepted one. `end`: one read-out per try, at the end of its schedule. The
+  benchmark reports both. Every result carries `checker_calls`.
 - **Statistics.** Count every slip and how many were tunnelling events (the fraction of v
   contributed by the A_q term).
 - **Chip model** (`device` options):
@@ -112,11 +128,14 @@ scale (the median absolute non-zero coefficient). It implements the deck's “en
   - `flux_noise=σ`: a static Gaussian bias plus a slow drift added to h, in units of the scale;
   - `readout=p`: each read reports a different n with probability p;
   - `reads=R`: plurality vote, ties to the smallest |n|;
-  - `spares=S`: a hot self-test flags loops that never slip and remaps up to S of them to spare loops.
+  - `spares=S`: a hot self-test (always 32 replicas, whatever the run uses) flags loops that never
+    slip and remaps up to S of them to spare loops.
 - **API.** `solve(beg_json, *, physics, sweeps, replicas, restarts, seed, device, pair_moves,
-  check=callable, trace=True)` returns the best trits, energy, sweeps, slips, the tunnelled fraction,
-  the per-sweep best-energy trace and the restart count. With `check`, the engine restarts until the
-  checker accepts or restarts run out, exactly like “try 1, try 2 …” in the deck.
+  protocol, check=callable, trace=True)` returns the best trits, energy, sweeps, slips, the
+  tunnelled fraction, the best-energy trace (downsampled to at most 500 points) and the number of
+  tries. `restarts` is the maximum number of tries. With `check`, the engine tries again until the
+  checker accepts or the tries run out, like “try 1, try 2 …” in the deck. The Python engine and
+  the web port use the same field names with the same meaning.
 
 Honesty: this is a stochastic model of phase-slip kinetics with a tunnelling-rate term
 (Caldeira–Leggett style). It is not a simulation of quantum dynamics, and no speedup over
@@ -151,22 +170,47 @@ the industry templates.
   `decide`. The math template needs Mathlib's `linear_combination`; it is emitted as text and
   checked by `core.check_lincomb` unless Mathlib is available.
 
-## 7. Web app (`web/`): the link
+## 7. The site (`web/`): the link
 
-A static site that runs entirely in the browser: no server, no network calls.
-- `web/index.html`, `web/app.js`, and `web/engine.js`, a Web-Worker port of `qflux/engine.py`.
-- `web/core.js`: a port of the `core.py` checkers and compilers, using BigInt where integers can
-  exceed 2^53.
-- `web/data/catalog.json` and `web/data/instances/*.json`, copied from the datasets.
-- Pick a domain and an instance and see the real data (map/graph, load curves, betas, goal). Then:
+A static site that runs entirely in the browser. The design contract is `design/BRIEF.md`.
+
+**Sources and build.** Hand-written sources are in `web/src/` (`index.html`, CSS, `core.js`,
+`engine.js`, `app.js` and any further modules). `python3 web/build.py` writes `web/dist/`:
+- `dist/index.html`: the page with its CSS and JS inlined, in the Artifact page format (no
+  `<!doctype>`, `<html>`, `<head>` or `<body>` tags of its own; `<title>` and `<style>` first);
+- `dist/data/`: `catalog.json`, the dataset stats and the instances (bundled per domain, at most 60
+  files in all, each under 16 MB), fetched by relative URL;
+- `dist/assets/`: our images and the 3D model.
+`web/core.js` is a port of the `core.py` checkers and compilers (BigInt where integers can exceed
+2^53); `web/engine.js` is a Web-Worker port of `qflux/engine.py`.
+
+**External resources.** Scripts only from cdnjs.cloudflare.com, cdn.jsdelivr.net/npm/ or
+unpkg.com, pinned to an exact version; fonts only from Google Fonts. Everything else is inline or
+a file beside the page. The page must still work when a CDN script fails to load.
+
+**Front page.** Explains the product and leads into the app (see the brief).
+
+**Public tier (the app). It must really work, with no sign-in:**
+- pick a domain and one of the real instances and see the real data (map/graph, load curves,
+  betas, goal), then
   1. compile, showing the Δ, h, J and K counts;
   2. run the chip live, with an energy trace, slip counter and tunnelled %;
-  3. check exactly;
-  4. see the generated Lean theorem and its witness.
+  3. check exactly, beside the classical reference;
+  4. get the Lean theorem and its witness (copy, and save as a file where the page may);
+- **bring your own problem**: build an instance of any of the four templates from pasted numbers
+  (an edge list; a loads table; a factor table; equations) or paste a `qtl.instance/v1` JSON; it
+  is validated, compiled, run and checked like a dataset instance, and never leaves the browser;
+- controls for physics (tunnelling/thermal) and the device (trapped, flux_noise, readout, spares,
+  reads);
+- **stated limits, enforced in code**: at most 128 loops (trits plus spares), 20,000 sweeps per
+  try, 6 tries, 32 replicas. A larger problem is refused with a clear message;
+- datasets: each card's sources, licences, sizes and stats, read from the dataset files, with
+  links to the repository;
+- tiers: Public (live), Cloud + templates and Fluxon hardware (both **not available yet**; no
+  prices, no dates, no customer or partner claims). A viewer can register interest; that is the
+  only thing the site stores about anyone, and it works without it.
 
-  There are controls for physics (tunnelling/thermal) and the device (trapped, flux_noise,
-  readout, spares, reads).
-- **Guided demo**: a step-by-step tour that runs the deck's six demos on real data:
+**Guided demo.** A step-by-step tour that runs the deck's six demos on real data:
   1. telecom;
   2. energy;
   3. finance;
@@ -174,13 +218,13 @@ A static site that runs entirely in the browser: no server, no network calls.
   5. a noisy chip, then with fault tolerance;
   6. tunnelling off.
 
-  Every number shown comes from a computation or a dataset file, never typed by hand.
-- Works at phone width, light and dark themes, no external network (all JS inline or local files).
+Every number shown comes from a computation or a dataset file, never typed by hand. Works at
+phone width (400 px, no horizontal scroll) and in light and dark themes.
 
 ## 8. Rules for every part
 
 - Real data only for the industry datasets; every number traces to a source file and a build step.
 - No invented results. If something cannot be done (a host is blocked, a solve times out), record
   it in the card or README and move on.
-- Tests: `python3 -m pytest -q` from `quantum-lean/` must pass. Each owner adds tests in `tests/`
+- Tests: `python3 -m pytest -q` from the repository root must pass. Each owner adds tests in `tests/`
   named after their part (`test_energy.py`, `test_engine.py`, ...).
