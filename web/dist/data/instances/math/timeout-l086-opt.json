@@ -1,0 +1,756 @@
+{
+ "data": {
+  "digits": 1,
+  "exp": 1,
+  "field": "Q",
+  "goal": {
+   "lhs": [
+    [
+     -2,
+     1,
+     {
+      "a": 1
+     }
+    ],
+    [
+     1,
+     1,
+     {
+      "b": 1
+     }
+    ],
+    [
+     2,
+     1,
+     {
+      "c": 1
+     }
+    ],
+    [
+     1,
+     1,
+     {
+      "d": 1
+     }
+    ],
+    [
+     -3,
+     1,
+     {
+      "f": 1
+     }
+    ],
+    [
+     -1,
+     1,
+     {
+      "g": 1
+     }
+    ],
+    [
+     3,
+     1,
+     {
+      "h": 1
+     }
+    ],
+    [
+     -3,
+     1,
+     {
+      "i": 1
+     }
+    ]
+   ],
+   "rhs": []
+  },
+  "hyps": [
+   {
+    "lhs": [
+     [
+      -1,
+      1,
+      {
+       "e": 1
+      }
+     ],
+     [
+      1,
+      1,
+      {
+       "g": 1
+      }
+     ],
+     [
+      -1,
+      1,
+      {
+       "h": 1
+      }
+     ],
+     [
+      1,
+      1,
+      {
+       "i": 1
+      }
+     ]
+    ],
+    "name": "h0",
+    "rhs": []
+   },
+   {
+    "lhs": [
+     [
+      1,
+      1,
+      {
+       "b": 1
+      }
+     ],
+     [
+      -1,
+      1,
+      {
+       "d": 1
+      }
+     ],
+     [
+      -1,
+      1,
+      {
+       "e": 1
+      }
+     ],
+     [
+      1,
+      1,
+      {
+       "f": 1
+      }
+     ],
+     [
+      1,
+      1,
+      {
+       "g": 1
+      }
+     ],
+     [
+      1,
+      1,
+      {
+       "i": 1
+      }
+     ]
+    ],
+    "name": "h1",
+    "rhs": []
+   },
+   {
+    "lhs": [
+     [
+      -1,
+      1,
+      {
+       "b": 1
+      }
+     ],
+     [
+      1,
+      1,
+      {
+       "j": 1
+      }
+     ]
+    ],
+    "name": "h2",
+    "rhs": []
+   },
+   {
+    "lhs": [
+     [
+      1,
+      1,
+      {
+       "c": 1
+      }
+     ],
+     [
+      1,
+      1,
+      {
+       "d": 1
+      }
+     ],
+     [
+      -1,
+      1,
+      {
+       "f": 1
+      }
+     ],
+     [
+      -1,
+      1,
+      {
+       "i": 1
+      }
+     ]
+    ],
+    "name": "h3",
+    "rhs": []
+   },
+   {
+    "lhs": [
+     [
+      1,
+      1,
+      {
+       "b": 1
+      }
+     ],
+     [
+      1,
+      1,
+      {
+       "c": 1
+      }
+     ],
+     [
+      1,
+      1,
+      {
+       "e": 1
+      }
+     ],
+     [
+      -1,
+      1,
+      {
+       "g": 1
+      }
+     ],
+     [
+      -1,
+      1,
+      {
+       "h": 1
+      }
+     ],
+     [
+      1,
+      1,
+      {
+       "i": 1
+      }
+     ],
+     [
+      1,
+      1,
+      {
+       "j": 1
+      }
+     ]
+    ],
+    "name": "h4",
+    "rhs": []
+   },
+   {
+    "lhs": [
+     [
+      -1,
+      1,
+      {
+       "a": 1
+      }
+     ],
+     [
+      1,
+      1,
+      {
+       "b": 1
+      }
+     ],
+     [
+      1,
+      1,
+      {
+       "d": 1
+      }
+     ],
+     [
+      1,
+      1,
+      {
+       "f": 1
+      }
+     ],
+     [
+      -1,
+      1,
+      {
+       "h": 1
+      }
+     ],
+     [
+      -1,
+      1,
+      {
+       "i": 1
+      }
+     ]
+    ],
+    "name": "h5",
+    "rhs": []
+   },
+   {
+    "lhs": [
+     [
+      1,
+      1,
+      {
+       "a": 1
+      }
+     ],
+     [
+      1,
+      1,
+      {
+       "d": 1
+      }
+     ],
+     [
+      1,
+      1,
+      {
+       "e": 1
+      }
+     ],
+     [
+      -1,
+      1,
+      {
+       "g": 1
+      }
+     ],
+     [
+      -1,
+      1,
+      {
+       "h": 1
+      }
+     ]
+    ],
+    "name": "h6",
+    "rhs": []
+   },
+   {
+    "lhs": [
+     [
+      -1,
+      1,
+      {
+       "a": 1
+      }
+     ],
+     [
+      1,
+      1,
+      {
+       "d": 1
+      }
+     ],
+     [
+      -1,
+      1,
+      {
+       "f": 1
+      }
+     ],
+     [
+      -1,
+      1,
+      {
+       "h": 1
+      }
+     ],
+     [
+      1,
+      1,
+      {
+       "j": 1
+      }
+     ]
+    ],
+    "name": "h7",
+    "rhs": []
+   },
+   {
+    "lhs": [
+     [
+      1,
+      1,
+      {
+       "a": 1
+      }
+     ],
+     [
+      -1,
+      1,
+      {
+       "d": 1
+      }
+     ],
+     [
+      1,
+      1,
+      {
+       "e": 1
+      }
+     ],
+     [
+      1,
+      1,
+      {
+       "f": 1
+      }
+     ],
+     [
+      1,
+      1,
+      {
+       "g": 1
+      }
+     ],
+     [
+      1,
+      1,
+      {
+       "h": 1
+      }
+     ],
+     [
+      -1,
+      1,
+      {
+       "i": 1
+      }
+     ],
+     [
+      1,
+      1,
+      {
+       "j": 1
+      }
+     ]
+    ],
+    "name": "h8",
+    "rhs": []
+   },
+   {
+    "lhs": [
+     [
+      -1,
+      1,
+      {
+       "a": 1
+      }
+     ],
+     [
+      1,
+      1,
+      {
+       "b": 1
+      }
+     ],
+     [
+      1,
+      1,
+      {
+       "c": 1
+      }
+     ],
+     [
+      -1,
+      1,
+      {
+       "e": 1
+      }
+     ],
+     [
+      -1,
+      1,
+      {
+       "f": 1
+      }
+     ],
+     [
+      1,
+      1,
+      {
+       "h": 1
+      }
+     ],
+     [
+      1,
+      1,
+      {
+       "j": 1
+      }
+     ]
+    ],
+    "name": "h9",
+    "rhs": []
+   }
+  ],
+  "multipliers": [
+   {},
+   {
+    "a": 1
+   },
+   {
+    "b": 1
+   },
+   {
+    "c": 1
+   },
+   {
+    "d": 1
+   },
+   {
+    "f": 1
+   }
+  ],
+  "ring": "ℤ",
+  "vars": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e",
+   "f",
+   "g",
+   "h",
+   "i",
+   "j"
+  ]
+ },
+ "domain": "math",
+ "id": "math/timeout-l086-opt",
+ "provenance": {
+  "certificate_source": "cp-sat",
+  "commit": "5780ca6d312a579165324de76d459a0a57651f4f",
+  "copyright": null,
+  "dataset": "qtl-math",
+  "digits_rule": "fewest digits that hold any certificate (CP-SAT min max |c|)",
+  "duplicates": [],
+  "family": "timeout-l086",
+  "file": "MathlibTest/TacticTimeout.lean",
+  "flags": [],
+  "goal_text": "-2*a + b + 2*c + d + -3*f + -g + 3*h + -3*i = 0",
+  "hyps_text": [
+   "-e + g + -h + i = 0",
+   "b + -d + -e + f + g + i = 0",
+   "-b + j = 0",
+   "c + d + -f + -i = 0",
+   "b + c + e + -g + -h + i + j = 0",
+   "-a + b + d + f + -h + -i = 0",
+   "a + d + e + -g + -h = 0",
+   "-a + d + -f + -h + j = 0",
+   "a + -d + e + f + g + h + -i + j = 0",
+   "-a + b + c + -e + -f + h + j = 0"
+  ],
+  "lean_source": "theorem linear_combination_with_10_terms\n    (a b c d e f g h i j : Int)\n    (h0 : -e + g + -h + i = 0)\n    (h1 : b + -d + -e + f + g + i = 0)\n    (h2 : -b + j = 0)\n    (h3 : c + d + -f + -i = 0)\n    (h4 : b + c + e + -g + -h + i + j = 0)\n    (h5 : -a + b + d + f + -h + -i = 0)\n    (h6 : a + d + e + -g + -h = 0)\n    (h7 : -a + d + -f + -h + j = 0)\n    (h8 : a + -d + e + f + g + h + -i + j = 0)\n    (h9 : -a + b + c + -e + -f + h + j = 0) :\n      -2*a + b + 2*c + d + -3*f + -g + 3*h + -3*i = 0 := by\n  check_timeouts 250 => nlinarith",
+  "licence": "Apache-2.0",
+  "licence_file": "LICENSE-mathlib.txt",
+  "lines": [
+   86,
+   99
+  ],
+  "mathlib_certificate": null,
+  "multiplier_rule": "all monomials of degree <= 1 in the goal's and certificate's variables (a, b, c, d, f, g, h, i), graded order; capped at 64 trits by keeping the certificate's monomials and the first decoys",
+  "note": "The source proves this theorem with nlinarith (under check_timeouts) and gives no certificate; the reference certificate is CP-SAT's.",
+  "ring": "ℤ",
+  "rung": "opt",
+  "source": "Mathlib4",
+  "source_id": "timeout",
+  "url": "https://github.com/leanprover-community/mathlib4/blob/5780ca6d312a579165324de76d459a0a57651f4f/MathlibTest/TacticTimeout.lean#L86-L99"
+ },
+ "reference": {
+  "coefficients": [
+   [
+    -1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    -1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    -1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    -1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "deterministic_time": 0.0,
+  "digits_bound": 1,
+  "energy": 0,
+  "feasible": true,
+  "lean_certificate": "linear_combination -h0 - h1 - h2 + h3 - h6 + h9",
+  "lower_bound": 0,
+  "max_coef": 1,
+  "method": "cp-sat",
+  "min_digits": 1,
+  "min_max_coef": 1,
+  "n_certificates": 1,
+  "n_certificates_capped": false,
+  "notes": "value = number of non-zero residual monomials of the witness (0: exact certificate). The witness is CP-SAT's certificate; CP-SAT proved that the smallest possible max |coefficient| with these multipliers is 1 (1 digit), and counted 1 certificate(s) within |c| <= 1.",
+  "optimal": true,
+  "seconds": 0.008,
+  "solver": "OR-Tools CP-SAT 9.15.6755 (num_workers=1, random_seed=0, max_deterministic_time=30 per call)",
+  "status": "OPTIMAL",
+  "value": 0,
+  "witness": [
+   -1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   -1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   -1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   -1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "witness_source": "cp-sat"
+ },
+ "schema": "qtl.instance/v1",
+ "template": "lincomb",
+ "title": "-2*a + b + 2*c + d + -3*f + -g + 3*h + -3*i = 0 from h0, h1, h2, h3, h4, h5, h6, h7, h8, h9 over ℤ (TacticTimeout.lean:86); opt: 1 digit, 60 trits",
+ "trit_meaning": {
+  "-1": "balanced-ternary digit -1",
+  "0": "balanced-ternary digit 0",
+  "1": "balanced-ternary digit +1"
+ },
+ "units": {
+  "coefficients": "integers, one balanced-ternary number of `digits` trits per (hypothesis, multiplier), least significant digit first"
+ }
+}

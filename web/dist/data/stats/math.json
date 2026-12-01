@@ -1,0 +1,2237 @@
+{
+ "counts": {
+  "declarations": 173,
+  "duplicates": 32,
+  "families": 32,
+  "families_by_certificate_source": {
+   "cp-sat": 1,
+   "mathlib": 25,
+   "polyrith-recorded": 6
+  },
+  "families_with_unique_certificate": 26,
+  "feasible": 32,
+  "goal_only": 1,
+  "infeasible": 9,
+  "instances": 41,
+  "mathlib_not_minimal": 0,
+  "rungs": {
+   "infeasible": 9,
+   "mathlib": 31,
+   "opt": 1
+  },
+  "skipped": 109,
+  "with_certificate": 63
+ },
+ "dataset": "qtl-math",
+ "families": {
+  "lcdoc-l238": {
+   "certificate_source": "mathlib",
+   "duplicates": 0,
+   "exp": 1,
+   "lines": [
+    238,
+    240
+   ],
+   "min_digits": 1,
+   "min_max_coef": 1,
+   "n_hyps": 2,
+   "n_multipliers": 5,
+   "ring": "ℤ",
+   "rungs": {
+    "mathlib": {
+     "digits": 1,
+     "feasible": true,
+     "n_trits": 10
+    }
+   },
+   "source_id": "lcdoc"
+  },
+  "lcdoc-l245": {
+   "certificate_source": "mathlib",
+   "duplicates": 0,
+   "exp": 1,
+   "lines": [
+    245,
+    246
+   ],
+   "min_digits": 1,
+   "min_max_coef": 1,
+   "n_hyps": 1,
+   "n_multipliers": 3,
+   "ring": "R with [CommRing]",
+   "rungs": {
+    "mathlib": {
+     "digits": 1,
+     "feasible": true,
+     "n_trits": 3
+    }
+   },
+   "source_id": "lcdoc"
+  },
+  "lct-l021": {
+   "certificate_source": "mathlib",
+   "duplicates": 5,
+   "exp": 1,
+   "lines": [
+    21,
+    22
+   ],
+   "min_digits": 1,
+   "min_max_coef": 1,
+   "n_hyps": 1,
+   "n_multipliers": 3,
+   "ring": "ℤ",
+   "rungs": {
+    "mathlib": {
+     "digits": 1,
+     "feasible": true,
+     "n_trits": 3
+    }
+   },
+   "source_id": "lct"
+  },
+  "lct-l027": {
+   "certificate_source": "mathlib",
+   "duplicates": 0,
+   "exp": 1,
+   "lines": [
+    27,
+    28
+   ],
+   "min_digits": 2,
+   "min_max_coef": 2,
+   "n_hyps": 2,
+   "n_multipliers": 2,
+   "ring": "ℤ",
+   "rungs": {
+    "mathlib": {
+     "digits": 2,
+     "feasible": true,
+     "n_trits": 8
+    }
+   },
+   "source_id": "lct"
+  },
+  "lct-l030": {
+   "certificate_source": "mathlib",
+   "duplicates": 4,
+   "exp": 1,
+   "lines": [
+    30,
+    31
+   ],
+   "min_digits": 2,
+   "min_max_coef": 2,
+   "n_hyps": 2,
+   "n_multipliers": 3,
+   "ring": "ℤ",
+   "rungs": {
+    "infeasible": {
+     "digits": 1,
+     "feasible": false,
+     "n_trits": 6
+    },
+    "mathlib": {
+     "digits": 2,
+     "feasible": true,
+     "n_trits": 12
+    }
+   },
+   "source_id": "lct"
+  },
+  "lct-l036": {
+   "certificate_source": "mathlib",
+   "duplicates": 3,
+   "exp": 1,
+   "lines": [
+    36,
+    37
+   ],
+   "min_digits": 2,
+   "min_max_coef": 2,
+   "n_hyps": 2,
+   "n_multipliers": 3,
+   "ring": "ℤ",
+   "rungs": {
+    "infeasible": {
+     "digits": 1,
+     "feasible": false,
+     "n_trits": 6
+    },
+    "mathlib": {
+     "digits": 2,
+     "feasible": true,
+     "n_trits": 12
+    }
+   },
+   "source_id": "lct"
+  },
+  "lct-l042": {
+   "certificate_source": "mathlib",
+   "duplicates": 0,
+   "exp": 1,
+   "lines": [
+    42,
+    43
+   ],
+   "min_digits": 2,
+   "min_max_coef": 3,
+   "n_hyps": 2,
+   "n_multipliers": 2,
+   "ring": "ℤ",
+   "rungs": {
+    "mathlib": {
+     "digits": 2,
+     "feasible": true,
+     "n_trits": 8
+    }
+   },
+   "source_id": "lct"
+  },
+  "lct-l045": {
+   "certificate_source": "mathlib",
+   "duplicates": 4,
+   "exp": 1,
+   "lines": [
+    45,
+    46
+   ],
+   "min_digits": 2,
+   "min_max_coef": 3,
+   "n_hyps": 2,
+   "n_multipliers": 2,
+   "ring": "ℤ",
+   "rungs": {
+    "mathlib": {
+     "digits": 2,
+     "feasible": true,
+     "n_trits": 8
+    }
+   },
+   "source_id": "lct"
+  },
+  "lct-l051": {
+   "certificate_source": "mathlib",
+   "duplicates": 0,
+   "exp": 1,
+   "lines": [
+    51,
+    52
+   ],
+   "min_digits": 2,
+   "min_max_coef": 3,
+   "n_hyps": 2,
+   "n_multipliers": 2,
+   "ring": "ℤ",
+   "rungs": {
+    "mathlib": {
+     "digits": 2,
+     "feasible": true,
+     "n_trits": 8
+    }
+   },
+   "source_id": "lct"
+  },
+  "lct-l070": {
+   "certificate_source": "mathlib",
+   "duplicates": 1,
+   "exp": 1,
+   "lines": [
+    70,
+    71
+   ],
+   "min_digits": 2,
+   "min_max_coef": 2,
+   "n_hyps": 3,
+   "n_multipliers": 4,
+   "ring": "ℝ",
+   "rungs": {
+    "infeasible": {
+     "digits": 1,
+     "feasible": false,
+     "n_trits": 12
+    },
+    "mathlib": {
+     "digits": 2,
+     "feasible": true,
+     "n_trits": 24
+    }
+   },
+   "source_id": "lct"
+  },
+  "lct-l073": {
+   "certificate_source": "mathlib",
+   "duplicates": 1,
+   "exp": 1,
+   "lines": [
+    73,
+    75
+   ],
+   "min_digits": 2,
+   "min_max_coef": 4,
+   "n_hyps": 3,
+   "n_multipliers": 2,
+   "ring": "ℝ",
+   "rungs": {
+    "infeasible": {
+     "digits": 1,
+     "feasible": false,
+     "n_trits": 6
+    },
+    "mathlib": {
+     "digits": 2,
+     "feasible": true,
+     "n_trits": 12
+    }
+   },
+   "source_id": "lct"
+  },
+  "lct-l081": {
+   "certificate_source": "mathlib",
+   "duplicates": 3,
+   "exp": 1,
+   "lines": [
+    81,
+    83
+   ],
+   "min_digits": 2,
+   "min_max_coef": 2,
+   "n_hyps": 3,
+   "n_multipliers": 5,
+   "ring": "ℝ",
+   "rungs": {
+    "infeasible": {
+     "digits": 1,
+     "feasible": false,
+     "n_trits": 15
+    },
+    "mathlib": {
+     "digits": 2,
+     "feasible": true,
+     "n_trits": 30
+    }
+   },
+   "source_id": "lct"
+  },
+  "lct-l089": {
+   "certificate_source": "mathlib",
+   "duplicates": 1,
+   "exp": 1,
+   "lines": [
+    89,
+    91
+   ],
+   "min_digits": 2,
+   "min_max_coef": 3,
+   "n_hyps": 4,
+   "n_multipliers": 5,
+   "ring": "ℚ",
+   "rungs": {
+    "infeasible": {
+     "digits": 1,
+     "feasible": false,
+     "n_trits": 20
+    },
+    "mathlib": {
+     "digits": 2,
+     "feasible": true,
+     "n_trits": 40
+    }
+   },
+   "source_id": "lct"
+  },
+  "lct-l093": {
+   "certificate_source": "mathlib",
+   "duplicates": 1,
+   "exp": 1,
+   "lines": [
+    93,
+    95
+   ],
+   "min_digits": 2,
+   "min_max_coef": 2,
+   "n_hyps": 4,
+   "n_multipliers": 5,
+   "ring": "ℚ",
+   "rungs": {
+    "infeasible": {
+     "digits": 1,
+     "feasible": false,
+     "n_trits": 20
+    },
+    "mathlib": {
+     "digits": 2,
+     "feasible": true,
+     "n_trits": 40
+    }
+   },
+   "source_id": "lct"
+  },
+  "lct-l111": {
+   "certificate_source": "mathlib",
+   "duplicates": 1,
+   "exp": 1,
+   "lines": [
+    111,
+    111
+   ],
+   "min_digits": 1,
+   "min_max_coef": 1,
+   "n_hyps": 1,
+   "n_multipliers": 3,
+   "ring": "ℤ",
+   "rungs": {
+    "mathlib": {
+     "digits": 1,
+     "feasible": true,
+     "n_trits": 3
+    }
+   },
+   "source_id": "lct"
+  },
+  "lct-l113": {
+   "certificate_source": "mathlib",
+   "duplicates": 1,
+   "exp": 1,
+   "lines": [
+    113,
+    113
+   ],
+   "min_digits": 1,
+   "min_max_coef": 1,
+   "n_hyps": 1,
+   "n_multipliers": 4,
+   "ring": "ℤ",
+   "rungs": {
+    "mathlib": {
+     "digits": 1,
+     "feasible": true,
+     "n_trits": 4
+    }
+   },
+   "source_id": "lct"
+  },
+  "lct-l115": {
+   "certificate_source": "mathlib",
+   "duplicates": 1,
+   "exp": 1,
+   "lines": [
+    115,
+    116
+   ],
+   "min_digits": 1,
+   "min_max_coef": 1,
+   "n_hyps": 2,
+   "n_multipliers": 4,
+   "ring": "ℤ",
+   "rungs": {
+    "mathlib": {
+     "digits": 1,
+     "feasible": true,
+     "n_trits": 8
+    }
+   },
+   "source_id": "lct"
+  },
+  "lct-l118": {
+   "certificate_source": "mathlib",
+   "duplicates": 2,
+   "exp": 1,
+   "lines": [
+    118,
+    120
+   ],
+   "min_digits": 2,
+   "min_max_coef": 2,
+   "n_hyps": 2,
+   "n_multipliers": 6,
+   "ring": "ℚ",
+   "rungs": {
+    "infeasible": {
+     "digits": 1,
+     "feasible": false,
+     "n_trits": 12
+    },
+    "mathlib": {
+     "digits": 2,
+     "feasible": true,
+     "n_trits": 24
+    }
+   },
+   "source_id": "lct"
+  },
+  "lct-l122": {
+   "certificate_source": "mathlib",
+   "duplicates": 1,
+   "exp": 1,
+   "lines": [
+    122,
+    123
+   ],
+   "min_digits": 1,
+   "min_max_coef": 1,
+   "n_hyps": 2,
+   "n_multipliers": 6,
+   "ring": "α with [CommRing]",
+   "rungs": {
+    "mathlib": {
+     "digits": 1,
+     "feasible": true,
+     "n_trits": 12
+    }
+   },
+   "source_id": "lct"
+  },
+  "lct-l125": {
+   "certificate_source": "mathlib",
+   "duplicates": 1,
+   "exp": 1,
+   "lines": [
+    125,
+    126
+   ],
+   "min_digits": 2,
+   "min_max_coef": 2,
+   "n_hyps": 1,
+   "n_multipliers": 5,
+   "ring": "ℚ",
+   "rungs": {
+    "mathlib": {
+     "digits": 2,
+     "feasible": true,
+     "n_trits": 10
+    }
+   },
+   "source_id": "lct"
+  },
+  "lct-l128": {
+   "certificate_source": "mathlib",
+   "duplicates": 0,
+   "exp": 1,
+   "lines": [
+    128,
+    128
+   ],
+   "min_digits": 1,
+   "min_max_coef": 1,
+   "n_hyps": 1,
+   "n_multipliers": 6,
+   "ring": "ℤ",
+   "rungs": {
+    "mathlib": {
+     "digits": 1,
+     "feasible": true,
+     "n_trits": 6
+    }
+   },
+   "source_id": "lct"
+  },
+  "lct-l248": {
+   "certificate_source": "mathlib",
+   "duplicates": 0,
+   "exp": 1,
+   "lines": [
+    248,
+    250
+   ],
+   "min_digits": 2,
+   "min_max_coef": 2,
+   "n_hyps": 2,
+   "n_multipliers": 2,
+   "ring": "ℤ",
+   "rungs": {
+    "mathlib": {
+     "digits": 2,
+     "feasible": true,
+     "n_trits": 8
+    }
+   },
+   "source_id": "lct"
+  },
+  "lct-l255": {
+   "certificate_source": "mathlib",
+   "duplicates": 0,
+   "exp": 1,
+   "lines": [
+    255,
+    256
+   ],
+   "min_digits": 1,
+   "min_max_coef": 0,
+   "n_hyps": 2,
+   "n_multipliers": 3,
+   "ring": "ℤ",
+   "rungs": {
+    "mathlib": {
+     "digits": 1,
+     "feasible": true,
+     "n_trits": 6
+    }
+   },
+   "source_id": "lct"
+  },
+  "lct-l358": {
+   "certificate_source": "mathlib",
+   "duplicates": 1,
+   "exp": 2,
+   "lines": [
+    358,
+    359
+   ],
+   "min_digits": 2,
+   "min_max_coef": 2,
+   "n_hyps": 2,
+   "n_multipliers": 16,
+   "ring": "ℚ",
+   "rungs": {
+    "infeasible": {
+     "digits": 1,
+     "feasible": false,
+     "n_trits": 32
+    },
+    "mathlib": {
+     "digits": 2,
+     "feasible": true,
+     "n_trits": 64
+    }
+   },
+   "source_id": "lct"
+  },
+  "lct-l483": {
+   "certificate_source": "mathlib",
+   "duplicates": 0,
+   "exp": 1,
+   "lines": [
+    483,
+    485
+   ],
+   "min_digits": 1,
+   "min_max_coef": 1,
+   "n_hyps": 2,
+   "n_multipliers": 5,
+   "ring": "ℤ (ℕ variables cast to ℤ)",
+   "rungs": {
+    "mathlib": {
+     "digits": 1,
+     "feasible": true,
+     "n_trits": 10
+    }
+   },
+   "source_id": "lct"
+  },
+  "polyrith-l199": {
+   "certificate_source": "polyrith-recorded",
+   "duplicates": 0,
+   "exp": 1,
+   "lines": [
+    199,
+    208
+   ],
+   "min_digits": 1,
+   "min_max_coef": 1,
+   "n_hyps": 1,
+   "n_multipliers": 3,
+   "ring": "ℤ",
+   "rungs": {
+    "mathlib": {
+     "digits": 1,
+     "feasible": true,
+     "n_trits": 3
+    }
+   },
+   "source_id": "polyrith"
+  },
+  "polyrith-l384": {
+   "certificate_source": "polyrith-recorded",
+   "duplicates": 0,
+   "exp": 1,
+   "lines": [
+    384,
+    392
+   ],
+   "min_digits": 1,
+   "min_max_coef": 1,
+   "n_hyps": 1,
+   "n_multipliers": 2,
+   "ring": "ℤ",
+   "rungs": {
+    "mathlib": {
+     "digits": 1,
+     "feasible": true,
+     "n_trits": 2
+    }
+   },
+   "source_id": "polyrith"
+  },
+  "polyrith-l404": {
+   "certificate_source": "polyrith-recorded",
+   "duplicates": 1,
+   "exp": 1,
+   "lines": [
+    404,
+    412
+   ],
+   "min_digits": 1,
+   "min_max_coef": 1,
+   "n_hyps": 1,
+   "n_multipliers": 2,
+   "ring": "ℤ",
+   "rungs": {
+    "mathlib": {
+     "digits": 1,
+     "feasible": true,
+     "n_trits": 2
+    }
+   },
+   "source_id": "polyrith"
+  },
+  "polyrith-l424": {
+   "certificate_source": "polyrith-recorded",
+   "duplicates": 0,
+   "exp": 1,
+   "lines": [
+    424,
+    432
+   ],
+   "min_digits": 1,
+   "min_max_coef": 1,
+   "n_hyps": 2,
+   "n_multipliers": 1,
+   "ring": "ℤ",
+   "rungs": {
+    "mathlib": {
+     "digits": 1,
+     "feasible": true,
+     "n_trits": 2
+    }
+   },
+   "source_id": "polyrith"
+  },
+  "polyrith-l434": {
+   "certificate_source": "polyrith-recorded",
+   "duplicates": 0,
+   "exp": 1,
+   "lines": [
+    434,
+    442
+   ],
+   "min_digits": 1,
+   "min_max_coef": 1,
+   "n_hyps": 1,
+   "n_multipliers": 2,
+   "ring": "R with [CommRing]",
+   "rungs": {
+    "mathlib": {
+     "digits": 1,
+     "feasible": true,
+     "n_trits": 2
+    }
+   },
+   "source_id": "polyrith"
+  },
+  "polyrith-l444": {
+   "certificate_source": "polyrith-recorded",
+   "duplicates": 0,
+   "exp": 1,
+   "lines": [
+    444,
+    452
+   ],
+   "min_digits": 1,
+   "min_max_coef": 1,
+   "n_hyps": 1,
+   "n_multipliers": 1,
+   "ring": "R with [CommRing]",
+   "rungs": {
+    "mathlib": {
+     "digits": 1,
+     "feasible": true,
+     "n_trits": 1
+    }
+   },
+   "source_id": "polyrith"
+  },
+  "timeout-l086": {
+   "certificate_source": "cp-sat",
+   "duplicates": 0,
+   "exp": 1,
+   "lines": [
+    86,
+    99
+   ],
+   "min_digits": 1,
+   "min_max_coef": 1,
+   "n_hyps": 10,
+   "n_multipliers": 6,
+   "ring": "ℤ",
+   "rungs": {
+    "opt": {
+     "digits": 1,
+     "feasible": true,
+     "n_trits": 60
+    }
+   },
+   "source_id": "timeout"
+  }
+ },
+ "instances": [
+  {
+   "certificate_source": "mathlib",
+   "digits": 1,
+   "exp": 1,
+   "family": "lct-l021",
+   "feasible": true,
+   "file": "MathlibTest/Tactic/LinearCombination.lean",
+   "goal": "3 * x + 2 * y = 10",
+   "id": "math/lct-l021-mathlib",
+   "lean_certificate": "linear_combination h1",
+   "line": 21,
+   "lower_bound": 0,
+   "mathlib_certificate": "linear_combination 1 * h1",
+   "max_coef": 1,
+   "min_energy": 0,
+   "min_max_coef": 1,
+   "n_certificates": 1,
+   "n_certificates_capped": false,
+   "n_hyps": 1,
+   "n_multipliers": 3,
+   "n_trits": 3,
+   "optimal": true,
+   "ring": "ℤ",
+   "rung": "mathlib",
+   "seconds": 0.0,
+   "source_id": "lct",
+   "status": "OPTIMAL",
+   "value": 0,
+   "witness_source": "mathlib"
+  },
+  {
+   "certificate_source": "mathlib",
+   "digits": 2,
+   "exp": 1,
+   "family": "lct-l027",
+   "feasible": true,
+   "file": "MathlibTest/Tactic/LinearCombination.lean",
+   "goal": "2 * x + 4 = -6",
+   "id": "math/lct-l027-mathlib",
+   "lean_certificate": "linear_combination 2 * h1",
+   "line": 27,
+   "lower_bound": 0,
+   "mathlib_certificate": "linear_combination 2 * h1",
+   "max_coef": 2,
+   "min_energy": 0,
+   "min_max_coef": 2,
+   "n_certificates": 1,
+   "n_certificates_capped": false,
+   "n_hyps": 2,
+   "n_multipliers": 2,
+   "n_trits": 8,
+   "optimal": true,
+   "ring": "ℤ",
+   "rung": "mathlib",
+   "seconds": 0.0,
+   "source_id": "lct",
+   "status": "OPTIMAL",
+   "value": 0,
+   "witness_source": "mathlib"
+  },
+  {
+   "certificate_source": "mathlib",
+   "digits": 2,
+   "exp": 1,
+   "family": "lct-l030",
+   "feasible": true,
+   "file": "MathlibTest/Tactic/LinearCombination.lean",
+   "goal": "x * y = -2 * y + 1",
+   "id": "math/lct-l030-mathlib",
+   "lean_certificate": "linear_combination h1 - 2 * h2",
+   "line": 30,
+   "lower_bound": 0,
+   "mathlib_certificate": "linear_combination 1 * h1 - 2 * h2",
+   "max_coef": 2,
+   "min_energy": 0,
+   "min_max_coef": 2,
+   "n_certificates": 1,
+   "n_certificates_capped": false,
+   "n_hyps": 2,
+   "n_multipliers": 3,
+   "n_trits": 12,
+   "optimal": true,
+   "ring": "ℤ",
+   "rung": "mathlib",
+   "seconds": 0.0,
+   "source_id": "lct",
+   "status": "OPTIMAL",
+   "value": 0,
+   "witness_source": "mathlib"
+  },
+  {
+   "certificate_source": "mathlib",
+   "digits": 1,
+   "exp": 1,
+   "family": "lct-l030",
+   "feasible": false,
+   "file": "MathlibTest/Tactic/LinearCombination.lean",
+   "goal": "x * y = -2 * y + 1",
+   "id": "math/lct-l030-infeasible",
+   "lean_certificate": null,
+   "line": 30,
+   "lower_bound": 2,
+   "mathlib_certificate": "linear_combination 1 * h1 - 2 * h2",
+   "max_coef": null,
+   "min_energy": 2,
+   "min_max_coef": 2,
+   "n_certificates": 0,
+   "n_certificates_capped": false,
+   "n_hyps": 2,
+   "n_multipliers": 3,
+   "n_trits": 6,
+   "optimal": true,
+   "ring": "ℤ",
+   "rung": "infeasible",
+   "seconds": 0.004,
+   "source_id": "lct",
+   "status": "INFEASIBLE",
+   "value": 2,
+   "witness_source": null
+  },
+  {
+   "certificate_source": "mathlib",
+   "digits": 2,
+   "exp": 1,
+   "family": "lct-l036",
+   "feasible": true,
+   "file": "MathlibTest/Tactic/LinearCombination.lean",
+   "goal": "2 * x + 4 - y = -16",
+   "id": "math/lct-l036-mathlib",
+   "lean_certificate": "linear_combination 2 * h1 - h2",
+   "line": 36,
+   "lower_bound": 0,
+   "mathlib_certificate": "linear_combination 2 * h1 + -1 * h2",
+   "max_coef": 2,
+   "min_energy": 0,
+   "min_max_coef": 2,
+   "n_certificates": 1,
+   "n_certificates_capped": false,
+   "n_hyps": 2,
+   "n_multipliers": 3,
+   "n_trits": 12,
+   "optimal": true,
+   "ring": "ℤ",
+   "rung": "mathlib",
+   "seconds": 0.0,
+   "source_id": "lct",
+   "status": "OPTIMAL",
+   "value": 0,
+   "witness_source": "mathlib"
+  },
+  {
+   "certificate_source": "mathlib",
+   "digits": 1,
+   "exp": 1,
+   "family": "lct-l036",
+   "feasible": false,
+   "file": "MathlibTest/Tactic/LinearCombination.lean",
+   "goal": "2 * x + 4 - y = -16",
+   "id": "math/lct-l036-infeasible",
+   "lean_certificate": null,
+   "line": 36,
+   "lower_bound": 2,
+   "mathlib_certificate": "linear_combination 2 * h1 + -1 * h2",
+   "max_coef": null,
+   "min_energy": 26,
+   "min_max_coef": 2,
+   "n_certificates": 0,
+   "n_certificates_capped": false,
+   "n_hyps": 2,
+   "n_multipliers": 3,
+   "n_trits": 6,
+   "optimal": true,
+   "ring": "ℤ",
+   "rung": "infeasible",
+   "seconds": 0.004,
+   "source_id": "lct",
+   "status": "INFEASIBLE",
+   "value": 2,
+   "witness_source": null
+  },
+  {
+   "certificate_source": "mathlib",
+   "digits": 2,
+   "exp": 1,
+   "family": "lct-l042",
+   "feasible": true,
+   "file": "MathlibTest/Tactic/LinearCombination.lean",
+   "goal": "11 * y = -11",
+   "id": "math/lct-l042-mathlib",
+   "lean_certificate": "linear_combination -2 * h1 + 3 * h2",
+   "line": 42,
+   "lower_bound": 0,
+   "mathlib_certificate": "linear_combination -2 * h1 + 3 * h2",
+   "max_coef": 3,
+   "min_energy": 0,
+   "min_max_coef": 3,
+   "n_certificates": 1,
+   "n_certificates_capped": false,
+   "n_hyps": 2,
+   "n_multipliers": 2,
+   "n_trits": 8,
+   "optimal": true,
+   "ring": "ℤ",
+   "rung": "mathlib",
+   "seconds": 0.0,
+   "source_id": "lct",
+   "status": "OPTIMAL",
+   "value": 0,
+   "witness_source": "mathlib"
+  },
+  {
+   "certificate_source": "mathlib",
+   "digits": 2,
+   "exp": 1,
+   "family": "lct-l045",
+   "feasible": true,
+   "file": "MathlibTest/Tactic/LinearCombination.lean",
+   "goal": "-11 * y = 11",
+   "id": "math/lct-l045-mathlib",
+   "lean_certificate": "linear_combination 2 * h1 - 3 * h2",
+   "line": 45,
+   "lower_bound": 0,
+   "mathlib_certificate": "linear_combination 2 * h1 - 3 * h2",
+   "max_coef": 3,
+   "min_energy": 0,
+   "min_max_coef": 3,
+   "n_certificates": 1,
+   "n_certificates_capped": false,
+   "n_hyps": 2,
+   "n_multipliers": 2,
+   "n_trits": 8,
+   "optimal": true,
+   "ring": "ℤ",
+   "rung": "mathlib",
+   "seconds": 0.001,
+   "source_id": "lct",
+   "status": "OPTIMAL",
+   "value": 0,
+   "witness_source": "mathlib"
+  },
+  {
+   "certificate_source": "mathlib",
+   "digits": 2,
+   "exp": 1,
+   "family": "lct-l051",
+   "feasible": true,
+   "file": "MathlibTest/Tactic/LinearCombination.lean",
+   "goal": "11 + 1 - 1 = -11 * y",
+   "id": "math/lct-l051-mathlib",
+   "lean_certificate": "linear_combination 2 * h1 - 3 * h2",
+   "line": 51,
+   "lower_bound": 0,
+   "mathlib_certificate": "linear_combination 2 * h1 - 3 * h2",
+   "max_coef": 3,
+   "min_energy": 0,
+   "min_max_coef": 3,
+   "n_certificates": 1,
+   "n_certificates_capped": false,
+   "n_hyps": 2,
+   "n_multipliers": 2,
+   "n_trits": 8,
+   "optimal": true,
+   "ring": "ℤ",
+   "rung": "mathlib",
+   "seconds": 0.0,
+   "source_id": "lct",
+   "status": "OPTIMAL",
+   "value": 0,
+   "witness_source": "mathlib"
+  },
+  {
+   "certificate_source": "mathlib",
+   "digits": 2,
+   "exp": 1,
+   "family": "lct-l070",
+   "feasible": true,
+   "file": "MathlibTest/Tactic/LinearCombination.lean",
+   "goal": "-3 * x - 3 * y - 4 * z = 2",
+   "id": "math/lct-l070-mathlib",
+   "lean_certificate": "linear_combination ha - hb - 2 * hc",
+   "line": 70,
+   "lower_bound": 0,
+   "mathlib_certificate": "linear_combination ha - hb - 2 * hc",
+   "max_coef": 2,
+   "min_energy": 0,
+   "min_max_coef": 2,
+   "n_certificates": 16,
+   "n_certificates_capped": false,
+   "n_hyps": 3,
+   "n_multipliers": 4,
+   "n_trits": 24,
+   "optimal": true,
+   "ring": "ℝ",
+   "rung": "mathlib",
+   "seconds": 0.003,
+   "source_id": "lct",
+   "status": "OPTIMAL",
+   "value": 0,
+   "witness_source": "mathlib"
+  },
+  {
+   "certificate_source": "mathlib",
+   "digits": 1,
+   "exp": 1,
+   "family": "lct-l070",
+   "feasible": false,
+   "file": "MathlibTest/Tactic/LinearCombination.lean",
+   "goal": "-3 * x - 3 * y - 4 * z = 2",
+   "id": "math/lct-l070-infeasible",
+   "lean_certificate": null,
+   "line": 70,
+   "lower_bound": 2,
+   "mathlib_certificate": "linear_combination ha - hb - 2 * hc",
+   "max_coef": null,
+   "min_energy": 4,
+   "min_max_coef": 2,
+   "n_certificates": 0,
+   "n_certificates_capped": false,
+   "n_hyps": 3,
+   "n_multipliers": 4,
+   "n_trits": 12,
+   "optimal": true,
+   "ring": "ℝ",
+   "rung": "infeasible",
+   "seconds": 0.021,
+   "source_id": "lct",
+   "status": "INFEASIBLE",
+   "value": 2,
+   "witness_source": null
+  },
+  {
+   "certificate_source": "mathlib",
+   "digits": 2,
+   "exp": 1,
+   "family": "lct-l073",
+   "feasible": true,
+   "file": "MathlibTest/Tactic/LinearCombination.lean",
+   "goal": "6 * x = -10",
+   "id": "math/lct-l073-mathlib",
+   "lean_certificate": "linear_combination ha + 4 * hb - 3 * hc",
+   "line": 73,
+   "lower_bound": 0,
+   "mathlib_certificate": "linear_combination 1 * ha + 4 * hb - 3 * hc",
+   "max_coef": 4,
+   "min_energy": 0,
+   "min_max_coef": 4,
+   "n_certificates": 1,
+   "n_certificates_capped": false,
+   "n_hyps": 3,
+   "n_multipliers": 2,
+   "n_trits": 12,
+   "optimal": true,
+   "ring": "ℝ",
+   "rung": "mathlib",
+   "seconds": 0.001,
+   "source_id": "lct",
+   "status": "OPTIMAL",
+   "value": 0,
+   "witness_source": "mathlib"
+  },
+  {
+   "certificate_source": "mathlib",
+   "digits": 1,
+   "exp": 1,
+   "family": "lct-l073",
+   "feasible": false,
+   "file": "MathlibTest/Tactic/LinearCombination.lean",
+   "goal": "6 * x = -10",
+   "id": "math/lct-l073-infeasible",
+   "lean_certificate": null,
+   "line": 73,
+   "lower_bound": 2,
+   "mathlib_certificate": "linear_combination 1 * ha + 4 * hb - 3 * hc",
+   "max_coef": null,
+   "min_energy": 20,
+   "min_max_coef": 4,
+   "n_certificates": 0,
+   "n_certificates_capped": false,
+   "n_hyps": 3,
+   "n_multipliers": 2,
+   "n_trits": 6,
+   "optimal": true,
+   "ring": "ℝ",
+   "rung": "infeasible",
+   "seconds": 0.004,
+   "source_id": "lct",
+   "status": "INFEASIBLE",
+   "value": 2,
+   "witness_source": null
+  },
+  {
+   "certificate_source": "mathlib",
+   "digits": 2,
+   "exp": 1,
+   "family": "lct-l081",
+   "feasible": true,
+   "file": "MathlibTest/Tactic/LinearCombination.lean",
+   "goal": "x + 2.2 * y + 2 * z - 5 * w = -8.5",
+   "id": "math/lct-l081-mathlib",
+   "lean_certificate": "linear_combination 2 * h1 + h2 - 2 * h3",
+   "line": 81,
+   "lower_bound": 0,
+   "mathlib_certificate": "linear_combination 2 * h1 + 1 * h2 - 2 * h3",
+   "max_coef": 2,
+   "min_energy": 0,
+   "min_max_coef": 2,
+   "n_certificates": 1,
+   "n_certificates_capped": false,
+   "n_hyps": 3,
+   "n_multipliers": 5,
+   "n_trits": 30,
+   "optimal": true,
+   "ring": "ℝ",
+   "rung": "mathlib",
+   "seconds": 0.001,
+   "source_id": "lct",
+   "status": "OPTIMAL",
+   "value": 0,
+   "witness_source": "mathlib"
+  },
+  {
+   "certificate_source": "mathlib",
+   "digits": 1,
+   "exp": 1,
+   "family": "lct-l081",
+   "feasible": false,
+   "file": "MathlibTest/Tactic/LinearCombination.lean",
+   "goal": "x + 2.2 * y + 2 * z - 5 * w = -8.5",
+   "id": "math/lct-l081-infeasible",
+   "lean_certificate": null,
+   "line": 81,
+   "lower_bound": 3,
+   "mathlib_certificate": "linear_combination 2 * h1 + 1 * h2 - 2 * h3",
+   "max_coef": null,
+   "min_energy": 2488,
+   "min_max_coef": 2,
+   "n_certificates": 0,
+   "n_certificates_capped": false,
+   "n_hyps": 3,
+   "n_multipliers": 5,
+   "n_trits": 15,
+   "optimal": true,
+   "ring": "ℝ",
+   "rung": "infeasible",
+   "seconds": 0.086,
+   "source_id": "lct",
+   "status": "INFEASIBLE",
+   "value": 3,
+   "witness_source": null
+  },
+  {
+   "certificate_source": "mathlib",
+   "digits": 2,
+   "exp": 1,
+   "family": "lct-l089",
+   "feasible": true,
+   "file": "MathlibTest/Tactic/LinearCombination.lean",
+   "goal": "2 * a - 3 + 9 * c + 3 * d = 8 - b + 3 * d - 3 * a",
+   "id": "math/lct-l089-mathlib",
+   "lean_certificate": "linear_combination 2 * h1 - h2 + 3 * h3 - 3 * h4",
+   "line": 89,
+   "lower_bound": 0,
+   "mathlib_certificate": "linear_combination 2 * h1 - 1 * h2 + 3 * h3 - 3 * h4",
+   "max_coef": 3,
+   "min_energy": 0,
+   "min_max_coef": 3,
+   "n_certificates": 333,
+   "n_certificates_capped": false,
+   "n_hyps": 4,
+   "n_multipliers": 5,
+   "n_trits": 40,
+   "optimal": true,
+   "ring": "ℚ",
+   "rung": "mathlib",
+   "seconds": 0.002,
+   "source_id": "lct",
+   "status": "OPTIMAL",
+   "value": 0,
+   "witness_source": "mathlib"
+  },
+  {
+   "certificate_source": "mathlib",
+   "digits": 1,
+   "exp": 1,
+   "family": "lct-l089",
+   "feasible": false,
+   "file": "MathlibTest/Tactic/LinearCombination.lean",
+   "goal": "2 * a - 3 + 9 * c + 3 * d = 8 - b + 3 * d - 3 * a",
+   "id": "math/lct-l089-infeasible",
+   "lean_certificate": null,
+   "line": 89,
+   "lower_bound": 3,
+   "mathlib_certificate": "linear_combination 2 * h1 - 1 * h2 + 3 * h3 - 3 * h4",
+   "max_coef": null,
+   "min_energy": 20,
+   "min_max_coef": 3,
+   "n_certificates": 0,
+   "n_certificates_capped": false,
+   "n_hyps": 4,
+   "n_multipliers": 5,
+   "n_trits": 20,
+   "optimal": true,
+   "ring": "ℚ",
+   "rung": "infeasible",
+   "seconds": 0.02,
+   "source_id": "lct",
+   "status": "INFEASIBLE",
+   "value": 3,
+   "witness_source": null
+  },
+  {
+   "certificate_source": "mathlib",
+   "digits": 2,
+   "exp": 1,
+   "family": "lct-l093",
+   "feasible": true,
+   "file": "MathlibTest/Tactic/LinearCombination.lean",
+   "goal": "6 - 3 * c + 3 * a + 3 * d = 2 * b - d + 12 - 3 * a",
+   "id": "math/lct-l093-mathlib",
+   "lean_certificate": "linear_combination 3 * h1 + 2 * h2 - h3 - 3 * h4",
+   "line": 93,
+   "lower_bound": 0,
+   "mathlib_certificate": "linear_combination 2 * h2 - h3 + 3 * h1 - 3 * h4",
+   "max_coef": 3,
+   "min_energy": 0,
+   "min_max_coef": 2,
+   "n_certificates": 630,
+   "n_certificates_capped": false,
+   "n_hyps": 4,
+   "n_multipliers": 5,
+   "n_trits": 40,
+   "optimal": true,
+   "ring": "ℚ",
+   "rung": "mathlib",
+   "seconds": 0.004,
+   "source_id": "lct",
+   "status": "OPTIMAL",
+   "value": 0,
+   "witness_source": "mathlib"
+  },
+  {
+   "certificate_source": "mathlib",
+   "digits": 1,
+   "exp": 1,
+   "family": "lct-l093",
+   "feasible": false,
+   "file": "MathlibTest/Tactic/LinearCombination.lean",
+   "goal": "6 - 3 * c + 3 * a + 3 * d = 2 * b - d + 12 - 3 * a",
+   "id": "math/lct-l093-infeasible",
+   "lean_certificate": null,
+   "line": 93,
+   "lower_bound": 2,
+   "mathlib_certificate": "linear_combination 2 * h2 - h3 + 3 * h1 - 3 * h4",
+   "max_coef": null,
+   "min_energy": 3,
+   "min_max_coef": 2,
+   "n_certificates": 0,
+   "n_certificates_capped": false,
+   "n_hyps": 4,
+   "n_multipliers": 5,
+   "n_trits": 20,
+   "optimal": true,
+   "ring": "ℚ",
+   "rung": "infeasible",
+   "seconds": 0.028,
+   "source_id": "lct",
+   "status": "INFEASIBLE",
+   "value": 2,
+   "witness_source": null
+  },
+  {
+   "certificate_source": "mathlib",
+   "digits": 1,
+   "exp": 1,
+   "family": "lct-l111",
+   "feasible": true,
+   "file": "MathlibTest/Tactic/LinearCombination.lean",
+   "goal": "a * a = a * b",
+   "id": "math/lct-l111-mathlib",
+   "lean_certificate": "linear_combination a * h",
+   "line": 111,
+   "lower_bound": 0,
+   "mathlib_certificate": "linear_combination a * h",
+   "max_coef": 1,
+   "min_energy": 0,
+   "min_max_coef": 1,
+   "n_certificates": 1,
+   "n_certificates_capped": false,
+   "n_hyps": 1,
+   "n_multipliers": 3,
+   "n_trits": 3,
+   "optimal": true,
+   "ring": "ℤ",
+   "rung": "mathlib",
+   "seconds": 0.0,
+   "source_id": "lct",
+   "status": "OPTIMAL",
+   "value": 0,
+   "witness_source": "mathlib"
+  },
+  {
+   "certificate_source": "mathlib",
+   "digits": 1,
+   "exp": 1,
+   "family": "lct-l113",
+   "feasible": true,
+   "file": "MathlibTest/Tactic/LinearCombination.lean",
+   "goal": "a * c = b * c",
+   "id": "math/lct-l113-mathlib",
+   "lean_certificate": "linear_combination c * h",
+   "line": 113,
+   "lower_bound": 0,
+   "mathlib_certificate": "linear_combination c * h",
+   "max_coef": 1,
+   "min_energy": 0,
+   "min_max_coef": 1,
+   "n_certificates": 1,
+   "n_certificates_capped": false,
+   "n_hyps": 1,
+   "n_multipliers": 4,
+   "n_trits": 4,
+   "optimal": true,
+   "ring": "ℤ",
+   "rung": "mathlib",
+   "seconds": 0.0,
+   "source_id": "lct",
+   "status": "OPTIMAL",
+   "value": 0,
+   "witness_source": "mathlib"
+  },
+  {
+   "certificate_source": "mathlib",
+   "digits": 1,
+   "exp": 1,
+   "family": "lct-l115",
+   "feasible": true,
+   "file": "MathlibTest/Tactic/LinearCombination.lean",
+   "goal": "c * a + b = c * b + 1",
+   "id": "math/lct-l115-mathlib",
+   "lean_certificate": "linear_combination c * h1 + h2",
+   "line": 115,
+   "lower_bound": 0,
+   "mathlib_certificate": "linear_combination c * h1 + h2",
+   "max_coef": 1,
+   "min_energy": 0,
+   "min_max_coef": 1,
+   "n_certificates": 3,
+   "n_certificates_capped": false,
+   "n_hyps": 2,
+   "n_multipliers": 4,
+   "n_trits": 8,
+   "optimal": true,
+   "ring": "ℤ",
+   "rung": "mathlib",
+   "seconds": 0.001,
+   "source_id": "lct",
+   "status": "OPTIMAL",
+   "value": 0,
+   "witness_source": "mathlib"
+  },
+  {
+   "certificate_source": "mathlib",
+   "digits": 2,
+   "exp": 1,
+   "family": "lct-l118",
+   "feasible": true,
+   "file": "MathlibTest/Tactic/LinearCombination.lean",
+   "goal": "x * x * y + y * x * y + 6 * x = 3 * x * y + 14",
+   "id": "math/lct-l118-mathlib",
+   "lean_certificate": "linear_combination x * y * h1 + 2 * h2",
+   "line": 118,
+   "lower_bound": 0,
+   "mathlib_certificate": "linear_combination x * y * h1 + 2 * h2",
+   "max_coef": 2,
+   "min_energy": 0,
+   "min_max_coef": 2,
+   "n_certificates": 1,
+   "n_certificates_capped": false,
+   "n_hyps": 2,
+   "n_multipliers": 6,
+   "n_trits": 24,
+   "optimal": true,
+   "ring": "ℚ",
+   "rung": "mathlib",
+   "seconds": 0.001,
+   "source_id": "lct",
+   "status": "OPTIMAL",
+   "value": 0,
+   "witness_source": "mathlib"
+  },
+  {
+   "certificate_source": "mathlib",
+   "digits": 1,
+   "exp": 1,
+   "family": "lct-l118",
+   "feasible": false,
+   "file": "MathlibTest/Tactic/LinearCombination.lean",
+   "goal": "x * x * y + y * x * y + 6 * x = 3 * x * y + 14",
+   "id": "math/lct-l118-infeasible",
+   "lean_certificate": null,
+   "line": 118,
+   "lower_bound": 2,
+   "mathlib_certificate": "linear_combination x * y * h1 + 2 * h2",
+   "max_coef": null,
+   "min_energy": 20,
+   "min_max_coef": 2,
+   "n_certificates": 0,
+   "n_certificates_capped": false,
+   "n_hyps": 2,
+   "n_multipliers": 6,
+   "n_trits": 12,
+   "optimal": true,
+   "ring": "ℚ",
+   "rung": "infeasible",
+   "seconds": 0.012,
+   "source_id": "lct",
+   "status": "INFEASIBLE",
+   "value": 2,
+   "witness_source": null
+  },
+  {
+   "certificate_source": "mathlib",
+   "digits": 1,
+   "exp": 1,
+   "family": "lct-l122",
+   "feasible": true,
+   "file": "MathlibTest/Tactic/LinearCombination.lean",
+   "goal": "c * (a * f - b * e) = 0",
+   "id": "math/lct-l122-mathlib",
+   "lean_certificate": "linear_combination e * h1 + a * h2",
+   "line": 122,
+   "lower_bound": 0,
+   "mathlib_certificate": "linear_combination e * h1 + a * h2",
+   "max_coef": 1,
+   "min_energy": 0,
+   "min_max_coef": 1,
+   "n_certificates": 1,
+   "n_certificates_capped": false,
+   "n_hyps": 2,
+   "n_multipliers": 6,
+   "n_trits": 12,
+   "optimal": true,
+   "ring": "α with [CommRing]",
+   "rung": "mathlib",
+   "seconds": 0.0,
+   "source_id": "lct",
+   "status": "OPTIMAL",
+   "value": 0,
+   "witness_source": "mathlib"
+  },
+  {
+   "certificate_source": "mathlib",
+   "digits": 2,
+   "exp": 1,
+   "family": "lct-l125",
+   "feasible": true,
+   "file": "MathlibTest/Tactic/LinearCombination.lean",
+   "goal": "x * z + 2 * y * z = x * w + 2 * y * w",
+   "id": "math/lct-l125-mathlib",
+   "lean_certificate": "linear_combination (x + 2 * y) * hzw",
+   "line": 125,
+   "lower_bound": 0,
+   "mathlib_certificate": "linear_combination (x + 2 * y) * hzw",
+   "max_coef": 2,
+   "min_energy": 0,
+   "min_max_coef": 2,
+   "n_certificates": 1,
+   "n_certificates_capped": false,
+   "n_hyps": 1,
+   "n_multipliers": 5,
+   "n_trits": 10,
+   "optimal": true,
+   "ring": "ℚ",
+   "rung": "mathlib",
+   "seconds": 0.0,
+   "source_id": "lct",
+   "status": "OPTIMAL",
+   "value": 0,
+   "witness_source": "mathlib"
+  },
+  {
+   "certificate_source": "mathlib",
+   "digits": 1,
+   "exp": 1,
+   "family": "lct-l128",
+   "feasible": true,
+   "file": "MathlibTest/Tactic/LinearCombination.lean",
+   "goal": "y ^ 2 * x = 0",
+   "id": "math/lct-l128-mathlib",
+   "lean_certificate": "linear_combination y ^ 2 * h",
+   "line": 128,
+   "lower_bound": 0,
+   "mathlib_certificate": "linear_combination y ^ 2 * h",
+   "max_coef": 1,
+   "min_energy": 0,
+   "min_max_coef": 1,
+   "n_certificates": 1,
+   "n_certificates_capped": false,
+   "n_hyps": 1,
+   "n_multipliers": 6,
+   "n_trits": 6,
+   "optimal": true,
+   "ring": "ℤ",
+   "rung": "mathlib",
+   "seconds": 0.0,
+   "source_id": "lct",
+   "status": "OPTIMAL",
+   "value": 0,
+   "witness_source": "mathlib"
+  },
+  {
+   "certificate_source": "mathlib",
+   "digits": 2,
+   "exp": 1,
+   "family": "lct-l248",
+   "feasible": true,
+   "file": "MathlibTest/Tactic/LinearCombination.lean",
+   "goal": "2 * x = -6",
+   "id": "math/lct-l248-mathlib",
+   "lean_certificate": "linear_combination 2 * h1",
+   "line": 248,
+   "lower_bound": 0,
+   "mathlib_certificate": "linear_combination (norm := skip) 2 * h1",
+   "max_coef": 2,
+   "min_energy": 0,
+   "min_max_coef": 2,
+   "n_certificates": 1,
+   "n_certificates_capped": false,
+   "n_hyps": 2,
+   "n_multipliers": 2,
+   "n_trits": 8,
+   "optimal": true,
+   "ring": "ℤ",
+   "rung": "mathlib",
+   "seconds": 0.001,
+   "source_id": "lct",
+   "status": "OPTIMAL",
+   "value": 0,
+   "witness_source": "mathlib"
+  },
+  {
+   "certificate_source": "mathlib",
+   "digits": 1,
+   "exp": 1,
+   "family": "lct-l255",
+   "feasible": true,
+   "file": "MathlibTest/Tactic/LinearCombination.lean",
+   "goal": "z + w = w + z",
+   "id": "math/lct-l255-mathlib",
+   "lean_certificate": "linear_combination",
+   "line": 255,
+   "lower_bound": 0,
+   "mathlib_certificate": "linear_combination",
+   "max_coef": 0,
+   "min_energy": 0,
+   "min_max_coef": 0,
+   "n_certificates": 1,
+   "n_certificates_capped": false,
+   "n_hyps": 2,
+   "n_multipliers": 3,
+   "n_trits": 6,
+   "optimal": true,
+   "ring": "ℤ",
+   "rung": "mathlib",
+   "seconds": 0.001,
+   "source_id": "lct",
+   "status": "OPTIMAL",
+   "value": 0,
+   "witness_source": "mathlib"
+  },
+  {
+   "certificate_source": "mathlib",
+   "digits": 2,
+   "exp": 2,
+   "family": "lct-l358",
+   "feasible": true,
+   "file": "MathlibTest/Tactic/LinearCombination.lean",
+   "goal": "x + y*z = 0",
+   "id": "math/lct-l358-mathlib",
+   "lean_certificate": "linear_combination (exp := 2) (-y * z ^ 2 + x) * h + (z ^ 2 + 2 * z + 1) * h2",
+   "line": 358,
+   "lower_bound": 0,
+   "mathlib_certificate": "linear_combination (exp := 2) (-y * z ^ 2 + x) * h + (z ^ 2 + 2 * z + 1) * h2",
+   "max_coef": 2,
+   "min_energy": 0,
+   "min_max_coef": 2,
+   "n_certificates": 1000,
+   "n_certificates_capped": true,
+   "n_hyps": 2,
+   "n_multipliers": 16,
+   "n_trits": 64,
+   "optimal": true,
+   "ring": "ℚ",
+   "rung": "mathlib",
+   "seconds": 0.001,
+   "source_id": "lct",
+   "status": "OPTIMAL",
+   "value": 0,
+   "witness_source": "mathlib"
+  },
+  {
+   "certificate_source": "mathlib",
+   "digits": 1,
+   "exp": 2,
+   "family": "lct-l358",
+   "feasible": false,
+   "file": "MathlibTest/Tactic/LinearCombination.lean",
+   "goal": "x + y*z = 0",
+   "id": "math/lct-l358-infeasible",
+   "lean_certificate": null,
+   "line": 358,
+   "lower_bound": 1,
+   "mathlib_certificate": "linear_combination (exp := 2) (-y * z ^ 2 + x) * h + (z ^ 2 + 2 * z + 1) * h2",
+   "max_coef": null,
+   "min_energy": 1,
+   "min_max_coef": 2,
+   "n_certificates": 0,
+   "n_certificates_capped": false,
+   "n_hyps": 2,
+   "n_multipliers": 16,
+   "n_trits": 32,
+   "optimal": true,
+   "ring": "ℚ",
+   "rung": "infeasible",
+   "seconds": 0.008,
+   "source_id": "lct",
+   "status": "INFEASIBLE",
+   "value": 1,
+   "witness_source": null
+  },
+  {
+   "certificate_source": "mathlib",
+   "digits": 1,
+   "exp": 1,
+   "family": "lct-l483",
+   "feasible": true,
+   "file": "MathlibTest/Tactic/LinearCombination.lean",
+   "goal": "r * s = (a + 1 : ℤ) * (b + 1)",
+   "id": "math/lct-l483-mathlib",
+   "lean_certificate": "linear_combination (↑b + 1) * h₁ + ↑r * h₂",
+   "line": 483,
+   "lower_bound": 0,
+   "mathlib_certificate": "linear_combination (↑b + 1) * h₁ + ↑r * h₂",
+   "max_coef": 1,
+   "min_energy": 0,
+   "min_max_coef": 1,
+   "n_certificates": 2,
+   "n_certificates_capped": false,
+   "n_hyps": 2,
+   "n_multipliers": 5,
+   "n_trits": 10,
+   "optimal": true,
+   "ring": "ℤ (ℕ variables cast to ℤ)",
+   "rung": "mathlib",
+   "seconds": 0.001,
+   "source_id": "lct",
+   "status": "OPTIMAL",
+   "value": 0,
+   "witness_source": "mathlib"
+  },
+  {
+   "certificate_source": "mathlib",
+   "digits": 1,
+   "exp": 1,
+   "family": "lcdoc-l238",
+   "feasible": true,
+   "file": "Mathlib/Tactic/LinearCombination.lean",
+   "goal": "z * (x * w - y * z) = 0",
+   "id": "math/lcdoc-l238-mathlib",
+   "lean_certificate": "linear_combination w * h₁ + y * h₂",
+   "line": 238,
+   "lower_bound": 0,
+   "mathlib_certificate": "linear_combination w * h₁ + y * h₂",
+   "max_coef": 1,
+   "min_energy": 0,
+   "min_max_coef": 1,
+   "n_certificates": 1,
+   "n_certificates_capped": false,
+   "n_hyps": 2,
+   "n_multipliers": 5,
+   "n_trits": 10,
+   "optimal": true,
+   "ring": "ℤ",
+   "rung": "mathlib",
+   "seconds": 0.0,
+   "source_id": "lcdoc",
+   "status": "OPTIMAL",
+   "value": 0,
+   "witness_source": "mathlib"
+  },
+  {
+   "certificate_source": "mathlib",
+   "digits": 1,
+   "exp": 1,
+   "family": "lcdoc-l245",
+   "feasible": true,
+   "file": "Mathlib/Tactic/LinearCombination.lean",
+   "goal": "a ^ 2 = b ^ 2",
+   "id": "math/lcdoc-l245-mathlib",
+   "lean_certificate": "linear_combination (a + b) * h",
+   "line": 245,
+   "lower_bound": 0,
+   "mathlib_certificate": "linear_combination (a + b) * h",
+   "max_coef": 1,
+   "min_energy": 0,
+   "min_max_coef": 1,
+   "n_certificates": 1,
+   "n_certificates_capped": false,
+   "n_hyps": 1,
+   "n_multipliers": 3,
+   "n_trits": 3,
+   "optimal": true,
+   "ring": "R with [CommRing]",
+   "rung": "mathlib",
+   "seconds": 0.0,
+   "source_id": "lcdoc",
+   "status": "OPTIMAL",
+   "value": 0,
+   "witness_source": "mathlib"
+  },
+  {
+   "certificate_source": "polyrith-recorded",
+   "digits": 1,
+   "exp": 1,
+   "family": "polyrith-l199",
+   "feasible": true,
+   "file": "MathlibTest/polyrith.lean",
+   "goal": "«¥» * (3*«¥» + 2*y) = 10 * «¥»",
+   "id": "math/polyrith-l199-mathlib",
+   "lean_certificate": "linear_combination «¥» * h1",
+   "line": 199,
+   "lower_bound": 0,
+   "mathlib_certificate": "linear_combination «¥» * h1",
+   "max_coef": 1,
+   "min_energy": 0,
+   "min_max_coef": 1,
+   "n_certificates": 1,
+   "n_certificates_capped": false,
+   "n_hyps": 1,
+   "n_multipliers": 3,
+   "n_trits": 3,
+   "optimal": true,
+   "ring": "ℤ",
+   "rung": "mathlib",
+   "seconds": 0.0,
+   "source_id": "polyrith",
+   "status": "OPTIMAL",
+   "value": 0,
+   "witness_source": "polyrith-recorded"
+  },
+  {
+   "certificate_source": "polyrith-recorded",
+   "digits": 1,
+   "exp": 1,
+   "family": "polyrith-l384",
+   "feasible": true,
+   "file": "MathlibTest/polyrith.lean",
+   "goal": "x = -2",
+   "id": "math/polyrith-l384-mathlib",
+   "lean_certificate": "linear_combination h1",
+   "line": 384,
+   "lower_bound": 0,
+   "mathlib_certificate": "linear_combination h1",
+   "max_coef": 1,
+   "min_energy": 0,
+   "min_max_coef": 1,
+   "n_certificates": 1,
+   "n_certificates_capped": false,
+   "n_hyps": 1,
+   "n_multipliers": 2,
+   "n_trits": 2,
+   "optimal": true,
+   "ring": "ℤ",
+   "rung": "mathlib",
+   "seconds": 0.0,
+   "source_id": "polyrith",
+   "status": "OPTIMAL",
+   "value": 0,
+   "witness_source": "polyrith-recorded"
+  },
+  {
+   "certificate_source": "polyrith-recorded",
+   "digits": 1,
+   "exp": 1,
+   "family": "polyrith-l404",
+   "feasible": true,
+   "file": "MathlibTest/polyrith.lean",
+   "goal": "x = -3",
+   "id": "math/polyrith-l404-mathlib",
+   "lean_certificate": "linear_combination h1",
+   "line": 404,
+   "lower_bound": 0,
+   "mathlib_certificate": "linear_combination h1",
+   "max_coef": 1,
+   "min_energy": 0,
+   "min_max_coef": 1,
+   "n_certificates": 1,
+   "n_certificates_capped": false,
+   "n_hyps": 1,
+   "n_multipliers": 2,
+   "n_trits": 2,
+   "optimal": true,
+   "ring": "ℤ",
+   "rung": "mathlib",
+   "seconds": 0.0,
+   "source_id": "polyrith",
+   "status": "OPTIMAL",
+   "value": 0,
+   "witness_source": "polyrith-recorded"
+  },
+  {
+   "certificate_source": "polyrith-recorded",
+   "digits": 1,
+   "exp": 1,
+   "family": "polyrith-l424",
+   "feasible": true,
+   "file": "MathlibTest/polyrith.lean",
+   "goal": "(1 : ℤ) = 2",
+   "id": "math/polyrith-l424-mathlib",
+   "lean_certificate": "linear_combination h1 - h2",
+   "line": 424,
+   "lower_bound": 0,
+   "mathlib_certificate": "linear_combination h1 - h2",
+   "max_coef": 1,
+   "min_energy": 0,
+   "min_max_coef": 1,
+   "n_certificates": 1,
+   "n_certificates_capped": false,
+   "n_hyps": 2,
+   "n_multipliers": 1,
+   "n_trits": 2,
+   "optimal": true,
+   "ring": "ℤ",
+   "rung": "mathlib",
+   "seconds": 0.0,
+   "source_id": "polyrith",
+   "status": "OPTIMAL",
+   "value": 0,
+   "witness_source": "polyrith-recorded"
+  },
+  {
+   "certificate_source": "polyrith-recorded",
+   "digits": 1,
+   "exp": 1,
+   "family": "polyrith-l434",
+   "feasible": true,
+   "file": "MathlibTest/polyrith.lean",
+   "goal": "x + x = 0",
+   "id": "math/polyrith-l434-mathlib",
+   "lean_certificate": "linear_combination x * h2",
+   "line": 434,
+   "lower_bound": 0,
+   "mathlib_certificate": "linear_combination x * h2",
+   "max_coef": 1,
+   "min_energy": 0,
+   "min_max_coef": 1,
+   "n_certificates": 1,
+   "n_certificates_capped": false,
+   "n_hyps": 1,
+   "n_multipliers": 2,
+   "n_trits": 2,
+   "optimal": true,
+   "ring": "R with [CommRing]",
+   "rung": "mathlib",
+   "seconds": 0.0,
+   "source_id": "polyrith",
+   "status": "OPTIMAL",
+   "value": 0,
+   "witness_source": "polyrith-recorded"
+  },
+  {
+   "certificate_source": "polyrith-recorded",
+   "digits": 1,
+   "exp": 1,
+   "family": "polyrith-l444",
+   "feasible": true,
+   "file": "MathlibTest/polyrith.lean",
+   "goal": "(0 : R) = 2",
+   "id": "math/polyrith-l444-mathlib",
+   "lean_certificate": "linear_combination h",
+   "line": 444,
+   "lower_bound": 0,
+   "mathlib_certificate": "linear_combination h",
+   "max_coef": 1,
+   "min_energy": 0,
+   "min_max_coef": 1,
+   "n_certificates": 1,
+   "n_certificates_capped": false,
+   "n_hyps": 1,
+   "n_multipliers": 1,
+   "n_trits": 1,
+   "optimal": true,
+   "ring": "R with [CommRing]",
+   "rung": "mathlib",
+   "seconds": 0.0,
+   "source_id": "polyrith",
+   "status": "OPTIMAL",
+   "value": 0,
+   "witness_source": "polyrith-recorded"
+  },
+  {
+   "certificate_source": "cp-sat",
+   "digits": 1,
+   "exp": 1,
+   "family": "timeout-l086",
+   "feasible": true,
+   "file": "MathlibTest/TacticTimeout.lean",
+   "goal": "-2*a + b + 2*c + d + -3*f + -g + 3*h + -3*i = 0",
+   "id": "math/timeout-l086-opt",
+   "lean_certificate": "linear_combination -h0 - h1 - h2 + h3 - h6 + h9",
+   "line": 86,
+   "lower_bound": 0,
+   "mathlib_certificate": null,
+   "max_coef": 1,
+   "min_energy": 0,
+   "min_max_coef": 1,
+   "n_certificates": 1,
+   "n_certificates_capped": false,
+   "n_hyps": 10,
+   "n_multipliers": 6,
+   "n_trits": 60,
+   "optimal": true,
+   "ring": "ℤ",
+   "rung": "opt",
+   "seconds": 0.008,
+   "source_id": "timeout",
+   "status": "OPTIMAL",
+   "value": 0,
+   "witness_source": "cp-sat"
+  }
+ ],
+ "mathlib": {
+  "head_commit": "5780ca6d312a579165324de76d459a0a57651f4f",
+  "head_date": "2026-11-30T17:39:57+00:00",
+  "repo": "leanprover-community/mathlib4",
+  "v4_23_0_commit": "37df177aaa770670452312393d4e84aaad56e7b6"
+ },
+ "retrieved": "2026-11-30",
+ "skip_reasons": {
+  "expected_failure": {
+   "by_source": {
+    "lct": 11,
+    "timeout": 1
+   },
+   "count": 12,
+   "meaning": "a negative test: #guard_msgs records an error, the proof is meant to fail"
+  },
+  "incomplete": {
+   "by_source": {
+    "lcdoc": 1
+   },
+   "count": 1,
+   "meaning": "the last step uses norm := ring_nf and the summed certificate leaves a non-zero residual, so a goal stays open"
+  },
+  "inequality": {
+   "by_source": {
+    "lcdoc": 3,
+    "lct": 28
+   },
+   "count": 31,
+   "meaning": "goal or hypothesis is an inequality (linear_combination over ordered fields)"
+  },
+  "mixed_types": {
+   "by_source": {
+    "lct": 1
+   },
+   "count": 1,
+   "meaning": "hypotheses live in more than one carrier type"
+  },
+  "module": {
+   "by_source": {
+    "lcdoc": 1,
+    "lct": 5
+   },
+   "count": 6,
+   "meaning": "goal lives in a module or additive group (•, abel, module, match_scalars)"
+  },
+  "no_certificate": {
+   "by_source": {
+    "grobner": 26
+   },
+   "count": 26,
+   "meaning": "the source gives no certificate: the goal is closed by a tactic that prints none (grobner)"
+  },
+  "no_hypotheses": {
+   "by_source": {
+    "lct": 2
+   },
+   "count": 2,
+   "meaning": "no hypotheses and a certificate that names no proof: a pure ring identity, so the instance would have 0 trits"
+  },
+  "not_equation": {
+   "by_source": {
+    "timeout": 1
+   },
+   "count": 1,
+   "meaning": "the goal is not an equation (True, a conjunction, ...)"
+  },
+  "other_tactic": {
+   "by_source": {
+    "grobner": 4,
+    "lct": 4
+   },
+   "count": 8,
+   "meaning": "the proof uses tactics besides linear_combination/ring (dsimp, simp, have, field_simp, ...)"
+  },
+  "proof_term": {
+   "by_source": {
+    "lct": 2,
+    "polyrith": 3
+   },
+   "count": 5,
+   "meaning": "certificate uses a proof term other than a hypothesis name (∀-instance or axiom)"
+  },
+  "rational_certificate": {
+   "by_source": {
+    "lcdoc": 1,
+    "lct": 4,
+    "polyrith": 3
+   },
+   "count": 8,
+   "meaning": "a certificate coefficient is a non-integer rational after collecting terms"
+  },
+  "semiring_nat": {
+   "by_source": {
+    "lct": 6
+   },
+   "count": 6,
+   "meaning": "the equations live in ℕ (no ascription or cast to a ring), a semiring with truncated subtraction"
+  },
+  "sorry": {
+   "by_source": {
+    "lct": 1
+   },
+   "count": 1,
+   "meaning": "the proof is closed by a sorry-like axiom, so the certificate is not checked by Lean"
+  },
+  "subgoal": {
+   "by_source": {
+    "polyrith": 1
+   },
+   "count": 1,
+   "meaning": "certificate for a subgoal inside have/contrapose/rw, whose context is not stated in the source"
+  }
+ },
+ "solver": "OR-Tools CP-SAT 9.15.6755 (num_workers=1, random_seed=0, max_deterministic_time=30 per call)",
+ "source_certificates": {
+  "by_certificate_source": {
+   "mathlib": 41,
+   "polyrith-recorded": 22
+  },
+  "by_certificate_source_and_status": {
+   "mathlib": {
+    "duplicate": 16,
+    "instance": 25
+   },
+   "polyrith-recorded": {
+    "duplicate": 16,
+    "instance": 6
+   }
+  },
+  "by_status": {
+   "duplicate": 32,
+   "instance": 31
+  },
+  "checked": 63,
+  "checker": "qflux.core.check_lincomb",
+  "file": "data/source_certificates.jsonl",
+  "valid": 63
+ },
+ "sources": {
+  "grobner": {
+   "commit": "5780ca6d312a579165324de76d459a0a57651f4f",
+   "declarations": 30,
+   "duplicates": 0,
+   "families": 0,
+   "file": "MathlibTest/Tactic/Grind/Grobner.lean",
+   "goal_only": 0,
+   "skip_reasons": {
+    "no_certificate": 26,
+    "other_tactic": 4
+   },
+   "skipped": 30,
+   "with_certificate": 0
+  },
+  "lcdoc": {
+   "commit": "5780ca6d312a579165324de76d459a0a57651f4f",
+   "declarations": 8,
+   "duplicates": 0,
+   "families": 2,
+   "file": "Mathlib/Tactic/LinearCombination.lean",
+   "goal_only": 0,
+   "skip_reasons": {
+    "incomplete": 1,
+    "inequality": 3,
+    "module": 1,
+    "rational_certificate": 1
+   },
+   "skipped": 6,
+   "with_certificate": 2
+  },
+  "lct": {
+   "commit": "5780ca6d312a579165324de76d459a0a57651f4f",
+   "declarations": 103,
+   "duplicates": 16,
+   "families": 23,
+   "file": "MathlibTest/Tactic/LinearCombination.lean",
+   "goal_only": 0,
+   "skip_reasons": {
+    "expected_failure": 11,
+    "inequality": 28,
+    "mixed_types": 1,
+    "module": 5,
+    "no_hypotheses": 2,
+    "other_tactic": 4,
+    "proof_term": 2,
+    "rational_certificate": 4,
+    "semiring_nat": 6,
+    "sorry": 1
+   },
+   "skipped": 64,
+   "with_certificate": 39
+  },
+  "polyrith": {
+   "commit": "37df177aaa770670452312393d4e84aaad56e7b6",
+   "declarations": 29,
+   "duplicates": 16,
+   "families": 6,
+   "file": "MathlibTest/polyrith.lean",
+   "goal_only": 0,
+   "skip_reasons": {
+    "proof_term": 3,
+    "rational_certificate": 3,
+    "subgoal": 1
+   },
+   "skipped": 7,
+   "with_certificate": 22
+  },
+  "timeout": {
+   "commit": "5780ca6d312a579165324de76d459a0a57651f4f",
+   "declarations": 3,
+   "duplicates": 0,
+   "families": 1,
+   "file": "MathlibTest/TacticTimeout.lean",
+   "goal_only": 1,
+   "skip_reasons": {
+    "expected_failure": 1,
+    "not_equation": 1
+   },
+   "skipped": 2,
+   "with_certificate": 0
+  }
+ },
+ "trits": {
+  "max": 64,
+  "median": 8,
+  "min": 1,
+  "total": 574
+ }
+}

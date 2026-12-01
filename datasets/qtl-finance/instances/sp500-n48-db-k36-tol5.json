@@ -422,7 +422,7 @@
   "provenance": {
     "dataset": "qtl-finance",
     "source": "plotly/datasets all_stocks_5yr.csv (daily S&P 500 OHLCV 2013-02-08..2018-02-07) + datasets/s-and-p-500-companies constituents.csv (GICS sector, CIK)",
-    "selection": "top 48 by 2016 average daily dollar volume (close*volume) among the 493 names with complete 2016 closes whose ticker is in constituents.csv, one ticker per CIK",
+    "selection": "top 48 by 2016 average daily dollar volume (close*volume) among the 493 names with complete 2016 closes whose ticker is in constituents.csv (row not flagged by the constituent check), one ticker per CIK",
     "rows": "close prices 2015-12-31..2016-12-30 (252 daily returns per name); market = equal-weighted mean of 493 names; beta by OLS",
     "family": "db"
   },
@@ -434,9 +434,9 @@
     "value": 0,
     "lower_bound": 0,
     "witness": [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1, 1, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-    "seconds": 0.536716,
+    "seconds": 0.43958,
     "objective": "min |beta exposure| s.t. dollars (and sectors) within tol, >= k open",
     "witness_rule": "lexicographically smallest optimal book (-1 < 0 < +1, tickers in data.tickers order)",
-    "notes": "CP-SAT (OR-Tools) proves the optimum; the witness is fixed trit by trit with CP-SAT feasibility proofs. seconds = optimisation + canonicalisation."
+    "notes": "CP-SAT (OR-Tools) proves the optimum; the witness is fixed trit by trit with CP-SAT feasibility proofs. seconds = optimisation + canonicalisation. v* = 0: an exactly beta-neutral book (in 0.01-beta units) exists, so optimality is immediate once one is found."
   }
 }

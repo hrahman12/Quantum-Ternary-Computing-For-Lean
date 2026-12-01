@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the qtl-energy dataset end to end.
 
-    python3 build.py            download (sha256-verified) -> process -> solve -> write everything
+    python3 build.py            fetch missing raw files, verify every sha256 -> process -> solve -> write
     python3 build.py --check    do the same in memory and compare with the committed files byte
                                 for byte; exit 1 on any difference (nothing is written)
     python3 build.py --render   re-render README.md, croissant.json and data/instances_index.csv
@@ -11,11 +11,14 @@ Inputs (raw/, git-ignored) are listed with url + sha256 in provenance.json.
 Outputs: data/*.csv, instances/*.json (schema qtl.instance/v1), stats.json, croissant.json,
 README.md (rendered from card_template.md; every number in it comes from stats.json).
 
-Determinism: pandas/numpy arithmetic in a fixed order, integer watts, CP-SAT with
-num_workers=4 + interleave_search + random_seed=0 + a *deterministic* time limit, sorted JSON
-keys. The only machine-dependent quantity is wall-clock time: `reference.seconds` keeps the value
-measured in the recorded reference run whenever a re-run reproduces the same solver result
-(status, value, bound, witness); pass --fresh-timing to overwrite it with the new measurement.
+Determinism: every watt value is computed with exact decimal arithmetic from the source strings
+and rounded half to even; sums are integer; CP-SAT runs with num_workers=4 + interleave_search +
+random_seed=0 + a *deterministic* time limit; JSON keys are sorted. The only machine-dependent
+quantity is wall-clock time: `reference.seconds` keeps the value measured in the recorded reference
+run whenever a re-run reproduces the same solver result (status, value, bound, witness); pass
+--fresh-timing to overwrite it with the new measurement. A clean rebuild (instances/ absent)
+therefore records new timings, so it differs from the committed files in `reference.seconds` and in
+the files that quote or hash it (stats.json, data/instances_index.csv, croissant.json, README.md).
 """
 from __future__ import annotations
 
@@ -32,6 +35,7 @@ import sys
 import time
 import urllib.request
 import zipfile
+from decimal import ROUND_HALF_EVEN, Context, Decimal, Inexact, InvalidOperation, localcontext
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -44,12 +48,22 @@ DATA = HERE / "data"
 INST = HERE / "instances"
 DATASET = "qtl-energy"
 RETRIEVED = "2026-11-30"
-# repository of this package (git remote 'origin'); the branch in the path is an assumption
-DATASET_URL = "https://github.com/hrahman12/EE143-Silicon-Qubits/tree/main/quantum-lean/datasets/qtl-energy"
+# repository of this package (git remote 'origin'). The branch it will be merged to is not known when
+# this is written, so the Croissant url is the repository root and the package path is stated separately.
+REPO_URL = "https://github.com/hrahman12/EE143-Silicon-Qubits"
+PACKAGE_PATH = "quantum-lean/datasets/qtl-energy"
+UCI_ZIP = "uci_electricityloaddiagrams20112014.zip"
+UCI_MEMBER = "LD2011_2014.txt"
 
 # --- selection constants (documented in the card) ------------------------------------------
 UCI_YEAR = 2014
 UCI_DST_LABELS = ["2014-03-30 01:00:00", "2014-03-30 01:15:00", "2014-03-30 01:30:00", "2014-03-30 01:45:00"]
+# labels around the March change hour, used as evidence for the interval convention
+UCI_DST_PROBE = ["2014-03-30 00:45:00"] + UCI_DST_LABELS + ["2014-03-30 02:00:00"]
+# hour_start rows of the processed system table that are daylight-saving artifacts. UCI metadata:
+# March change day, 1:00-2:00 "zero for all points"; October change day, 1:00-2:00 "aggregate the
+# consumption of two hours".
+UCI_DST_HOURS = {"2014-03-30T01:00": "dst_march_hour_absent", "2014-10-26T01:00": "dst_october_two_hours"}
 UCI_PEAK_SIZES = (12, 24, 36, 48)
 UCI_DAYAHEAD_N = 24
 BDG2_SITE = "Panther"
@@ -115,6 +129,44 @@ def ceil_div(a: int, b: int) -> int:
     return -(-a // b)
 
 
+# exact decimal arithmetic: EXACT raises if any sum or product would have to round, ROUNDING
+# performs the one intended rounding (to an integer, ties to even)
+EXACT = Context(prec=80, traps=[Inexact, InvalidOperation])
+ROUNDING = Context(prec=80, rounding=ROUND_HALF_EVEN, traps=[InvalidOperation])
+ONE = Decimal(1)
+_DEC = re.compile(r"-?\d+(?:[.,]\d+)?(?:[eE][-+]?\d+)?")
+
+
+def dec(s: str) -> Decimal:
+    """Exact value of a source number string ('.' or ',' as decimal mark)."""
+    s = s.strip()
+    if not _DEC.fullmatch(s):
+        raise ValueError(f"not a plain decimal number: {s!r}")
+    return Decimal(s.replace(",", "."))
+
+
+def round_half_even(x: Decimal) -> int:
+    return int(x.quantize(ONE, context=ROUNDING))
+
+
+def exact_wh(frame):
+    """Frame of kWh strings (NaN = missing) -> (float64 array of integer Wh = kWh * 1000 rounded half
+    to even, NaN where missing; bool array 'reading present and > 0'). Integer Wh are exact in float64."""
+    import numpy as np
+
+    wh = np.full(frame.shape, np.nan)
+    pos = np.zeros(frame.shape, dtype=bool)
+    with localcontext(EXACT):
+        for j, col in enumerate(frame.columns):
+            for i, s in enumerate(frame[col].to_numpy()):
+                if isinstance(s, str):
+                    v = dec(s)
+                    wh[i, j] = round_half_even(v * 1000)
+                    pos[i, j] = v > 0
+    assert np.nanmax(np.abs(wh)) < 2 ** 40
+    return wh, pos
+
+
 # =========================================================================== download + verify
 def load_provenance() -> dict:
     with open(HERE / "provenance.json") as f:
@@ -144,13 +196,28 @@ def fetch_sources(prov: dict, offline: bool = False) -> None:
 
 
 # =========================================================================== UCI processing
+def read_uci_strings(df, year, columns):
+    """Source strings of `columns` for the rows of `year` (same order), read from the zip a second
+    time so that values can be rounded exactly; the labels are checked against the float parse."""
+    import pandas as pd
+
+    start = int(df.index.get_loc(year.index[0]))
+    pos = {c: j for j, c in enumerate(df.columns)}
+    with zipfile.ZipFile(RAW / UCI_ZIP) as z, z.open(UCI_MEMBER) as f:
+        txt = pd.read_csv(f, sep=";", dtype=str, usecols=[0] + [1 + pos[c] for c in columns],
+                          skiprows=range(1, start + 1), nrows=len(year), keep_default_na=False)
+    labels = pd.to_datetime(txt.iloc[:, 0].to_numpy(), format="%Y-%m-%d %H:%M:%S")
+    assert (labels == year.index).all()
+    return txt
+
+
 def process_uci() -> dict:
     import numpy as np
     import pandas as pd
 
     t0 = time.time()
-    with zipfile.ZipFile(RAW / "uci_electricityloaddiagrams20112014.zip") as z:
-        with z.open("LD2011_2014.txt") as f:
+    with zipfile.ZipFile(RAW / UCI_ZIP) as z:
+        with z.open(UCI_MEMBER) as f:
             df = pd.read_csv(f, sep=";", decimal=",", index_col=0, float_precision="round_trip")
     df.index = pd.to_datetime(df.index, format="%Y-%m-%d %H:%M:%S")
     print(f"[uci] parsed {df.shape} in {time.time() - t0:.1f}s", flush=True)
@@ -165,15 +232,30 @@ def process_uci() -> dict:
     complete = [c for c in clients if int(bad[c]) == 0]
     dst_zero = int((year.loc[dst, complete] == 0).all().sum())
 
-    # hourly demand (kW) = mean of the four 15-min values labelled hh:00, hh:15, hh:30, hh:45
-    hourly_kw = year[complete].resample("h").mean()
-    assert len(hourly_kw) == 8760
-    hourly_w = np.rint(hourly_kw.to_numpy() * 1000.0).astype(np.int64)
+    # hourly demand = mean of the four 15-min kW values labelled hh:00, hh:15, hh:30, hh:45, in W:
+    # W = 250 * (sum of the four values), computed exactly from the source decimal strings and rounded
+    # half to even (float arithmetic would let representation error decide exact half-watt ties)
+    assert year.index[0] == pd.Timestamp(f"{UCI_YEAR}-01-01 00:00:00")
+    assert ((year.index[1:] - year.index[:-1]) == pd.Timedelta(minutes=15)).all()
+    hour_index = year.index[::4]
+    assert len(hour_index) == 8760
+    txt = read_uci_strings(df, year, complete)
+    hourly_w = np.empty((len(hour_index), len(complete)), dtype=np.int64)
+    with localcontext(EXACT):
+        for j, c in enumerate(complete):
+            v = [dec(s) for s in txt[c].to_numpy()]
+            hourly_w[:, j] = [round_half_even((v[k] + v[k + 1] + v[k + 2] + v[k + 3]) * 250)
+                              for k in range(0, len(v), 4)]
+    print(f"[uci] exact hourly watts for {len(complete)} complete clients", flush=True)
     system_w = hourly_w.sum(axis=1)
+    hour_labels = [ts.strftime("%Y-%m-%dT%H:%M") for ts in hour_index]
+    dst_note = [UCI_DST_HOURS.get(h, "") for h in hour_labels]
+    assert sum(1 for n in dst_note if n) == len(UCI_DST_HOURS)
     peak_idx = int(np.argmax(system_w))
-    peak_hour = hourly_kw.index[peak_idx]
+    peak_hour = hour_index[peak_idx]
+    assert not dst_note[peak_idx], "the system peak falls on a daylight-saving artifact hour"
     day = peak_hour.normalize()
-    day_rows = [i for i, ts in enumerate(hourly_kw.index) if ts.normalize() == day]
+    day_rows = [i for i, ts in enumerate(hour_index) if ts.normalize() == day]
     assert len(day_rows) == 24
     day_w = hourly_w[day_rows, :]  # 24 x n_complete
     design = {c: int(day_w[:, j].max()) for j, c in enumerate(complete)}
@@ -186,7 +268,7 @@ def process_uci() -> dict:
         sel[N] = [pool[(i * M) // N] for i in range(N)]
     dayahead = sel[UCI_DAYAHEAD_N]
     col = {c: j for j, c in enumerate(complete)}
-    hours = [ts.strftime("%Y-%m-%dT%H:%M") for ts in hourly_kw.index[day_rows]]
+    hours = [hour_labels[i] for i in day_rows]
 
     used = {c: [] for c in clients}
     for N in UCI_PEAK_SIZES:
@@ -201,8 +283,8 @@ def process_uci() -> dict:
         [[c, first_nz[c].strftime("%Y-%m-%d %H:%M:%S"), int(bad[c]), int(c in col),
           design.get(c, ""), int(c in pool), ";".join(used[c])] for c in clients])
     tables["data/uci_2014_system_hourly.csv"] = csv_bytes(
-        ["hour_start", "demand_W"],
-        [[ts.strftime("%Y-%m-%dT%H:%M"), int(v)] for ts, v in zip(hourly_kw.index, system_w)])
+        ["hour_start", "demand_W", "dst_note"],
+        [[h, int(v), n] for h, v, n in zip(hour_labels, system_w, dst_note)])
     tables["data/uci_peakday_hourly.csv"] = csv_bytes(
         ["client", "date"] + [f"h{h:02d}_W" for h in range(24)],
         [[c, day.strftime("%Y-%m-%d")] + [int(v) for v in day_w[:, col[c]]] for c in complete])
@@ -227,8 +309,34 @@ def process_uci() -> dict:
         "day": day.strftime("%Y-%m-%d"),
         "files": ["data/uci_peakday_hourly.csv"],
         "selection": (f"the {UCI_DAYAHEAD_N} clients of uci-peak-{UCI_DAYAHEAD_N}; loads = their 24 hourly demands "
-                      f"(mean of the four 15-min kW values, x1000, rounded to W) on {day.strftime('%Y-%m-%d')}"),
+                      f"(mean of the four 15-min kW values, x1000, rounded to W exactly, ties to even) on "
+                      f"{day.strftime('%Y-%m-%d')}"),
     })
+
+    # daylight-saving evidence: zeros around the March change hour (all clients), what the complete
+    # clients without zeros report there, and the two artifact rows of the system table
+    probe = [pd.Timestamp(s) for s in UCI_DST_PROBE]
+    dst_zero_counts = {ts.strftime("h%H%M"): int((year.loc[ts] == 0).sum()) for ts in probe}
+    ypos = {ts: int(year.index.get_loc(ts)) for ts in probe}
+    dst_pos = [ypos[pd.Timestamp(s)] for s in UCI_DST_LABELS]
+    ph_val, ph_before, n_dst_other = [], [], 0
+    for c in complete:
+        col_s = txt[c].to_numpy()
+        vals = {dec(col_s[p]) for p in dst_pos}
+        if vals == {Decimal(0)}:
+            continue
+        if len(vals) == 1:
+            ph_val.append(float(vals.pop()))
+            ph_before.append(float(dec(col_s[ypos[probe[0]]])))
+        else:
+            n_dst_other += 1
+    assert len(ph_val) + n_dst_other + dst_zero == len(complete)
+    assert n_dst_other == 0, "the card says every complete client is zero or constant at the DST labels"
+    dst_rows = {}
+    for h, note in UCI_DST_HOURS.items():
+        i = hour_labels.index(h)
+        dst_rows[note.split("_")[1]] = {"hour_start": h, "note": note, "demand_W": int(system_w[i]),
+                                        "previous_hour_W": int(system_w[i - 1]), "next_hour_W": int(system_w[i + 1])}
     stats = {
         "n_clients": len(clients),
         "n_rows_15min": int(df.shape[0]),
@@ -238,6 +346,13 @@ def process_uci() -> dict:
         "peak_sizes": ", ".join(str(n) for n in UCI_PEAK_SIZES),
         "n_complete_2014": len(complete),
         "n_complete_with_dst_zeros": dst_zero,
+        "n_complete_dst_constant": len(ph_val),
+        "n_complete_dst_other": n_dst_other,
+        "dst_constant_median_kW": round(float(np.median(ph_val)), 4),
+        "dst_constant_clients_median_0045_kW": round(float(np.median(ph_before)), 4),
+        "dst_label_zero_counts": dst_zero_counts,
+        "dst_rows": dst_rows,
+        "dayahead_n": UCI_DAYAHEAD_N,
         "first_nonzero_year_counts": {str(y): int(n) for y, n in sorted(first_nz.dt.year.value_counts().items())},
         "system_peak_hour": peak_hour.strftime("%Y-%m-%dT%H:%M"),
         "system_peak_W": int(system_w[peak_idx]),
@@ -265,19 +380,20 @@ def process_bdg2() -> dict:
     in_meta = sorted(grp.building_id)
     blds = [b for b in in_meta if b in set(header)]
     t0 = time.time()
-    e = pd.read_csv(RAW / "bdg2_electricity.csv", usecols=["timestamp"] + blds, index_col="timestamp",
-                    float_precision="round_trip")
+    e = pd.read_csv(RAW / "bdg2_electricity.csv", usecols=["timestamp"] + blds, index_col="timestamp", dtype=str)
     e.index = pd.to_datetime(e.index, format="%Y-%m-%d %H:%M:%S")
     e = e[blds]
-    print(f"[bdg2] parsed {e.shape} in {time.time() - t0:.1f}s", flush=True)
     assert len(e) == 17544
     n_meters_total = len(header) - 1
 
-    ok = e.notna() & (e > 0)
+    # exact values from the source strings: Wh = kWh x 1000 rounded half to even (NaN where empty);
+    # Wh in one hour == mean W over that hour
+    wh, pos_ok = exact_wh(e)
+    print(f"[bdg2] parsed {e.shape} exactly in {time.time() - t0:.1f}s", flush=True)
+    ok = pd.DataFrame(pos_ok, index=e.index, columns=blds)
     dates = e.index.normalize()
     day_ok = ok.groupby(dates).all()  # date x building (24 non-null positive readings)
     assert day_ok.shape[0] == 731
-    wh = np.rint(e.to_numpy() * 1000.0)  # Wh per hour == W average over the hour
     wh_df = pd.DataFrame(wh, index=e.index, columns=blds)
     day_tot = wh_df.groupby(dates).sum(min_count=1).sum(axis=1)  # Wh, NaN skipped
     n_ok = day_ok.sum(axis=1)
@@ -290,6 +406,40 @@ def process_bdg2() -> dict:
     sel = [blds[(i * M) // BDG2_N] for i in range(BDG2_N)]
     day_w = {b: [int(v) for v in wh[rows_day, blds.index(b)]] for b in blds}
     hours = [ts.strftime("%Y-%m-%dT%H:%M") for ts in e.index[rows_day]]
+
+    # cross-check against BDG2's cleaned file (README: "cleaned meter data based on several filtering
+    # steps"): which raw readings of the selected buildings survive the cleaning, and do they agree?
+    cl = pd.read_csv(RAW / "bdg2_electricity_cleaned.csv", usecols=["timestamp"] + sel, index_col="timestamp", dtype=str)
+    cl.index = pd.to_datetime(cl.index, format="%Y-%m-%d %H:%M:%S")
+    assert len(cl) == len(e) and (cl.index == e.index).all()
+    cl = cl[sel]
+    cwh, _ = exact_wh(cl)
+    rwh = wh[:, [blds.index(b) for b in sel]]
+    r_ok, c_ok = ~np.isnan(rwh), ~np.isnan(cwh)
+    pairs = [(a, b) for a, b in zip(e[sel].iloc[rows_day].to_numpy().ravel(), cl.iloc[rows_day].to_numpy().ravel())
+             if isinstance(a, str) and isinstance(b, str)]
+    with localcontext(EXACT):
+        diffs = [abs(dec(a) - dec(b)) for a, b in pairs]
+    n_raw = int(r_ok.sum())
+    n_dropped = int((r_ok & ~c_ok).sum())
+    cleaned_check = {
+        "day_cells": int(len(rows_day) * len(sel)),
+        "day_kept": int(c_ok[rows_day].sum()),
+        "day_identical": sum(1 for d in diffs if d == 0),
+        "day_same_W": int((r_ok[rows_day] & c_ok[rows_day] & (rwh[rows_day] == cwh[rows_day])).sum()),
+        "day_max_abs_diff_kWh": f"{float(max(diffs)):.0e}",
+        "period_raw_readings": n_raw,
+        "period_dropped": n_dropped,
+        "period_dropped_pct": round(100 * n_dropped / n_raw, 2),
+        "period_changed_W": int((r_ok & c_ok & (rwh != cwh)).sum()),
+        "period_added": int((~r_ok & c_ok).sum()),
+    }
+
+    # facts quoted from the BDG2 README (evidence file), extracted rather than typed
+    readme = (RAW / "bdg2_README.md").read_text(encoding="utf-8")
+    m1 = re.search(r"made up of ([\d,]+) energy meters from ([\d,]+) buildings", readme)
+    m2 = re.search(r"collected from (\d+) sites across\s+North America and Europe", readme)
+    assert m1 and m2, "raw/bdg2_README.md wording changed: update the facts quoted from it"
 
     hs = set(header)
     lod = meta[(meta.primaryspaceusage == BDG2_USE) & meta.building_id.isin(hs)].groupby("site_id").size()
@@ -339,6 +489,17 @@ def process_bdg2() -> dict:
         "peak_day_group_Wh": int(day_tot[day]),
         "timezone": s(m.at[blds[0], "timezone"]),
         "sites_with_24_lodging": sites24,
+        "n_selected": BDG2_N,
+        "group_sub_uses": ", ".join(sorted({s(m.at[b, "sub_primaryspaceusage"]) for b in blds})),
+        "first_timestamp": e.index[0].strftime("%Y-%m-%d %H:%M"),
+        "last_timestamp": e.index[-1].strftime("%Y-%m-%d %H:%M"),
+        "n_buildings_metadata": int(len(meta)),
+        "n_sites_metadata": int(meta.site_id.nunique()),
+        "n_lodging_metadata": int((meta.primaryspaceusage == BDG2_USE).sum()),
+        "readme_n_meters": int(m1.group(1).replace(",", "")),
+        "readme_n_buildings": int(m1.group(2).replace(",", "")),
+        "readme_n_sites": int(m2.group(1)),
+        "cleaned_check": cleaned_check,
     }
     return {"tables": tables, "families": [fam], "stats": stats}
 
@@ -545,10 +706,10 @@ def build_instances(families, old: dict, fresh_timing: bool) -> tuple[dict, list
             fname = f"instances/{fam['family']}-{name}.json"
             feasible = tol >= sol["value"]
             if fam["kind"] == "peak":
-                title = (f"{N} real electricity clients (UCI, Portugal), each at its peak hourly demand on {fam['day']}, "
+                title = (f"{N} real electricity clients (UCI ElectricityLoadDiagrams20112014), each at its peak hourly demand on {fam['day']}, "
                          f"three phases; {name}: tolerance {tol} W ({rule})")
             elif fam["source"] == "UCI":
-                title = (f"{N} real electricity clients (UCI, Portugal), {T} hourly loads on {fam['day']}, one phase plan "
+                title = (f"{N} real electricity clients (UCI ElectricityLoadDiagrams20112014), {T} hourly loads on {fam['day']}, one phase plan "
                          f"for the whole day; {name}: tolerance {tol} W ({rule})")
             else:
                 title = (f"{N} real residence halls (BDG2 site {BDG2_SITE}), {T} hourly loads on {fam['day']}, one phase "
@@ -745,9 +906,11 @@ CROISSANT_TABLES = [
         ("small_pool", "sc:Integer", "1 if design_load_W <= median over complete clients"),
         ("families", "sc:Text", "instance families using this client, ';'-separated"),
     ]),
-    ("uci-system-hourly", "data/uci_2014_system_hourly.csv", "Hourly summed demand of the complete UCI clients in 2014 (used to find the system peak hour).", [
-        ("hour_start", "sc:Text", "hour start label (yyyy-mm-ddThh:mm), Portuguese local time as in the source"),
+    ("uci-system-hourly", "data/uci_2014_system_hourly.csv", "Hourly summed demand of the complete UCI clients in 2014 (used to find the system peak hour). Two rows are daylight-saving artifacts, flagged in dst_note.", [
+        ("hour_start", "sc:Text", "hour start label (yyyy-mm-ddThh:mm); the source labels are in Portuguese time"),
         ("demand_W", "sc:Integer", "sum over complete clients of hourly mean demand, W"),
+        ("dst_note", "sc:Text", "empty, or dst_march_hour_absent (2014-03-30 01:00: this local hour does not exist) or "
+                                "dst_october_two_hours (2014-10-26 01:00: the source sums two hours)"),
     ]),
     ("uci-peakday-hourly", "data/uci_peakday_hourly.csv", "Hourly demand of every complete UCI client on the system-peak day.", [
         ("client", "sc:Text", "UCI client id"),
@@ -801,7 +964,8 @@ def render_croissant(stats: dict, files: dict) -> bytes:
     for s in stats["sources"]:
         if s["role"] != "data":
             continue
-        enc = {"bdg2-electricity": "text/csv", "bdg2-metadata": "text/csv", "uci-ld2011-2014": "application/zip"}[s["id"]]
+        enc = {"bdg2-electricity": "text/csv", "bdg2-electricity-cleaned": "text/csv", "bdg2-metadata": "text/csv",
+               "uci-ld2011-2014": "application/zip"}[s["id"]]
         dist.append({"@type": "cr:FileObject", "@id": s["id"], "name": s["id"], "description": s["notes"],
                      "contentUrl": s["url"], "contentSize": f"{s['bytes']} B", "encodingFormat": enc, "sha256": s["sha256"]})
     for fid, path, desc, _cols in CROISSANT_TABLES:
@@ -851,13 +1015,13 @@ def render_croissant(stats: dict, files: dict) -> bytes:
         "alternateName": "QTL Energy: three-phase balancing instances from real metered electricity",
         "description": ("Exact three-phase load-balancing decision instances (Quantum Ternary Computing for Lean, template "
                         "balancedWithin, trit -1/0/+1 = phase A/B/C) built from real metered electricity: UCI "
-                        "ElectricityLoadDiagrams20112014 (Portuguese clients, 15-min kW) and the Building Data Genome "
-                        "Project 2 (hourly kWh). Each family has a tolerance ladder from loose to the CP-SAT-proven optimum "
-                        "plus one proven-infeasible rung."),
+                        f"ElectricityLoadDiagrams20112014 ({stats['uci']['n_clients']} clients, 15-min kW, time labels in "
+                        "Portuguese time) and the Building Data Genome Project 2 (hourly kWh). Each family has a tolerance "
+                        "ladder from loose to the CP-SAT-proven optimum, plus a proven-infeasible rung (optimum - 1) wherever "
+                        f"the optimum is at least 1. The package is the directory {PACKAGE_PATH} of the repository at url."),
         "license": ["https://creativecommons.org/licenses/by-sa/4.0/", "https://creativecommons.org/licenses/by/4.0/"],
-        "url": DATASET_URL,
+        "url": REPO_URL,
         "version": "1.0.0",
-        "datePublished": RETRIEVED,
         "keywords": ["three-phase balancing", "phase assignment", "electricity load", "smart meter", "constraint satisfaction",
                      "CP-SAT", "ternary", "Lean"],
         "citeAs": ("Miller, C. et al. The Building Data Genome Project 2, energy meter data from the ASHRAE Great Energy "

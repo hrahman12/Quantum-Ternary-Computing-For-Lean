@@ -1,7 +1,7 @@
 {
   "dataset": "qtl-energy",
   "retrieved": "2026-11-30",
-  "notes": "Every file below was downloaded on 2026-11-30 into raw/ (git-ignored) and is re-downloaded and sha256-verified by build.py. 'role: data' files are required inputs and a hash mismatch stops the build; 'role: evidence' files document the licence or units and a mismatch only prints a warning (they live on a moving branch).",
+  "notes": "Every file below was downloaded on 2026-11-30 into raw/ (git-ignored). build.py fetches a file only when it is absent from raw/, and on every run checks the sha256 of each file present. 'role: data' files feed the processed tables, instances or stats.json and a hash mismatch stops the build; 'role: evidence' files document the licence, units or quoted facts and a mismatch only prints a warning (they live on a moving branch).",
   "sources": [
     {
       "id": "bdg2-electricity",
@@ -14,6 +14,18 @@
       "licence": "CC-BY-SA-4.0",
       "licence_evidence": "raw/bdg2_LICENSE (repository LICENSE file, first line 'Attribution-ShareAlike 4.0 Unported')",
       "notes": "Building Data Genome Project 2, raw hourly electricity meter readings, 17,544 rows (2016-01-01 00:00 to 2017-12-31 23:00) x 1,578 meter columns. Unit kWh per hour, per the repository notebook notebooks/03_EDA-meter-reading.ipynb ('meter_reading: meter reading in kilowatt hour (kWh)'). Git LFS object served by media.githubusercontent.com."
+    },
+    {
+      "id": "bdg2-electricity-cleaned",
+      "role": "data",
+      "file": "raw/bdg2_electricity_cleaned.csv",
+      "url": "https://media.githubusercontent.com/media/buds-lab/building-data-genome-project-2/master/data/meters/cleaned/electricity_cleaned.csv",
+      "sha256": "b6ffc9b4dfcefe5c753594730a08ae822b0d50fec6815abb8f185591e6c630a3",
+      "bytes": 174977911,
+      "retrieved": "2026-11-30",
+      "licence": "CC-BY-SA-4.0",
+      "licence_evidence": "raw/bdg2_LICENSE",
+      "notes": "Building Data Genome Project 2, cleaned hourly electricity readings (repository README: 'cleaned meter data based on several filtering steps'), same 17,544 timestamps as the raw file. Used only to cross-check the raw readings of the selected Panther buildings (stats.json bdg2.cleaned_check); no instance value comes from it. Git LFS object served by media.githubusercontent.com; its sha256 equals the ETag the server returned."
     },
     {
       "id": "bdg2-metadata",

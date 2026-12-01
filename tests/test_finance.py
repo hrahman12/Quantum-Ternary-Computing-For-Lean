@@ -8,6 +8,8 @@ import itertools
 import json
 import math
 import os
+import re
+import subprocess
 import sys
 
 import numpy as np
@@ -76,8 +78,8 @@ def test_instance_schema_and_witness(fn):
 
     ref = inst["reference"]
     assert ref["method"] in ("exhaustive", "cp-sat", "meet-in-the-middle")
-    assert ref["optimal"] is True
     if ref["feasible"]:
+        assert ref["optimal"] is True
         w = ref["witness"]
         assert len(w) == N and all(x in (-1, 0, 1) for x in w)
         res = core.check(inst, w)
@@ -91,6 +93,59 @@ def test_instance_schema_and_witness(fn):
         assert beg.energy(w) == e
     else:
         assert ref["witness"] is None and ref["status"] == "INFEASIBLE"
+        if ref["value"] is not None:
+            # the beta constraint binds: a proven optimum v* exists and the tolerance is below it
+            assert ref["optimal"] is True and ref["lower_bound"] == ref["value"] > beta_factor(inst)["tol"]
+        else:
+            # the non-beta constraints admit no book: no optimum exists, at any beta tolerance
+            assert ref["optimal"] is False and ref["lower_bound"] is None
+            assert d["k"] > parity_bound(inst) == ref["parity_bound"]
+
+
+def parity_bound(inst):
+    """Most open positions with dollars and every sector exactly neutral: each sector of n names holds
+    at most n - (n mod 2) open positions (half long, half short); without sector factors, N - (N mod 2)."""
+    secs = [f["coef"] for f in inst["data"]["factors"] if f["name"].startswith("sector:")]
+    if not secs:
+        n = len(inst["data"]["tickers"])
+        return n - n % 2
+    return sum(sum(c) - sum(c) % 2 for c in secs)
+
+
+def test_infeasible_kinds_and_capacity():
+    """Infeasible instances are of two kinds, and the capacity table agrees with the instances."""
+    kinds = {}
+    for s in STATS["instances"]["list"]:
+        inst = INSTANCES[os.path.basename(s["file"])]
+        ref = inst["reference"]
+        if s["feasible"]:
+            assert s["kind"] == "ladder"
+            continue
+        kinds.setdefault(s["kind"], []).append(s["id"])
+        if s["kind"] == "infeasible-tol":
+            assert ref["value"] is not None and beta_factor(inst)["tol"] == ref["value"] - 1
+        else:
+            assert s["kind"] == "infeasible-parity" and ref["value"] is None
+            assert beta_factor(inst)["tol"] == STATS["instances"]["ladder_steps"][0]
+    assert set(kinds) == {"infeasible-tol", "infeasible-parity"}
+    for N, cap in STATS["capacity_dbs"].items():
+        dbs = [i for i in INSTANCES.values() if len(i["data"]["tickers"]) == int(N)
+               and i["provenance"]["family"] == "dbs"]
+        assert {parity_bound(i) for i in dbs} == {cap["parity_bound"]}
+        assert sum(cap["sector_sizes"].values()) == int(N)
+        assert cap["max_open_beta_tol0"] <= cap["parity_bound"]
+        assert cap["beta_binds"] == (cap["vstar_at_parity_bound"] > 0) == (cap["max_open_beta_tol0"] < cap["parity_bound"])
+        # an instance above the parity bound exists and is infeasible; every feasible group is within it
+        assert any(i["data"]["k"] > cap["parity_bound"] and not i["reference"]["feasible"] for i in dbs)
+        assert all(i["data"]["k"] <= cap["parity_bound"] for i in dbs if i["reference"]["feasible"])
+        if cap["beta_binds"]:
+            kp = cap["parity_bound"]
+            g = [i for i in dbs if i["data"]["k"] == kp]
+            assert {i["reference"]["value"] for i in g} == {cap["vstar_at_parity_bound"]}
+    groups = [b for b in STATS["science"]["reference_books"]]
+    assert STATS["instances"]["feasible_groups"] == len(groups)
+    assert STATS["instances"]["feasible_groups_vstar_zero"] == sum(1 for b in groups if b["vstar"] == 0)
+    assert STATS["instances"]["vstar_nonzero_groups"] == {b["group"]: b["vstar"] for b in groups if b["vstar"] > 0}
 
 
 def test_ladders_go_from_loose_to_optimum():
@@ -130,8 +185,8 @@ def _enumerate16(inst):
 
 
 @pytest.mark.parametrize("fn", ["sp500-n16-dbs-k8-tol0.json", "sp500-n16-db-k16-tol0.json",
-                                "sp500-n16-db-k12-tol0.json", "sp500-n16-dbs-k9-tol0.json",
-                                "sp500-n16-dbs-k12-tol25.json"])
+                                "sp500-n16-db-k12-tol0.json", "sp500-n16-dbs-k10-tol0.json",
+                                "sp500-n16-dbs-k10-tol1.json", "sp500-n16-dbs-k12-tol25.json"])
 def test_exhaustive_counts_n16(fn):
     inst = INSTANCES[fn]
     n, first = _enumerate16(inst)
@@ -165,6 +220,7 @@ def test_stats_agree_with_instances():
         assert s["tol"] == beta_factor(inst)["tol"] and s["family"] == inst["provenance"]["family"]
         for key in ("feasible", "method", "status", "optimal", "value", "lower_bound"):
             assert s[key] == ref[key], key
+        assert inst["id"].endswith(f"-k{s['k']}-tol{s['tol']}")
         assert s["count"] == ref.get("count")
         assert s["witness_open"] == (sum(1 for x in ref["witness"] if x) if ref["witness"] else None)
     assert STATS["instances"]["feasible"] + STATS["instances"]["infeasible"] == STATS["instances"]["count"]
@@ -199,7 +255,9 @@ def test_out_of_sample_numbers_trace_to_returns():
     r17 = ret[ret.date.str.startswith("2017")]
     m = r17["mkt_ew"].values
     mc = m - m.mean()
-    for bk in STATS["science"]["reference_books"]:
+    n = len(m)
+    sci = STATS["science"]
+    for bk in sci["reference_books"]:
         T = STATS["universes"][str(bk["N"])]["tickers"]
         w = np.array(bk["witness"], dtype=float)
         w /= np.abs(w).sum()
@@ -208,9 +266,87 @@ def test_out_of_sample_numbers_trace_to_returns():
         corr = float(np.corrcoef(book, m)[0, 1])
         assert abs(beta - bk["beta_2017"]) < 1e-5, bk["group"]
         assert abs(corr - bk["corr_2017"]) < 1e-4, bk["group"]
-    s = STATS["science"]["summary"]
+        # OLS standard error of the slope, from the residuals (independent of build.py's closed form)
+        resid = book - (book.mean() - beta * m.mean()) - beta * m
+        se = math.sqrt((resid ** 2).sum() / (n - 2) / (mc * mc).sum())
+        assert abs(se - bk["beta_2017_se"]) < 1e-5, bk["group"]
+        assert abs(beta / se - bk["beta_2017_t"]) < 1e-3, bk["group"]
+        assert bk["beta_2017_consistent_with_zero"] == (abs(beta / se) < sci["z_critical"])
+        # position against the random median: binomial SE of the 1,000-draw percentile, +- band
+        p = bk["pct_random_with_smaller_abs_beta_2017"] / 100
+        pse = 100 * math.sqrt(p * (1 - p) / sci["random_books"])
+        assert abs(pse - bk["pct_random_with_smaller_abs_beta_2017_se"]) < 1e-4
+        band = sci["random_median_band_se"] * pse
+        want = "below" if 100 * p + band < 50 else "above" if 100 * p - band > 50 else "at"
+        assert bk["vs_random_median"] == want, bk["group"]
+    s = sci["summary"]
     assert s["reference_books"] == len(s["distinct_books"])
-    assert 0 <= s["with_abs_beta_2017_below_random_median"] <= s["reference_books"]
+    uniq = [b for b in sci["reference_books"] if b["group"] in s["distinct_books"]]
+    assert len(uniq) == s["reference_books"]
+    for side in ("below", "at", "above"):
+        assert s[f"{side}_random_median"] == sum(1 for b in uniq if b["vs_random_median"] == side)
+    assert s["beta_2017_consistent_with_zero"] == sum(1 for b in uniq if b["beta_2017_consistent_with_zero"])
+    assert s["beta_2017_significant"] == [b["group"] for b in uniq if not b["beta_2017_consistent_with_zero"]]
+    assert abs(s["beta_2017_se_mean"] - np.mean([b["beta_2017_se"] for b in uniq])) < 1e-6
+    assert abs(s["noise_floor_mean_abs_beta_2017"] - math.sqrt(2 / math.pi) * s["beta_2017_se_mean"]) < 1e-5
+    assert "min_ratio_abs_beta_2017_to_2016" not in s       # a noisy estimate over a rounding residue
+    for b in sci["reference_books"]:
+        e = b.get("exhaustive")
+        if e:
+            for lab in ("hedged", "population"):
+                assert 0 <= e[f"share_abs_t_2017_below_1_96_{lab}"] <= 1
+                assert abs(e[f"noise_floor_median_abs_beta_2017_{lab}"]
+                           - 0.6744897501960817 * e[f"beta_2017_se_median_{lab}"]) < 1e-5
+
+
+# --------------------------------------------------------------------------- data caveats recorded in stats
+def test_constituent_check_and_survivorship():
+    uni = pd.read_csv(os.path.join(D, "data", "universe_2016.csv"), dtype=str, keep_default_na=False)
+    flagged = STATS["selection"]["constituent_flagged"]
+    got = {r.ticker: r.constituent_check for r in uni.itertuples() if r.constituent_check}
+    assert got == {t: why for t, why in flagged.items() if t in set(uni.ticker)}
+    assert set(got) == set(STATS["selection"]["constituent_flagged_complete_2016"])
+    assert all(uni.set_index("ticker").loc[t, "selection_rank"] == "" for t in got)
+    U = set(STATS["universes"]["48"]["tickers"])
+    assert not U & set(flagged) and STATS["selection"]["constituent_flagged_above_n48_cutoff"] == []
+    cutoff = int(uni.set_index("ticker").loc[STATS["universes"]["48"]["tickers"][-1], "adv_rank_2016"])
+    assert all(int(uni.set_index("ticker").loc[t, "adv_rank_2016"]) > cutoff for t in got)
+    raw_p = os.path.join(D, "raw", "all_stocks_5yr.csv")
+    raw_c = os.path.join(D, "raw", "constituents.csv")
+    if not (os.path.exists(raw_p) and os.path.exists(raw_c)):
+        pytest.skip("raw files not downloaded (run build.py)")
+    px = pd.read_csv(raw_p, usecols=["date", "Name"], dtype=str)
+    hist = px.groupby("Name")["date"].agg(["min", "max"])
+    last, first = px["date"].max(), px["date"].min()
+    src = STATS["sources"]
+    assert src["tickers_ending_before_last_date"] == int((hist["max"] < last).sum())
+    assert src["tickers_starting_after_first_date"] == int((hist["min"] > first).sum())
+    assert src["tickers_first_traded_in_2017"] == {t: d for t, d in hist["min"].items() if d.startswith("2017")}
+    # re-derive the constituent check from the raw files
+    cons = pd.read_csv(raw_c, dtype=str).set_index("Symbol")
+    want = set()
+    for t, (lo, _) in hist.iterrows():
+        if t not in cons.index:
+            continue
+        m = re.match(r"\s*(\d{4})", str(cons.loc[t, "Founded"]))
+        added = cons.loc[t, "Date added"]
+        if (m and int(m.group(1)) > int(lo[:4])) or (isinstance(added, str) and added > last):
+            want.add(t)
+    assert want == set(flagged)
+
+
+def test_corporate_action_sensitivity_is_consistent():
+    ca = STATS["corporate_action_sensitivity"]
+    assert len(ca["events"]) == ca["2016"]["events"] + ca["2017"]["events"]
+    assert all(e["return"] < -STATS["sources"]["big_moves_abs_return_above"] for e in ca["events"])
+    U = STATS["universes"]["48"]["tickers"]
+    assert not any(e["ticker"] in U for e in ca["events"]) and not any(e["in_universes"] for e in ca["events"])
+    inst = INSTANCES["sp500-n48-db-k24-tol0.json"]
+    coef = dict(zip(inst["data"]["tickers"], beta_factor(inst)["coef"]))
+    for c in ca["2016"]["coef_changes_n48"]:
+        assert coef[c["ticker"]] == c["coef"] and abs(c["coef_if_missing"] - c["coef"]) >= 1
+        assert abs(c["coef_if_missing"] - c["coef"]) <= 100 * ca["2016"]["max_abs_beta_change_n48"] + 1
+    assert 0 < ca["2017"]["max_abs_reference_book_beta_2017_change"] <= ca["2017"]["max_abs_beta_change_n48"]
 
 
 # --------------------------------------------------------------------------- provenance / croissant / card
@@ -235,6 +371,7 @@ def test_croissant():
     assert cr["@type"] == "sc:Dataset"
     for key in ("name", "description", "license", "url", "citeAs", "distribution", "recordSet"):
         assert cr[key], key
+    assert cr["url"].startswith("https://github.com/") and cr["url"].endswith("/quantum-lean/datasets/qtl-finance")
     ids = set()
     for item in cr["distribution"]:
         ids.add(item["@id"])
@@ -274,3 +411,19 @@ def test_data_size_and_card_is_current():
     for key in ("pretty_name:", "license:", "source_datasets:", "size_categories:", "task_categories:",
                 "tags:", "configs:"):
         assert key in head
+
+
+def test_dataset_url_matches_git_remote():
+    """croissant.json's url must point at the repository this checkout comes from."""
+    try:
+        remote = subprocess.run(["git", "-C", ROOT, "remote", "get-url", "origin"], capture_output=True,
+                                text=True, timeout=10).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        pytest.skip("git not available")
+    m = re.search(r"github\.com[:/]([^/]+)/([^/]+?)(?:\.git)?/?$", remote) or \
+        re.search(r"/git/([^/]+)/([^/]+?)(?:\.git)?/?$", remote)
+    if not m:
+        pytest.skip(f"cannot parse remote {remote!r}")
+    owner, repo = m.groups()
+    cr = load_json(os.path.join(D, "croissant.json"))
+    assert cr["url"].startswith(f"https://github.com/{owner}/{repo}/"), (cr["url"], remote)

@@ -1,0 +1,220 @@
+{
+ "data": {
+  "digits": 1,
+  "exp": 1,
+  "field": "Q",
+  "goal": {
+   "lhs": [
+    [
+     1,
+     1,
+     {
+      "r": 1,
+      "s": 1
+     }
+    ]
+   ],
+   "rhs": [
+    [
+     1,
+     1,
+     {
+      "a": 1,
+      "b": 1
+     }
+    ],
+    [
+     1,
+     1,
+     {
+      "a": 1
+     }
+    ],
+    [
+     1,
+     1,
+     {
+      "b": 1
+     }
+    ],
+    [
+     1,
+     1,
+     {}
+    ]
+   ]
+  },
+  "hyps": [
+   {
+    "lhs": [
+     [
+      1,
+      1,
+      {
+       "r": 1
+      }
+     ]
+    ],
+    "name": "h₁",
+    "rhs": [
+     [
+      1,
+      1,
+      {
+       "a": 1
+      }
+     ],
+     [
+      1,
+      1,
+      {}
+     ]
+    ]
+   },
+   {
+    "lhs": [
+     [
+      1,
+      1,
+      {
+       "s": 1
+      }
+     ]
+    ],
+    "name": "h₂",
+    "rhs": [
+     [
+      1,
+      1,
+      {
+       "b": 1
+      }
+     ],
+     [
+      1,
+      1,
+      {}
+     ]
+    ]
+   }
+  ],
+  "multipliers": [
+   {},
+   {
+    "r": 1
+   },
+   {
+    "s": 1
+   },
+   {
+    "a": 1
+   },
+   {
+    "b": 1
+   }
+  ],
+  "ring": "ℤ (ℕ variables cast to ℤ)",
+  "vars": [
+   "r",
+   "s",
+   "a",
+   "b"
+  ]
+ },
+ "domain": "math",
+ "id": "math/lct-l483-mathlib",
+ "provenance": {
+  "certificate_source": "mathlib",
+  "commit": "5780ca6d312a579165324de76d459a0a57651f4f",
+  "copyright": null,
+  "dataset": "qtl-math",
+  "digits_rule": "fewest digits that hold the source certificate",
+  "duplicates": [],
+  "family": "lct-l483",
+  "file": "MathlibTest/Tactic/LinearCombination.lean",
+  "flags": [
+   "cast_atoms",
+   "nat_variables_cast",
+   "type_ascription"
+  ],
+  "goal_text": "r * s = (a + 1 : ℤ) * (b + 1)",
+  "hyps_text": [
+   "(r : ℤ) = a + 1",
+   "(s : ℤ) = b + 1"
+  ],
+  "lean_source": "example {r s a b : ℕ} (h₁ : (r : ℤ) = a + 1) (h₂ : (s : ℤ) = b + 1) :\n    r * s = (a + 1 : ℤ) * (b + 1) := by\n  linear_combination (↑b + 1) * h₁ + ↑r * h₂",
+  "licence": "Apache-2.0",
+  "licence_file": "LICENSE-mathlib.txt",
+  "lines": [
+   483,
+   485
+  ],
+  "mathlib_certificate": "linear_combination (↑b + 1) * h₁ + ↑r * h₂",
+  "multiplier_rule": "all monomials of degree <= 1 in the goal's and certificate's variables (r, s, a, b), graded order; capped at 64 trits by keeping the certificate's monomials and the first decoys",
+  "ring": "ℤ (ℕ variables cast to ℤ)",
+  "rung": "mathlib",
+  "source": "Mathlib4",
+  "source_id": "lct",
+  "url": "https://github.com/leanprover-community/mathlib4/blob/5780ca6d312a579165324de76d459a0a57651f4f/MathlibTest/Tactic/LinearCombination.lean#L483-L485"
+ },
+ "reference": {
+  "coefficients": [
+   [
+    1,
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0
+   ]
+  ],
+  "deterministic_time": 0.0,
+  "digits_bound": 1,
+  "energy": 0,
+  "feasible": true,
+  "lean_certificate": "linear_combination (↑b + 1) * h₁ + ↑r * h₂",
+  "lower_bound": 0,
+  "max_coef": 1,
+  "method": "cp-sat",
+  "min_digits": 1,
+  "min_max_coef": 1,
+  "n_certificates": 2,
+  "n_certificates_capped": false,
+  "notes": "value = number of non-zero residual monomials of the witness (0: exact certificate). The witness is Mathlib's certificate; CP-SAT proved that the smallest possible max |coefficient| with these multipliers is 1 (1 digit), and counted 2 certificate(s) within |c| <= 1.",
+  "optimal": true,
+  "seconds": 0.001,
+  "solver": "OR-Tools CP-SAT 9.15.6755 (num_workers=1, random_seed=0, max_deterministic_time=30 per call)",
+  "status": "OPTIMAL",
+  "value": 0,
+  "witness": [
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0
+  ],
+  "witness_source": "mathlib"
+ },
+ "schema": "qtl.instance/v1",
+ "template": "lincomb",
+ "title": "r * s = (a + 1 : ℤ) * (b + 1) from h₁, h₂ over ℤ (ℕ variables cast to ℤ) (LinearCombination.lean:483); mathlib: 1 digit, 10 trits",
+ "trit_meaning": {
+  "-1": "balanced-ternary digit -1",
+  "0": "balanced-ternary digit 0",
+  "1": "balanced-ternary digit +1"
+ },
+ "units": {
+  "coefficients": "integers, one balanced-ternary number of `digits` trits per (hypothesis, multiplier), least significant digit first"
+ }
+}

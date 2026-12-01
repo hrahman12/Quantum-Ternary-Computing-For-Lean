@@ -541,6 +541,7 @@
  "provenance": {
   "certificate_source": "cp-sat",
   "commit": "5780ca6d312a579165324de76d459a0a57651f4f",
+  "copyright": null,
   "dataset": "qtl-math",
   "digits_rule": "fewest digits that hold any certificate (CP-SAT min max |c|)",
   "duplicates": [],
@@ -562,6 +563,7 @@
   ],
   "lean_source": "theorem linear_combination_with_10_terms\n    (a b c d e f g h i j : Int)\n    (h0 : -e + g + -h + i = 0)\n    (h1 : b + -d + -e + f + g + i = 0)\n    (h2 : -b + j = 0)\n    (h3 : c + d + -f + -i = 0)\n    (h4 : b + c + e + -g + -h + i + j = 0)\n    (h5 : -a + b + d + f + -h + -i = 0)\n    (h6 : a + d + e + -g + -h = 0)\n    (h7 : -a + d + -f + -h + j = 0)\n    (h8 : a + -d + e + f + g + h + -i + j = 0)\n    (h9 : -a + b + c + -e + -f + h + j = 0) :\n      -2*a + b + 2*c + d + -3*f + -g + 3*h + -3*i = 0 := by\n  check_timeouts 250 => nlinarith",
   "licence": "Apache-2.0",
+  "licence_file": "LICENSE-mathlib.txt",
   "lines": [
    86,
    99

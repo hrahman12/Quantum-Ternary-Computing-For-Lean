@@ -48,14 +48,14 @@
  },
  "@type": "sc:Dataset",
  "alternateName": "QTL Math: linear-combination certificate instances from Mathlib's own tests",
- "citeAs": "The mathlib Community. The Lean Mathematical Library. Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020). doi:10.1145/3372885.3373824",
+ "citeAs": "@misc{qtl_math,\n  title  = {{QTL Math}: linear-combination certificate instances from {Mathlib}'s own tests},\n  author = {{Quantum LEAN project}},\n  year   = {2026},\n  url    = {https://github.com/hrahman12/EE143-Silicon-Qubits/tree/claude/cool-ramanujan-0gube4/quantum-lean/datasets/qtl-math},\n  note   = {Dataset package built 2026-11-30 from leanprover-community/mathlib4 at commits 5780ca6d312a and 37df177aaa77 (tag v4.23.0), Apache-2.0}\n}\n\n@inproceedings{mathlib2020,\n  author    = {{The mathlib Community}},\n  title     = {The {L}ean {M}athematical {L}ibrary},\n  booktitle = {Proceedings of the 9th {ACM} {SIGPLAN} International Conference\n               on Certified Programs and Proofs},\n  series    = {CPP 2020},\n  publisher = {ACM},\n  address   = {New Orleans, LA, USA},\n  year      = {2020},\n  month     = jan,\n  doi       = {10.1145/3372885.3373824},\n  url       = {https://doi.org/10.1145/3372885.3373824}\n}",
  "conformsTo": "http://mlcommons.org/croissant/1.0",
  "creator": {
   "@type": "sc:Organization",
   "name": "Quantum LEAN project"
  },
  "datePublished": "2026-11-30",
- "description": "Exact polynomial-certificate search instances (Quantum Ternary Computing for Lean, template lincomb: trits are balanced-ternary digits of the integer coefficients c in (goal)^exp = sum c * m * hyp). 31 distinct goals from 173 declarations scanned in Mathlib4's linear_combination / polyrith tests; 40 instances on a digit-budget ladder from the source certificate to the CP-SAT-proven minimum and one proven-infeasible rung.",
+ "description": "Exact polynomial-certificate search instances (Quantum Ternary Computing for Lean, template lincomb: trits are balanced-ternary digits of the integer coefficients c in (goal)^exp = sum c * m * hyp). 32 distinct goals from 173 declarations scanned in Mathlib4's linear_combination / polyrith tests; 41 instances on a digit-budget ladder from the source certificate to the CP-SAT-proven minimum and one proven-infeasible rung.",
  "distribution": [
   {
    "@id": "src-lct",
@@ -82,7 +82,7 @@
    "@type": "cr:FileObject",
    "contentSize": "26853 B",
    "contentUrl": "https://raw.githubusercontent.com/leanprover-community/mathlib4/37df177aaa770670452312393d4e84aaad56e7b6/MathlibTest/polyrith.lean",
-   "description": "Archived test file of the polyrith tactic at tag v4.23.0 (the last release that has it; it is absent from v4.24.0 on). In Mathlib 4 the file is entirely commented out (a Lean 3 port). Its `test_polyrith` blocks record, for each goal, the Sage reply and polyrith's final output string 'linear_combination ...'; those recorded outputs are the certificates used here. Only the part before the line 'We comment the following tests ...' holds recorded outputs; the rest repeats the goals with bare `polyrith` calls and is not scanned.",
+   "description": "Archived test file of the polyrith tactic at tag v4.23.0. v4.23.0 is the last stable release that contains MathlibTest/polyrith.lean; the pre-release v4.24.0-rc1 has a byte-identical copy. On 2026-11-30 the file returned HTTP 404 from raw.githubusercontent.com at v4.24.0-rc2, v4.24.0, v4.25.0, v4.26.0, v4.27.0, v4.28.0, v4.29.0 and master. In Mathlib 4 the file is entirely commented out (a Lean 3 port). Its `test_polyrith` blocks record, for each goal, a Sage reply (`sage_out`) and the final output string 'linear_combination ...' that polyrith's post-processing of that reply was expected to produce (`expected_out`); those expected outputs are the certificates used here. Only the part before the line 'We comment the following tests ...' holds recorded outputs; the rest repeats the goals with bare `polyrith` calls and is not scanned.",
    "encodingFormat": "text/plain",
    "name": "src-polyrith",
    "sha256": "2701e25e45927c07a60fcc96eb286fcca146eb5aadb4ab4bc6b4bd78451944ad"
@@ -110,32 +110,52 @@
   {
    "@id": "file-declarations",
    "@type": "cr:FileObject",
-   "contentSize": "23857 B",
+   "contentSize": "24071 B",
    "contentUrl": "data/declarations.csv",
    "description": "Every top-level example/theorem scanned in the Mathlib source files, with its status (instance / duplicate / skipped) and the reason for skipping.",
    "encodingFormat": "text/csv",
    "name": "data/declarations.csv",
-   "sha256": "93c7076575b6f4f6a5e6e691f6a200d0baacfe5526e2d67c93e24754d1ae22c1"
+   "sha256": "b6f150f665bf29b74b77b5b8aaca5ba2391c06cb964b52c5f1b9e2a5870ee622"
   },
   {
    "@id": "file-certificates",
    "@type": "cr:FileObject",
-   "contentSize": "2661 B",
+   "contentSize": "2784 B",
    "contentUrl": "data/certificates.csv",
    "description": "The integer certificate of every feasible instance, one row per non-zero coefficient (instance, hypothesis, multiplier monomial, coefficient).",
    "encodingFormat": "text/csv",
    "name": "data/certificates.csv",
-   "sha256": "b659248162b2cd310828857ffa471058c341582f6b2ebb937248f7d2923fb3c7"
+   "sha256": "0e08c14b5cd50f03869f75446068fbf4d9bff6cdd540d34f06d1fadda04d4b2b"
   },
   {
    "@id": "file-instances-index",
    "@type": "cr:FileObject",
-   "contentSize": "7446 B",
+   "contentSize": "7649 B",
    "contentUrl": "data/instances_index.csv",
    "description": "One row per instance file: size, digits, feasibility, solver results and the file's sha256.",
    "encodingFormat": "text/csv",
    "name": "data/instances_index.csv",
-   "sha256": "5cd62a5f1435b4186d5ec29edceee978514adf6b8efb9fc78575991fa57d97f9"
+   "sha256": "284ea93b3b164bd08862d591450b593529836bd471b261b823ca4bc0cf24e565"
+  },
+  {
+   "@id": "file-source-certificates",
+   "@type": "cr:FileObject",
+   "contentSize": "67729 B",
+   "contentUrl": "data/source_certificates.jsonl",
+   "description": "Every source certificate (family representatives and duplicates), encoded against its own declaration's hypotheses and goal, with the core.check_lincomb result.",
+   "encodingFormat": "application/jsonlines",
+   "name": "data/source_certificates.jsonl",
+   "sha256": "c36da9dbd8577d7973af08f4875ec80c63a3823ef613258bc607b2d541be0c58"
+  },
+  {
+   "@id": "file-license-mathlib",
+   "@type": "cr:FileObject",
+   "contentSize": "11357 B",
+   "contentUrl": "LICENSE-mathlib.txt",
+   "description": "Byte copy of Mathlib's LICENSE (Apache License, Version 2.0) at the pinned commit.",
+   "encodingFormat": "text/plain",
+   "name": "LICENSE-mathlib.txt",
+   "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
   },
   {
    "@id": "instance-files",
@@ -672,6 +692,119 @@
    "name": "instances-index"
   },
   {
+   "@id": "source-certificates",
+   "@type": "cr:RecordSet",
+   "description": "One record per declaration with a source certificate (data/source_certificates.jsonl).",
+   "field": [
+    {
+     "@id": "source-certificates/declaration",
+     "@type": "cr:Field",
+     "dataType": "sc:Text",
+     "description": "Declaration id: <source>-l<line>.",
+     "name": "declaration",
+     "source": {
+      "extract": {
+       "jsonPath": "$.declaration"
+      },
+      "fileObject": {
+       "@id": "file-source-certificates"
+      }
+     }
+    },
+    {
+     "@id": "source-certificates/status",
+     "@type": "cr:Field",
+     "dataType": "sc:Text",
+     "description": "instance (family representative) or duplicate.",
+     "name": "status",
+     "source": {
+      "extract": {
+       "jsonPath": "$.status"
+      },
+      "fileObject": {
+       "@id": "file-source-certificates"
+      }
+     }
+    },
+    {
+     "@id": "source-certificates/family",
+     "@type": "cr:Field",
+     "dataType": "sc:Text",
+     "description": "Family this declaration belongs to.",
+     "name": "family",
+     "source": {
+      "extract": {
+       "jsonPath": "$.family"
+      },
+      "fileObject": {
+       "@id": "file-source-certificates"
+      }
+     }
+    },
+    {
+     "@id": "source-certificates/certificate_source",
+     "@type": "cr:Field",
+     "dataType": "sc:Text",
+     "description": "mathlib or polyrith-recorded.",
+     "name": "certificate_source",
+     "source": {
+      "extract": {
+       "jsonPath": "$.certificate_source"
+      },
+      "fileObject": {
+       "@id": "file-source-certificates"
+      }
+     }
+    },
+    {
+     "@id": "source-certificates/mathlib_certificate",
+     "@type": "cr:Field",
+     "dataType": "sc:Text",
+     "description": "The source's linear_combination call(s).",
+     "name": "mathlib_certificate",
+     "source": {
+      "extract": {
+       "jsonPath": "$.mathlib_certificate"
+      },
+      "fileObject": {
+       "@id": "file-source-certificates"
+      }
+     }
+    },
+    {
+     "@id": "source-certificates/digits",
+     "@type": "cr:Field",
+     "dataType": "sc:Integer",
+     "description": "Balanced-ternary digits per coefficient.",
+     "name": "digits",
+     "source": {
+      "extract": {
+       "jsonPath": "$.data.digits"
+      },
+      "fileObject": {
+       "@id": "file-source-certificates"
+      }
+     }
+    },
+    {
+     "@id": "source-certificates/valid",
+     "@type": "cr:Field",
+     "dataType": "sc:Boolean",
+     "description": "qflux.core.check_lincomb accepted the encoded certificate.",
+     "name": "valid",
+     "source": {
+      "extract": {
+       "jsonPath": "$.check.valid"
+      },
+      "fileObject": {
+       "@id": "file-source-certificates"
+      }
+     }
+    }
+   ],
+   "name": "source-certificates"
+  },
+  {
    "@id": "instances",
    "@type": "cr:RecordSet",
    "description": "One record per instance file.",
@@ -834,6 +967,6 @@
    "name": "instances"
   }
  ],
- "url": "https://github.com/hrahman12/EE143-Silicon-Qubits/tree/main/quantum-lean/datasets/qtl-math",
+ "url": "https://github.com/hrahman12/EE143-Silicon-Qubits/tree/claude/cool-ramanujan-0gube4/quantum-lean/datasets/qtl-math",
  "version": "1.0.0"
 }

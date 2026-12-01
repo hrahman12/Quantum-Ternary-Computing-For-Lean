@@ -122,6 +122,7 @@
  "provenance": {
   "certificate_source": "mathlib",
   "commit": "5780ca6d312a579165324de76d459a0a57651f4f",
+  "copyright": null,
   "dataset": "qtl-math",
   "digits_rule": "one digit fewer than the proven minimum",
   "duplicates": [
@@ -160,6 +161,7 @@
   ],
   "lean_source": "example (x y : ℚ) (h1 : x + y = 3) (h2 : 3 * x = 7) :\n    x * x * y + y * x * y + 6 * x = 3 * x * y + 14 := by\n  linear_combination x * y * h1 + 2 * h2",
   "licence": "Apache-2.0",
+  "licence_file": "LICENSE-mathlib.txt",
   "lines": [
    118,
    120

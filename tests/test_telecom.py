@@ -2,8 +2,11 @@
 
 Checks, mostly independently of build.py: every instance against the schema and the exact checker,
 budget ladders, edges re-derived from data/cohearing_pairs.csv with the stated weight rule,
-stats.json / croissant.json / README.md against the committed files, provenance hashes against raw/
-(when present), and the exact solver against brute force (when a C compiler is present)."""
+stats.json / croissant.json / README.md against the committed files (Croissant context, record sets
+and JSONPath fields, the repository URL against `git remote`, the card's Hugging Face configs),
+provenance hashes against raw/ (when present), the lower bounds of the unproven families, and the
+exact solver against brute force and on the partition blocks (when a C compiler is present). The
+loader tests run only where the `datasets` / `mlcroissant` packages are installed."""
 import csv
 import glob
 import hashlib
@@ -107,6 +110,7 @@ def test_instance_schema_and_witness(fn):
     prov = inst["provenance"]
     assert prov["dataset"] == "qtl-telecom" and prov["licence"] == "CC-BY-4.0"
     assert prov["rung"] in RUNG_ORDER and fn == f"{prov['family']}-{prov['rung']}.json"
+    assert prov["rows"] == [x["wap"] for x in inst["nodes"]]
     ref = inst["reference"]
     V, LB = ref["value"], ref["lower_bound"]
     assert isinstance(V, int) and isinstance(LB, int) and 0 <= LB <= V
@@ -121,15 +125,17 @@ def test_instance_schema_and_witness(fn):
     else:
         assert "witness" not in ref and ref["status"] == "INFEASIBLE" and ref["proof"]
         assert ref["optimal"] and B == V - 1 < LB
+        assert f"is {V} > budget {B}" in ref["proof"]
     # baselines are reproducible with the exact checker and never beat the reference
     rr = ref["baselines"]["round_robin"]
     assert rr["witness"] == [(i % 3) - 1 for i in range(n)]
     assert core.check(inst, rr["witness"])["metric"] == rr["metric"] >= V
     gr = ref["baselines"]["greedy"]
     assert core.check(inst, gr["witness"])["metric"] == gr["metric"] >= V
-    # CP-SAT cross-check is consistent with the reference
+    # CP-SAT (hinted) is consistent with the reference; the note says that only its bound is evidence
     cc = ref["crosscheck"]
-    assert cc["value"] >= V and cc["bound"] <= V
+    assert cc["value"] >= V and cc["bound"] <= V and cc["bound"] <= LB
+    assert "hinted" in cc["note"] and "bound" in cc["note"]
     # the BEG compiler encodes 2 x clash weight exactly (spot check on the reference witness)
     if ref["feasible"]:
         beg = core.compile_beg(inst)
@@ -261,6 +267,13 @@ def test_index_and_family_tables():
         inst = INSTANCES[os.path.basename(r["file"])]
         assert r["id"] == inst["id"] and int(r["budget"]) == inst["data"]["budget"]
         assert int(r["value"]) == inst["reference"]["value"] and int(r["feasible"]) == inst["reference"]["feasible"]
+        assert int(r["lower_bound"]) == inst["reference"]["lower_bound"]
+        assert r["waps"].split() == [x["wap"] for x in inst["nodes"]]
+        assert json.loads(r["edge_list"]) == inst["data"]["edges"] and int(r["edges"]) == len(inst["data"]["edges"])
+        if inst["reference"]["feasible"]:
+            assert json.loads(r["witness"]) == inst["reference"]["witness"]
+        else:
+            assert r["witness"] == ""
     fam = {r["family"]: r for r in read_csv("data/families.csv")}
     for f in STATS["families"]:
         r = fam[f["family"]]
@@ -312,6 +325,9 @@ def test_provenance_hashes_match_raw_when_present():
     prov = jload("provenance.json")
     assert prov["dataset"] == "qtl-telecom" and len(prov["sources"]) >= 1
     checked = 0
+    lic = {s["key"]: s["licence"] for s in prov["sources"]}
+    assert lic["ujiindoorloc"] == "CC-BY-4.0"
+    assert lic["uci-metadata"].startswith("not stated")   # the API metadata carries no licence field
     for s in prov["sources"]:
         for k in ("url", "sha256", "bytes", "retrieved", "licence", "notes", "file"):
             assert k in s, (s.get("key"), k)
@@ -324,15 +340,41 @@ def test_provenance_hashes_match_raw_when_present():
         pytest.skip("raw/ not present (git-ignored); run build.py to download")
 
 
+STANDARD_CONTEXT_KEYS = {  # Croissant 1.0 @context as written by mlcroissant (make_context)
+    "@language", "@vocab", "citeAs", "column", "conformsTo", "cr", "rai", "data", "dataType", "dct",
+    "equivalentProperty", "examples", "extract", "field", "fileProperty", "fileObject", "fileSet", "format",
+    "includes", "isLiveDataset", "jsonPath", "key", "md5", "parentField", "path", "recordSet", "references",
+    "regex", "repeated", "replace", "samplingRate", "sc", "separator", "source", "subField", "transform"}
+
+
+def _json_path(doc, path):
+    """Minimal JSONPath for the dotted paths used here ($.a.b.c)."""
+    assert path.startswith("$.")
+    for part in path[2:].split("."):
+        doc = doc[part]
+    return doc
+
+
+def _git_origin():
+    git = shutil.which("git")
+    if not git:
+        return None
+    r = subprocess.run([git, "-C", ROOT, "remote", "get-url", "origin"], capture_output=True, text=True)
+    return r.stdout.strip() if r.returncode == 0 and r.stdout.strip() else None
+
+
 def test_croissant():
     cr = jload("croissant.json")
     ctx = cr["@context"]
-    for k in ("sc", "cr", "dct"):
-        assert k in ctx
+    assert set(ctx) == STANDARD_CONTEXT_KEYS
+    assert ctx["cr"] == "http://mlcommons.org/croissant/" and ctx["sc"] == "https://schema.org/"
+    assert ctx["dct"] == "http://purl.org/dc/terms/"
     assert cr["@type"] == "sc:Dataset" and cr["name"] == "qtl-telecom"
+    assert cr["conformsTo"] == "http://mlcommons.org/croissant/1.0"
     assert cr["license"] == "https://creativecommons.org/licenses/by/4.0/"
-    for k in ("description", "url", "citeAs", "distribution", "recordSet"):
+    for k in ("description", "url", "citeAs", "distribution", "recordSet", "creator"):
         assert cr[k]
+    assert cr["url"].endswith("/quantum-lean/datasets/qtl-telecom")
     ids = {}
     for d in cr["distribution"]:
         ids[d["@id"]] = d
@@ -342,17 +384,48 @@ def test_croissant():
             assert d["encodingFormat"] in ("text/csv", "application/json")
         else:
             assert d["@type"] == "cr:FileSet" and glob.glob(os.path.join(DS, d["includes"]))
+    # every committed data file is distributed with its hash
+    assert {os.path.basename(p) for p in glob.glob(os.path.join(DS, "data", "*"))} <= set(ids)
+    rs_ids = [rs["@id"] for rs in cr["recordSet"]]
+    assert "instances" in rs_ids and len(set(rs_ids)) == len(rs_ids)
     for rs in cr["recordSet"]:
         assert rs["@type"] == "cr:RecordSet"
-        files = {f["source"]["fileObject"]["@id"] for f in rs["field"]}
-        assert len(files) == 1
-        fo = ids[files.pop()]
-        with open(os.path.join(DS, fo["contentUrl"]), encoding="utf-8") as f:
-            header = f.readline().strip().split(",")
-        assert [f["name"] for f in rs["field"]] == header
         for f in rs["field"]:
             assert f["@type"] == "cr:Field" and f["dataType"] in ("sc:Text", "sc:Integer", "sc:Float", "sc:Boolean")
-            assert f["@id"] == f"{rs['@id']}/{f['name']}" and f["source"]["extract"]["column"] == f["name"]
+            assert f["@id"] == f"{rs['@id']}/{f['name']}"
+        if "key" in rs:
+            assert rs["key"]["@id"] in {f["@id"] for f in rs["field"]}
+        srcs = {(k, f["source"][k]["@id"]) for f in rs["field"] for k in ("fileObject", "fileSet") if k in f["source"]}
+        assert len(srcs) == 1, rs["@id"]
+        kind, sid = srcs.pop()
+        src = ids[sid]
+        if kind == "fileObject":
+            with open(os.path.join(DS, src["contentUrl"]), encoding="utf-8") as fh:
+                header = fh.readline().strip().split(",")
+            assert [f["name"] for f in rs["field"]] == header
+            for f in rs["field"]:
+                assert f["source"]["extract"]["column"] == f["name"]
+        else:  # the instance files: every jsonPath resolves in every file to a value of the declared type
+            assert src["@type"] == "cr:FileSet" and src["includes"] == "instances/*.json"
+            pytype = {"sc:Text": str, "sc:Integer": int, "sc:Boolean": bool, "sc:Float": float}
+            for inst in INSTANCES.values():
+                for f in rs["field"]:
+                    v = _json_path(inst, f["source"]["extract"]["jsonPath"])
+                    assert isinstance(v, pytype[f["dataType"]]), (f["name"], v)
+                    if f["dataType"] == "sc:Integer":
+                        assert not isinstance(v, bool)
+            keys = [_json_path(i, "$.id") for i in INSTANCES.values()]
+            assert len(set(keys)) == len(keys)
+
+
+def test_croissant_url_matches_git_origin():
+    origin = _git_origin()
+    if origin is None:
+        pytest.skip("not a git checkout with an origin remote")
+    owner_repo = origin.rstrip("/").removesuffix(".git").split("github.com")[-1].strip(":/")
+    cr = jload("croissant.json")
+    assert cr["url"].startswith(f"https://github.com/{owner_repo}/"), (cr["url"], origin)
+    assert cr["creator"]["url"] == f"https://github.com/{owner_repo}"
 
 
 def test_readme_card():
@@ -370,6 +443,99 @@ def test_readme_card():
     assert f"**{STATS['instances']['count']} instances**" in text
     for inst in INSTANCES.values():
         assert f"`{inst['id'].split('/', 1)[1]}`" in text
+    assert "hinted" in text and "independent cross-check" not in text
+    assert "networkx" in text and "same software stack" in text
+
+
+def _card_front_matter():
+    import yaml
+    with open(os.path.join(DS, "README.md"), encoding="utf-8") as f:
+        return yaml.safe_load(f.read().split("---\n", 2)[1])
+
+
+def test_card_configs_resolve():
+    """Hugging Face configs: valid split names ('all' is reserved), existing CSV files (the datasets library
+    picks one reader for all configs of a card, so they must share a format), and size_categories that
+    matches the largest config."""
+    fm = _card_front_matter()
+    rows = {}
+    for c in fm["configs"]:
+        assert len(c["data_files"]) == 1
+        df = c["data_files"][0]
+        assert df["split"] not in ("all",) and df["split"].isidentifier()
+        paths = glob.glob(os.path.join(DS, df["path"]))
+        assert paths and all(p.endswith(".csv") for p in paths), df["path"]
+        rows[c["config_name"]] = sum(len(read_csv(os.path.relpath(p, DS))) for p in paths)
+    assert rows["instances"] == len(INSTANCES)
+    assert rows["cohearing_pairs"] == len(PAIRS)
+    big = max(rows.values())
+    expect = next(lab for hi, lab in ((1_000, "n<1K"), (10_000, "1K<n<10K"), (100_000, "10K<n<100K"),
+                                      (1_000_000, "100K<n<1M"), (10 ** 12, "1M<n<10M")) if big < hi)
+    assert fm["size_categories"] == [expect]
+    assert fm["license"] == "cc-by-4.0"
+
+
+def test_card_configs_load_with_datasets_when_installed():
+    datasets = pytest.importorskip("datasets")
+    if not hasattr(datasets, "load_dataset"):   # without the library, the name resolves to the repo's datasets/
+        pytest.skip("Hugging Face datasets is not installed")
+    fm = _card_front_matter()
+    for c in fm["configs"]:
+        ds = datasets.load_dataset(DS, name=c["config_name"], split=c["data_files"][0]["split"])
+        assert len(ds) == len(read_csv(c["data_files"][0]["path"]))
+
+
+def test_croissant_loads_with_mlcroissant_when_installed():
+    mlc = pytest.importorskip("mlcroissant")
+    ds = mlc.Dataset(jsonld=os.path.join(DS, "croissant.json"))
+    n = {rs.name: len(list(ds.records(record_set=rs.uuid))) for rs in ds.metadata.record_sets}
+    assert n["instances"] == len(INSTANCES) and n["cohearing_pairs"] == len(PAIRS) and n["waps"] == 520
+
+
+# --------------------------------------------------------------------------- lower bounds of unproven families
+def test_lower_bounds_of_unproven_families():
+    """lower_bound = max(Russian-doll suffix + prefix bound, CP-SAT bound, block-partition bound), and the
+    partition is a split of the recorded vertex order into contiguous blocks whose optima sum to its value."""
+    for f in STATS["families"]:
+        if f["method"] == "russian-doll":
+            assert f["optimal"] and f["lower_bounds"] is None
+            continue
+        lbd = f["lower_bounds"]
+        assert f["lower_bound"] == max(lbd["rds_suffix_prefix"], lbd["cpsat"], lbd["partition"])
+        assert lbd["rds_suffix_prefix"] == max(lbd["rds_suffix_prefix_per_order"])
+        assert lbd["cpsat"] == f["cpsat"]["bound"] and f["gap"] == f["value"] - f["lower_bound"] >= 0
+        part = lbd["partition_detail"]
+        n, order = f["N"], part["order"]
+        assert sorted(order) == list(range(n)) and part["value"] == lbd["partition"] == sum(part["block_values"])
+        pos = 0
+        for (s, e), blk in zip(part["block_ranges"], part["blocks"]):
+            assert s == pos and blk == order[s:e]
+            pos = e
+        assert pos == n and len(part["blocks"]) == len(part["block_values"]) >= 2
+        assert all(v >= 0 for v in part["block_values"])
+
+
+def test_partition_blocks_re_solved_exactly():
+    """Blocks of at most 20 access points are re-solved from scratch; their optima must match."""
+    tmp, exe = _compile_rds()
+    try:
+        checked = 0
+        for f in STATS["families"]:
+            if f["lower_bounds"] is None:
+                continue
+            inst = next(i for i in INSTANCES.values() if i["provenance"]["family"] == f["family"])
+            W = _matrix(inst)
+            part = f["lower_bounds"]["partition_detail"]
+            for blk, val in zip(part["blocks"], part["block_values"]):
+                if len(blk) > 20:
+                    continue
+                sub = [[W[a][b] for b in blk] for a in blk]
+                st, v, lb, _ = _run(exe, sub, 10 ** 9, 1)
+                assert st == "OPTIMAL" and v == val, (f["family"], len(blk), v, val)
+                checked += 1
+        assert checked >= 1
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 # --------------------------------------------------------------------------- raw data (optional)

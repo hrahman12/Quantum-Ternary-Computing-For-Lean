@@ -1,0 +1,6098 @@
+{
+ "schema": "qtl.web-catalog/v1",
+ "domains": [
+  {
+   "domain": "telecom",
+   "dataset": "qtl-telecom",
+   "pretty_name": "QTL Telecom: Wi-Fi channel plans (channels 1/6/11) from real UJIIndoorLoc fingerprints",
+   "license": [
+    "cc-by-4.0"
+   ],
+   "source_datasets": [
+    "UCI Machine Learning Repository: UJIIndoorLoc (dataset 310, DOI 10.24432/C5MS59)"
+   ],
+   "fixture": false,
+   "stats": "data/stats/telecom.json",
+   "instances": [
+    {
+     "id": "telecom/uji-b0-n24-infeasible",
+     "file": "data/instances/telecom/uji-b0-n24-infeasible.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 0: channels 1/6/11 with same-channel interference weight <= 179 (proven minimum - 1: no plan exists)",
+     "template": "noClashWithin",
+     "group": "uji-b0-n24",
+     "rung": "infeasible",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 179
+     },
+     "reference": {
+      "value": 180,
+      "feasible": false,
+      "optimal": true,
+      "status": "INFEASIBLE",
+      "method": "russian-doll",
+      "lower_bound": 180,
+      "seconds": 0.43814,
+      "has_witness": false,
+      "witness_checks": null
+     },
+     "fixture": false,
+     "bytes": 10189,
+     "sha256": "bf4bba66e782c56c6455f216321918eec2bf1df0662e8d000b30e8b90fdb4e1d"
+    },
+    {
+     "id": "telecom/uji-b0-n24-loose",
+     "file": "data/instances/telecom/uji-b0-n24-loose.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 0: channels 1/6/11 with same-channel interference weight <= 202 (round-robin plan's clash weight)",
+     "template": "noClashWithin",
+     "group": "uji-b0-n24",
+     "rung": "loose",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 202
+     },
+     "reference": {
+      "value": 180,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 180,
+      "seconds": 0.43814,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 10078,
+     "sha256": "953308e4291d58b98a77600c896a687e88d5e2b4fbd3322312189fa167b5f8ee"
+    },
+    {
+     "id": "telecom/uji-b0-n24-near",
+     "file": "data/instances/telecom/uji-b0-n24-near.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 0: channels 1/6/11 with same-channel interference weight <= 198 (minimum + 10 %)",
+     "template": "noClashWithin",
+     "group": "uji-b0-n24",
+     "rung": "near",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 198
+     },
+     "reference": {
+      "value": 180,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 180,
+      "seconds": 0.43814,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 10059,
+     "sha256": "51db5c8ffe8e1e12b4bd9d3a7d3d61d9da11995027d958e7338ca6aa75137838"
+    },
+    {
+     "id": "telecom/uji-b0-n24-opt",
+     "file": "data/instances/telecom/uji-b0-n24-opt.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 0: channels 1/6/11 with same-channel interference weight <= 180 (proven minimum)",
+     "template": "noClashWithin",
+     "group": "uji-b0-n24",
+     "rung": "opt",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 180
+     },
+     "reference": {
+      "value": 180,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 180,
+      "seconds": 0.43814,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 10057,
+     "sha256": "7753b99194a12c2f0621d50aa9b89d7bf5ca48fd22e5336165b2a7db0047b542"
+    },
+    {
+     "id": "telecom/uji-b0-n30-infeasible",
+     "file": "data/instances/telecom/uji-b0-n30-infeasible.json",
+     "title": "30 most-heard Wi-Fi access points, UJI building 0: channels 1/6/11 with same-channel interference weight <= 267 (proven minimum - 1: no plan exists)",
+     "template": "noClashWithin",
+     "group": "uji-b0-n30",
+     "rung": "infeasible",
+     "n_trits": 30,
+     "tol": {
+      "label": "budget",
+      "value": 267
+     },
+     "reference": {
+      "value": 268,
+      "feasible": false,
+      "optimal": true,
+      "status": "INFEASIBLE",
+      "method": "russian-doll",
+      "lower_bound": 268,
+      "seconds": 11.966547,
+      "has_witness": false,
+      "witness_checks": null
+     },
+     "fixture": false,
+     "bytes": 12687,
+     "sha256": "8d17020de4c583aff6570673cc55e96fff1c8c4057462303570856a6697d1e91"
+    },
+    {
+     "id": "telecom/uji-b0-n30-loose",
+     "file": "data/instances/telecom/uji-b0-n30-loose.json",
+     "title": "30 most-heard Wi-Fi access points, UJI building 0: channels 1/6/11 with same-channel interference weight <= 318 (round-robin plan's clash weight)",
+     "template": "noClashWithin",
+     "group": "uji-b0-n30",
+     "rung": "loose",
+     "n_trits": 30,
+     "tol": {
+      "label": "budget",
+      "value": 318
+     },
+     "reference": {
+      "value": 268,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 268,
+      "seconds": 11.966547,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 12595,
+     "sha256": "99ae26ac2647bb19cd9d03c0eefeacaed0cfbefa6d49dbaeb3c321dbc223e797"
+    },
+    {
+     "id": "telecom/uji-b0-n30-near",
+     "file": "data/instances/telecom/uji-b0-n30-near.json",
+     "title": "30 most-heard Wi-Fi access points, UJI building 0: channels 1/6/11 with same-channel interference weight <= 295 (minimum + 10 %)",
+     "template": "noClashWithin",
+     "group": "uji-b0-n30",
+     "rung": "near",
+     "n_trits": 30,
+     "tol": {
+      "label": "budget",
+      "value": 295
+     },
+     "reference": {
+      "value": 268,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 268,
+      "seconds": 11.966547,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 12576,
+     "sha256": "0132fc900b6e799574dca6d19ddebada5e7d62f339f211857e50253ccd9a5edd"
+    },
+    {
+     "id": "telecom/uji-b0-n30-opt",
+     "file": "data/instances/telecom/uji-b0-n30-opt.json",
+     "title": "30 most-heard Wi-Fi access points, UJI building 0: channels 1/6/11 with same-channel interference weight <= 268 (proven minimum)",
+     "template": "noClashWithin",
+     "group": "uji-b0-n30",
+     "rung": "opt",
+     "n_trits": 30,
+     "tol": {
+      "label": "budget",
+      "value": 268
+     },
+     "reference": {
+      "value": 268,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 268,
+      "seconds": 11.966547,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 12574,
+     "sha256": "f491b9d992d4b36de8c77179d67686f188a6e5f8d2f646dc04d0a6beed593680"
+    },
+    {
+     "id": "telecom/uji-b0-n40-best",
+     "file": "data/instances/telecom/uji-b0-n40-best.json",
+     "title": "40 most-heard Wi-Fi access points, UJI building 0: channels 1/6/11 with same-channel interference weight <= 453 (best known, not proven minimal)",
+     "template": "noClashWithin",
+     "group": "uji-b0-n40",
+     "rung": "best",
+     "n_trits": 40,
+     "tol": {
+      "label": "budget",
+      "value": 453
+     },
+     "reference": {
+      "value": 453,
+      "feasible": true,
+      "optimal": false,
+      "status": "FEASIBLE",
+      "method": "russian-doll+tabu+cp-sat",
+      "lower_bound": 439,
+      "seconds": 93.387158,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 17141,
+     "sha256": "0d97a7a6f3938a5a91dbee30748987a5fae54d23aeeec725609cf87806b56ffe"
+    },
+    {
+     "id": "telecom/uji-b0-n40-loose",
+     "file": "data/instances/telecom/uji-b0-n40-loose.json",
+     "title": "40 most-heard Wi-Fi access points, UJI building 0: channels 1/6/11 with same-channel interference weight <= 560 (round-robin plan's clash weight)",
+     "template": "noClashWithin",
+     "group": "uji-b0-n40",
+     "rung": "loose",
+     "n_trits": 40,
+     "tol": {
+      "label": "budget",
+      "value": 560
+     },
+     "reference": {
+      "value": 453,
+      "feasible": true,
+      "optimal": false,
+      "status": "FEASIBLE",
+      "method": "russian-doll+tabu+cp-sat",
+      "lower_bound": 439,
+      "seconds": 93.387158,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 17144,
+     "sha256": "f05e6bb83c8a536c17a4d4457ec1c3103e3dd22f46e11956cd9644f540c99f69"
+    },
+    {
+     "id": "telecom/uji-b0-n40-near",
+     "file": "data/instances/telecom/uji-b0-n40-near.json",
+     "title": "40 most-heard Wi-Fi access points, UJI building 0: channels 1/6/11 with same-channel interference weight <= 499 (best known + 10 %)",
+     "template": "noClashWithin",
+     "group": "uji-b0-n40",
+     "rung": "near",
+     "n_trits": 40,
+     "tol": {
+      "label": "budget",
+      "value": 499
+     },
+     "reference": {
+      "value": 453,
+      "feasible": true,
+      "optimal": false,
+      "status": "FEASIBLE",
+      "method": "russian-doll+tabu+cp-sat",
+      "lower_bound": 439,
+      "seconds": 93.387158,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 17128,
+     "sha256": "48aa50523ea32e97f04e9269f2a28f8797a042b8c19cac13d56c1b2d11ee926d"
+    },
+    {
+     "id": "telecom/uji-b0-n60-best",
+     "file": "data/instances/telecom/uji-b0-n60-best.json",
+     "title": "60 most-heard Wi-Fi access points, UJI building 0: channels 1/6/11 with same-channel interference weight <= 808 (best known, not proven minimal)",
+     "template": "noClashWithin",
+     "group": "uji-b0-n60",
+     "rung": "best",
+     "n_trits": 60,
+     "tol": {
+      "label": "budget",
+      "value": 808
+     },
+     "reference": {
+      "value": 808,
+      "feasible": true,
+      "optimal": false,
+      "status": "FEASIBLE",
+      "method": "russian-doll+tabu+cp-sat",
+      "lower_bound": 679,
+      "seconds": 113.746836,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 28413,
+     "sha256": "427e2107a2a926d4c26bc63eb047af3fb4376726d642cbf987305cea9f2a2520"
+    },
+    {
+     "id": "telecom/uji-b0-n60-loose",
+     "file": "data/instances/telecom/uji-b0-n60-loose.json",
+     "title": "60 most-heard Wi-Fi access points, UJI building 0: channels 1/6/11 with same-channel interference weight <= 1091 (round-robin plan's clash weight)",
+     "template": "noClashWithin",
+     "group": "uji-b0-n60",
+     "rung": "loose",
+     "n_trits": 60,
+     "tol": {
+      "label": "budget",
+      "value": 1091
+     },
+     "reference": {
+      "value": 808,
+      "feasible": true,
+      "optimal": false,
+      "status": "FEASIBLE",
+      "method": "russian-doll+tabu+cp-sat",
+      "lower_bound": 679,
+      "seconds": 113.746836,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 28418,
+     "sha256": "a8cd4f8078b20f8c5797eb9447e0f2a092eeba0bd6d7d2c7219127615d13746f"
+    },
+    {
+     "id": "telecom/uji-b0-n60-near",
+     "file": "data/instances/telecom/uji-b0-n60-near.json",
+     "title": "60 most-heard Wi-Fi access points, UJI building 0: channels 1/6/11 with same-channel interference weight <= 889 (best known + 10 %)",
+     "template": "noClashWithin",
+     "group": "uji-b0-n60",
+     "rung": "near",
+     "n_trits": 60,
+     "tol": {
+      "label": "budget",
+      "value": 889
+     },
+     "reference": {
+      "value": 808,
+      "feasible": true,
+      "optimal": false,
+      "status": "FEASIBLE",
+      "method": "russian-doll+tabu+cp-sat",
+      "lower_bound": 679,
+      "seconds": 113.746836,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 28400,
+     "sha256": "9caba77f572d1241323c7153475f6d0c374d9213aa2acb7356705214029a2f43"
+    },
+    {
+     "id": "telecom/uji-b0f0-n24-infeasible",
+     "file": "data/instances/telecom/uji-b0f0-n24-infeasible.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 0, floor 0: channels 1/6/11 with same-channel interference weight <= 156 (proven minimum - 1: no plan exists)",
+     "template": "noClashWithin",
+     "group": "uji-b0f0-n24",
+     "rung": "infeasible",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 156
+     },
+     "reference": {
+      "value": 157,
+      "feasible": false,
+      "optimal": true,
+      "status": "INFEASIBLE",
+      "method": "russian-doll",
+      "lower_bound": 157,
+      "seconds": 0.003098,
+      "has_witness": false,
+      "witness_checks": null
+     },
+     "fixture": false,
+     "bytes": 9851,
+     "sha256": "26634573fb7664c18e7a22951328ccbde7037f37cfcc08491f6ac5b735606663"
+    },
+    {
+     "id": "telecom/uji-b0f0-n24-loose",
+     "file": "data/instances/telecom/uji-b0f0-n24-loose.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 0, floor 0: channels 1/6/11 with same-channel interference weight <= 196 (round-robin plan's clash weight)",
+     "template": "noClashWithin",
+     "group": "uji-b0f0-n24",
+     "rung": "loose",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 196
+     },
+     "reference": {
+      "value": 157,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 157,
+      "seconds": 0.003098,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 9742,
+     "sha256": "ceac8b2d4fe76e77b2e0b9b0e4a547701fe166f2e7e549b08701653f992d5c6a"
+    },
+    {
+     "id": "telecom/uji-b0f0-n24-near",
+     "file": "data/instances/telecom/uji-b0f0-n24-near.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 0, floor 0: channels 1/6/11 with same-channel interference weight <= 173 (minimum + 10 %)",
+     "template": "noClashWithin",
+     "group": "uji-b0f0-n24",
+     "rung": "near",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 173
+     },
+     "reference": {
+      "value": 157,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 157,
+      "seconds": 0.003098,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 9723,
+     "sha256": "496e76a47747d15f38715f563e5104f3153a0807cc032aaf9cfee93d5b31cd19"
+    },
+    {
+     "id": "telecom/uji-b0f0-n24-opt",
+     "file": "data/instances/telecom/uji-b0f0-n24-opt.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 0, floor 0: channels 1/6/11 with same-channel interference weight <= 157 (proven minimum)",
+     "template": "noClashWithin",
+     "group": "uji-b0f0-n24",
+     "rung": "opt",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 157
+     },
+     "reference": {
+      "value": 157,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 157,
+      "seconds": 0.003098,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 9721,
+     "sha256": "8b11782cf80abdb8b026d21405a644fcae4f756f206b9ca4c4bd82c59ceb2174"
+    },
+    {
+     "id": "telecom/uji-b0f1-n24-infeasible",
+     "file": "data/instances/telecom/uji-b0f1-n24-infeasible.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 0, floor 1: channels 1/6/11 with same-channel interference weight <= 160 (proven minimum - 1: no plan exists)",
+     "template": "noClashWithin",
+     "group": "uji-b0f1-n24",
+     "rung": "infeasible",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 160
+     },
+     "reference": {
+      "value": 161,
+      "feasible": false,
+      "optimal": true,
+      "status": "INFEASIBLE",
+      "method": "russian-doll",
+      "lower_bound": 161,
+      "seconds": 0.011121,
+      "has_witness": false,
+      "witness_checks": null
+     },
+     "fixture": false,
+     "bytes": 9857,
+     "sha256": "96204fce40aa98d79aa5f5006c72a781d1c827cb6a48f331408bf52bd5264ebb"
+    },
+    {
+     "id": "telecom/uji-b0f1-n24-loose",
+     "file": "data/instances/telecom/uji-b0f1-n24-loose.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 0, floor 1: channels 1/6/11 with same-channel interference weight <= 179 (round-robin plan's clash weight)",
+     "template": "noClashWithin",
+     "group": "uji-b0f1-n24",
+     "rung": "loose",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 179
+     },
+     "reference": {
+      "value": 161,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 161,
+      "seconds": 0.011121,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 9748,
+     "sha256": "09a0e96edeb22848bad973adadf05849636425348cd42a4eb3378181c0bea0cd"
+    },
+    {
+     "id": "telecom/uji-b0f1-n24-near",
+     "file": "data/instances/telecom/uji-b0f1-n24-near.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 0, floor 1: channels 1/6/11 with same-channel interference weight <= 178 (minimum + 10 %)",
+     "template": "noClashWithin",
+     "group": "uji-b0f1-n24",
+     "rung": "near",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 178
+     },
+     "reference": {
+      "value": 161,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 161,
+      "seconds": 0.011121,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 9729,
+     "sha256": "6049b8dae2ab0509fd662143bd91aa7026d7f95faf869c7787c44ff935edec21"
+    },
+    {
+     "id": "telecom/uji-b0f1-n24-opt",
+     "file": "data/instances/telecom/uji-b0f1-n24-opt.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 0, floor 1: channels 1/6/11 with same-channel interference weight <= 161 (proven minimum)",
+     "template": "noClashWithin",
+     "group": "uji-b0f1-n24",
+     "rung": "opt",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 161
+     },
+     "reference": {
+      "value": 161,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 161,
+      "seconds": 0.011121,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 9727,
+     "sha256": "23e8cc5cfc28b3aa5beb4312ccaf5372e9c3c6cf6990f6bdfc1a54fb6e04dd37"
+    },
+    {
+     "id": "telecom/uji-b0f2-n24-infeasible",
+     "file": "data/instances/telecom/uji-b0f2-n24-infeasible.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 0, floor 2: channels 1/6/11 with same-channel interference weight <= 179 (proven minimum - 1: no plan exists)",
+     "template": "noClashWithin",
+     "group": "uji-b0f2-n24",
+     "rung": "infeasible",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 179
+     },
+     "reference": {
+      "value": 180,
+      "feasible": false,
+      "optimal": true,
+      "status": "INFEASIBLE",
+      "method": "russian-doll",
+      "lower_bound": 180,
+      "seconds": 0.690732,
+      "has_witness": false,
+      "witness_checks": null
+     },
+     "fixture": false,
+     "bytes": 10078,
+     "sha256": "002de402f5d6f145f6319b3c91796889af41dd6ff15e8e2e7de055dd2c109250"
+    },
+    {
+     "id": "telecom/uji-b0f2-n24-loose",
+     "file": "data/instances/telecom/uji-b0f2-n24-loose.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 0, floor 2: channels 1/6/11 with same-channel interference weight <= 202 (round-robin plan's clash weight)",
+     "template": "noClashWithin",
+     "group": "uji-b0f2-n24",
+     "rung": "loose",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 202
+     },
+     "reference": {
+      "value": 180,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 180,
+      "seconds": 0.690732,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 9967,
+     "sha256": "48e80f720c9f7ddf4c8f860b527360f8aa79e830992fe4c9e34c763afc6f44f2"
+    },
+    {
+     "id": "telecom/uji-b0f2-n24-near",
+     "file": "data/instances/telecom/uji-b0f2-n24-near.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 0, floor 2: channels 1/6/11 with same-channel interference weight <= 198 (minimum + 10 %)",
+     "template": "noClashWithin",
+     "group": "uji-b0f2-n24",
+     "rung": "near",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 198
+     },
+     "reference": {
+      "value": 180,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 180,
+      "seconds": 0.690732,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 9948,
+     "sha256": "07ad756f8ab8a61372876ea13a1f4b8ebf7dbade87420ef2a688892cc91068ff"
+    },
+    {
+     "id": "telecom/uji-b0f2-n24-opt",
+     "file": "data/instances/telecom/uji-b0f2-n24-opt.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 0, floor 2: channels 1/6/11 with same-channel interference weight <= 180 (proven minimum)",
+     "template": "noClashWithin",
+     "group": "uji-b0f2-n24",
+     "rung": "opt",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 180
+     },
+     "reference": {
+      "value": 180,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 180,
+      "seconds": 0.690732,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 9946,
+     "sha256": "3742168fefe2b4634af652687718a49289289eed6ed0f74ce4559b2ef663c3ec"
+    },
+    {
+     "id": "telecom/uji-b0f3-n24-infeasible",
+     "file": "data/instances/telecom/uji-b0f3-n24-infeasible.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 0, floor 3: channels 1/6/11 with same-channel interference weight <= 155 (proven minimum - 1: no plan exists)",
+     "template": "noClashWithin",
+     "group": "uji-b0f3-n24",
+     "rung": "infeasible",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 155
+     },
+     "reference": {
+      "value": 156,
+      "feasible": false,
+      "optimal": true,
+      "status": "INFEASIBLE",
+      "method": "russian-doll",
+      "lower_bound": 156,
+      "seconds": 0.003361,
+      "has_witness": false,
+      "witness_checks": null
+     },
+     "fixture": false,
+     "bytes": 10307,
+     "sha256": "5579d408036ecf5a5f4d782da9cf06e5e0ec57044afaf4769371bbbc68e126fe"
+    },
+    {
+     "id": "telecom/uji-b0f3-n24-loose",
+     "file": "data/instances/telecom/uji-b0f3-n24-loose.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 0, floor 3: channels 1/6/11 with same-channel interference weight <= 199 (round-robin plan's clash weight)",
+     "template": "noClashWithin",
+     "group": "uji-b0f3-n24",
+     "rung": "loose",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 199
+     },
+     "reference": {
+      "value": 156,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 156,
+      "seconds": 0.003361,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 10198,
+     "sha256": "18ccc52d39a75cc03e2ff5c721c626a1f760ebc917915fc9a56e7370054308c8"
+    },
+    {
+     "id": "telecom/uji-b0f3-n24-near",
+     "file": "data/instances/telecom/uji-b0f3-n24-near.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 0, floor 3: channels 1/6/11 with same-channel interference weight <= 172 (minimum + 10 %)",
+     "template": "noClashWithin",
+     "group": "uji-b0f3-n24",
+     "rung": "near",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 172
+     },
+     "reference": {
+      "value": 156,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 156,
+      "seconds": 0.003361,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 10179,
+     "sha256": "a897a5843875e04212f9603fa3ba2fdbb12020ed33cf64560a1ed4601c09ad7c"
+    },
+    {
+     "id": "telecom/uji-b0f3-n24-opt",
+     "file": "data/instances/telecom/uji-b0f3-n24-opt.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 0, floor 3: channels 1/6/11 with same-channel interference weight <= 156 (proven minimum)",
+     "template": "noClashWithin",
+     "group": "uji-b0f3-n24",
+     "rung": "opt",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 156
+     },
+     "reference": {
+      "value": 156,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 156,
+      "seconds": 0.003361,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 10177,
+     "sha256": "ecb2d78484226a79d809db7e6ed583347015f3b0c00797f60bfb7b248c2f009b"
+    },
+    {
+     "id": "telecom/uji-b1-n24-infeasible",
+     "file": "data/instances/telecom/uji-b1-n24-infeasible.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 1: channels 1/6/11 with same-channel interference weight <= 116 (proven minimum - 1: no plan exists)",
+     "template": "noClashWithin",
+     "group": "uji-b1-n24",
+     "rung": "infeasible",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 116
+     },
+     "reference": {
+      "value": 117,
+      "feasible": false,
+      "optimal": true,
+      "status": "INFEASIBLE",
+      "method": "russian-doll",
+      "lower_bound": 117,
+      "seconds": 0.006881,
+      "has_witness": false,
+      "witness_checks": null
+     },
+     "fixture": false,
+     "bytes": 9787,
+     "sha256": "b9bbf95d6f124451996e62497c584f782605fb54ae83237702dd35b67aec0810"
+    },
+    {
+     "id": "telecom/uji-b1-n24-loose",
+     "file": "data/instances/telecom/uji-b1-n24-loose.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 1: channels 1/6/11 with same-channel interference weight <= 151 (round-robin plan's clash weight)",
+     "template": "noClashWithin",
+     "group": "uji-b1-n24",
+     "rung": "loose",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 151
+     },
+     "reference": {
+      "value": 117,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 117,
+      "seconds": 0.006881,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 9678,
+     "sha256": "211da7da5601c303066232571d58cb1a13746924e2fa7a0c35bbb65054fd54b3"
+    },
+    {
+     "id": "telecom/uji-b1-n24-near",
+     "file": "data/instances/telecom/uji-b1-n24-near.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 1: channels 1/6/11 with same-channel interference weight <= 129 (minimum + 10 %)",
+     "template": "noClashWithin",
+     "group": "uji-b1-n24",
+     "rung": "near",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 129
+     },
+     "reference": {
+      "value": 117,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 117,
+      "seconds": 0.006881,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 9659,
+     "sha256": "750031dfd4b0823930dd31a547eec379bafd5e45772c1775afd8fcafc3ac550f"
+    },
+    {
+     "id": "telecom/uji-b1-n24-opt",
+     "file": "data/instances/telecom/uji-b1-n24-opt.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 1: channels 1/6/11 with same-channel interference weight <= 117 (proven minimum)",
+     "template": "noClashWithin",
+     "group": "uji-b1-n24",
+     "rung": "opt",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 117
+     },
+     "reference": {
+      "value": 117,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 117,
+      "seconds": 0.006881,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 9657,
+     "sha256": "9cc1726c347638eb5ca2ff1294c2bb526276b36e96f7e57ef4a9eb9a51a2cb74"
+    },
+    {
+     "id": "telecom/uji-b1-n30-infeasible",
+     "file": "data/instances/telecom/uji-b1-n30-infeasible.json",
+     "title": "30 most-heard Wi-Fi access points, UJI building 1: channels 1/6/11 with same-channel interference weight <= 168 (proven minimum - 1: no plan exists)",
+     "template": "noClashWithin",
+     "group": "uji-b1-n30",
+     "rung": "infeasible",
+     "n_trits": 30,
+     "tol": {
+      "label": "budget",
+      "value": 168
+     },
+     "reference": {
+      "value": 169,
+      "feasible": false,
+      "optimal": true,
+      "status": "INFEASIBLE",
+      "method": "russian-doll",
+      "lower_bound": 169,
+      "seconds": 0.106125,
+      "has_witness": false,
+      "witness_checks": null
+     },
+     "fixture": false,
+     "bytes": 11730,
+     "sha256": "83edf72dd2e2bc80ddd7ad33f4d9c962f0abe396d16a5eaf7c29b42aaf32f777"
+    },
+    {
+     "id": "telecom/uji-b1-n30-loose",
+     "file": "data/instances/telecom/uji-b1-n30-loose.json",
+     "title": "30 most-heard Wi-Fi access points, UJI building 1: channels 1/6/11 with same-channel interference weight <= 206 (round-robin plan's clash weight)",
+     "template": "noClashWithin",
+     "group": "uji-b1-n30",
+     "rung": "loose",
+     "n_trits": 30,
+     "tol": {
+      "label": "budget",
+      "value": 206
+     },
+     "reference": {
+      "value": 169,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 169,
+      "seconds": 0.106125,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 11640,
+     "sha256": "0942dcc3d1d658115fce5db0800c227d04dc2fccd8401e89594070330d025412"
+    },
+    {
+     "id": "telecom/uji-b1-n30-near",
+     "file": "data/instances/telecom/uji-b1-n30-near.json",
+     "title": "30 most-heard Wi-Fi access points, UJI building 1: channels 1/6/11 with same-channel interference weight <= 186 (minimum + 10 %)",
+     "template": "noClashWithin",
+     "group": "uji-b1-n30",
+     "rung": "near",
+     "n_trits": 30,
+     "tol": {
+      "label": "budget",
+      "value": 186
+     },
+     "reference": {
+      "value": 169,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 169,
+      "seconds": 0.106125,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 11621,
+     "sha256": "299cd40a025c9cf4f733148a994fed320132e9b81576d51d53de95f133946b32"
+    },
+    {
+     "id": "telecom/uji-b1-n30-opt",
+     "file": "data/instances/telecom/uji-b1-n30-opt.json",
+     "title": "30 most-heard Wi-Fi access points, UJI building 1: channels 1/6/11 with same-channel interference weight <= 169 (proven minimum)",
+     "template": "noClashWithin",
+     "group": "uji-b1-n30",
+     "rung": "opt",
+     "n_trits": 30,
+     "tol": {
+      "label": "budget",
+      "value": 169
+     },
+     "reference": {
+      "value": 169,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 169,
+      "seconds": 0.106125,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 11619,
+     "sha256": "fe4faa682e548d1c9226251459ba04bbf1e1f9111a2c17e9f1779185f96dc47f"
+    },
+    {
+     "id": "telecom/uji-b1-n40-infeasible",
+     "file": "data/instances/telecom/uji-b1-n40-infeasible.json",
+     "title": "40 most-heard Wi-Fi access points, UJI building 1: channels 1/6/11 with same-channel interference weight <= 306 (proven minimum - 1: no plan exists)",
+     "template": "noClashWithin",
+     "group": "uji-b1-n40",
+     "rung": "infeasible",
+     "n_trits": 40,
+     "tol": {
+      "label": "budget",
+      "value": 306
+     },
+     "reference": {
+      "value": 307,
+      "feasible": false,
+      "optimal": true,
+      "status": "INFEASIBLE",
+      "method": "russian-doll",
+      "lower_bound": 307,
+      "seconds": 1.31298,
+      "has_witness": false,
+      "witness_checks": null
+     },
+     "fixture": false,
+     "bytes": 15867,
+     "sha256": "c01ad817946c68e176a9f75b52c09a12783a6be1f1fe08be4144f66bba0f65e2"
+    },
+    {
+     "id": "telecom/uji-b1-n40-loose",
+     "file": "data/instances/telecom/uji-b1-n40-loose.json",
+     "title": "40 most-heard Wi-Fi access points, UJI building 1: channels 1/6/11 with same-channel interference weight <= 386 (round-robin plan's clash weight)",
+     "template": "noClashWithin",
+     "group": "uji-b1-n40",
+     "rung": "loose",
+     "n_trits": 40,
+     "tol": {
+      "label": "budget",
+      "value": 386
+     },
+     "reference": {
+      "value": 307,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 307,
+      "seconds": 1.31298,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 15809,
+     "sha256": "4e51677ed230c8d564619bf7bfd519e899bb9c0712a7bb3ccb40a7615b0567ea"
+    },
+    {
+     "id": "telecom/uji-b1-n40-near",
+     "file": "data/instances/telecom/uji-b1-n40-near.json",
+     "title": "40 most-heard Wi-Fi access points, UJI building 1: channels 1/6/11 with same-channel interference weight <= 338 (minimum + 10 %)",
+     "template": "noClashWithin",
+     "group": "uji-b1-n40",
+     "rung": "near",
+     "n_trits": 40,
+     "tol": {
+      "label": "budget",
+      "value": 338
+     },
+     "reference": {
+      "value": 307,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 307,
+      "seconds": 1.31298,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 15790,
+     "sha256": "f7d0aa6aa87aaa44dbc580477e0215dc77dbabd61ed93b959e17b065ce7068aa"
+    },
+    {
+     "id": "telecom/uji-b1-n40-opt",
+     "file": "data/instances/telecom/uji-b1-n40-opt.json",
+     "title": "40 most-heard Wi-Fi access points, UJI building 1: channels 1/6/11 with same-channel interference weight <= 307 (proven minimum)",
+     "template": "noClashWithin",
+     "group": "uji-b1-n40",
+     "rung": "opt",
+     "n_trits": 40,
+     "tol": {
+      "label": "budget",
+      "value": 307
+     },
+     "reference": {
+      "value": 307,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 307,
+      "seconds": 1.31298,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 15788,
+     "sha256": "9b90ed884d6ba2b20321b0b94f04c492d826ae78c9f801c6ec7405338e7b73a6"
+    },
+    {
+     "id": "telecom/uji-b1-n60-best",
+     "file": "data/instances/telecom/uji-b1-n60-best.json",
+     "title": "60 most-heard Wi-Fi access points, UJI building 1: channels 1/6/11 with same-channel interference weight <= 928 (best known, not proven minimal)",
+     "template": "noClashWithin",
+     "group": "uji-b1-n60",
+     "rung": "best",
+     "n_trits": 60,
+     "tol": {
+      "label": "budget",
+      "value": 928
+     },
+     "reference": {
+      "value": 928,
+      "feasible": true,
+      "optimal": false,
+      "status": "FEASIBLE",
+      "method": "russian-doll+tabu+cp-sat",
+      "lower_bound": 511,
+      "seconds": 81.627366,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 27256,
+     "sha256": "2071f6ef5e65716de0d745042272358bb5a07628f4ef9b77d77c9079e5cdc076"
+    },
+    {
+     "id": "telecom/uji-b1-n60-loose",
+     "file": "data/instances/telecom/uji-b1-n60-loose.json",
+     "title": "60 most-heard Wi-Fi access points, UJI building 1: channels 1/6/11 with same-channel interference weight <= 1066 (round-robin plan's clash weight)",
+     "template": "noClashWithin",
+     "group": "uji-b1-n60",
+     "rung": "loose",
+     "n_trits": 60,
+     "tol": {
+      "label": "budget",
+      "value": 1066
+     },
+     "reference": {
+      "value": 928,
+      "feasible": true,
+      "optimal": false,
+      "status": "FEASIBLE",
+      "method": "russian-doll+tabu+cp-sat",
+      "lower_bound": 511,
+      "seconds": 81.627366,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 27261,
+     "sha256": "ae1421d10d9f5cab0cdaa9123671c9adb8b45df6ae091925af4f5060df79f7a5"
+    },
+    {
+     "id": "telecom/uji-b1-n60-near",
+     "file": "data/instances/telecom/uji-b1-n60-near.json",
+     "title": "60 most-heard Wi-Fi access points, UJI building 1: channels 1/6/11 with same-channel interference weight <= 1021 (best known + 10 %)",
+     "template": "noClashWithin",
+     "group": "uji-b1-n60",
+     "rung": "near",
+     "n_trits": 60,
+     "tol": {
+      "label": "budget",
+      "value": 1021
+     },
+     "reference": {
+      "value": 928,
+      "feasible": true,
+      "optimal": false,
+      "status": "FEASIBLE",
+      "method": "russian-doll+tabu+cp-sat",
+      "lower_bound": 511,
+      "seconds": 81.627366,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 27245,
+     "sha256": "85630d75c6d23aa153f382d43d7c5b4b09c356fabc185d76e40fdf0a1b193734"
+    },
+    {
+     "id": "telecom/uji-b1f0-n24-infeasible",
+     "file": "data/instances/telecom/uji-b1f0-n24-infeasible.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 1, floor 0: channels 1/6/11 with same-channel interference weight <= 319 (proven minimum - 1: no plan exists)",
+     "template": "noClashWithin",
+     "group": "uji-b1f0-n24",
+     "rung": "infeasible",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 319
+     },
+     "reference": {
+      "value": 320,
+      "feasible": false,
+      "optimal": true,
+      "status": "INFEASIBLE",
+      "method": "russian-doll",
+      "lower_bound": 320,
+      "seconds": 2.125554,
+      "has_witness": false,
+      "witness_checks": null
+     },
+     "fixture": false,
+     "bytes": 11629,
+     "sha256": "4c924a4b8d20bc269d16ac141b7f719f5fb8388c046d215a69fdad7194bb6810"
+    },
+    {
+     "id": "telecom/uji-b1f0-n24-loose",
+     "file": "data/instances/telecom/uji-b1f0-n24-loose.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 1, floor 0: channels 1/6/11 with same-channel interference weight <= 356 (round-robin plan's clash weight)",
+     "template": "noClashWithin",
+     "group": "uji-b1f0-n24",
+     "rung": "loose",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 356
+     },
+     "reference": {
+      "value": 320,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 320,
+      "seconds": 2.125554,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 11518,
+     "sha256": "7fc672f4c1c1e9d7019b2b686f74cda125e2a3cf98da74257c5dd1f2d5e3e9a9"
+    },
+    {
+     "id": "telecom/uji-b1f0-n24-near",
+     "file": "data/instances/telecom/uji-b1f0-n24-near.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 1, floor 0: channels 1/6/11 with same-channel interference weight <= 352 (minimum + 10 %)",
+     "template": "noClashWithin",
+     "group": "uji-b1f0-n24",
+     "rung": "near",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 352
+     },
+     "reference": {
+      "value": 320,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 320,
+      "seconds": 2.125554,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 11499,
+     "sha256": "098f1b084334b0c4b726ee1525ff6f6affd46b1634ea06b2a847acca7466ac1b"
+    },
+    {
+     "id": "telecom/uji-b1f0-n24-opt",
+     "file": "data/instances/telecom/uji-b1f0-n24-opt.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 1, floor 0: channels 1/6/11 with same-channel interference weight <= 320 (proven minimum)",
+     "template": "noClashWithin",
+     "group": "uji-b1f0-n24",
+     "rung": "opt",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 320
+     },
+     "reference": {
+      "value": 320,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 320,
+      "seconds": 2.125554,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 11497,
+     "sha256": "c1c81f3a2896f6672cb9efc7a966b6e9a9da36f336fdaf2340d6f11c2ecf7f9d"
+    },
+    {
+     "id": "telecom/uji-b1f1-n24-infeasible",
+     "file": "data/instances/telecom/uji-b1f1-n24-infeasible.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 1, floor 1: channels 1/6/11 with same-channel interference weight <= 78 (proven minimum - 1: no plan exists)",
+     "template": "noClashWithin",
+     "group": "uji-b1f1-n24",
+     "rung": "infeasible",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 78
+     },
+     "reference": {
+      "value": 79,
+      "feasible": false,
+      "optimal": true,
+      "status": "INFEASIBLE",
+      "method": "russian-doll",
+      "lower_bound": 79,
+      "seconds": 0.001669,
+      "has_witness": false,
+      "witness_checks": null
+     },
+     "fixture": false,
+     "bytes": 9328,
+     "sha256": "5854218e5825dea89b1a12951ee7385a76329e0fbcbe14c48aa6742097ba4e70"
+    },
+    {
+     "id": "telecom/uji-b1f1-n24-loose",
+     "file": "data/instances/telecom/uji-b1f1-n24-loose.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 1, floor 1: channels 1/6/11 with same-channel interference weight <= 114 (round-robin plan's clash weight)",
+     "template": "noClashWithin",
+     "group": "uji-b1f1-n24",
+     "rung": "loose",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 114
+     },
+     "reference": {
+      "value": 79,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 79,
+      "seconds": 0.001669,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 9224,
+     "sha256": "e94eea1f957d8b23c0c663e287b33b2399d81202e1347194d943e5fdbd6463e6"
+    },
+    {
+     "id": "telecom/uji-b1f1-n24-near",
+     "file": "data/instances/telecom/uji-b1f1-n24-near.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 1, floor 1: channels 1/6/11 with same-channel interference weight <= 87 (minimum + 10 %)",
+     "template": "noClashWithin",
+     "group": "uji-b1f1-n24",
+     "rung": "near",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 87
+     },
+     "reference": {
+      "value": 79,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 79,
+      "seconds": 0.001669,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 9203,
+     "sha256": "3d85e7f33e61cf2c71fb28062eed29bae16ab8c6a7fc46b503d0c69be7cffd0f"
+    },
+    {
+     "id": "telecom/uji-b1f1-n24-opt",
+     "file": "data/instances/telecom/uji-b1f1-n24-opt.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 1, floor 1: channels 1/6/11 with same-channel interference weight <= 79 (proven minimum)",
+     "template": "noClashWithin",
+     "group": "uji-b1f1-n24",
+     "rung": "opt",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 79
+     },
+     "reference": {
+      "value": 79,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 79,
+      "seconds": 0.001669,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 9201,
+     "sha256": "456780e160222485be1ff2fd926651e393da5f5b183753c9e24835cc59451a30"
+    },
+    {
+     "id": "telecom/uji-b1f2-n24-infeasible",
+     "file": "data/instances/telecom/uji-b1f2-n24-infeasible.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 1, floor 2: channels 1/6/11 with same-channel interference weight <= 85 (proven minimum - 1: no plan exists)",
+     "template": "noClashWithin",
+     "group": "uji-b1f2-n24",
+     "rung": "infeasible",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 85
+     },
+     "reference": {
+      "value": 86,
+      "feasible": false,
+      "optimal": true,
+      "status": "INFEASIBLE",
+      "method": "russian-doll",
+      "lower_bound": 86,
+      "seconds": 0.002361,
+      "has_witness": false,
+      "witness_checks": null
+     },
+     "fixture": false,
+     "bytes": 9349,
+     "sha256": "80575fb2e3925cf8e962aa5b93810aacdf029db9be602360ec1a89fabb0c0979"
+    },
+    {
+     "id": "telecom/uji-b1f2-n24-loose",
+     "file": "data/instances/telecom/uji-b1f2-n24-loose.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 1, floor 2: channels 1/6/11 with same-channel interference weight <= 117 (round-robin plan's clash weight)",
+     "template": "noClashWithin",
+     "group": "uji-b1f2-n24",
+     "rung": "loose",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 117
+     },
+     "reference": {
+      "value": 86,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 86,
+      "seconds": 0.002361,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 9244,
+     "sha256": "982763f94a51b08d0895bd8a43800ab02dcded2adb34055fe8d358c3d23c62e8"
+    },
+    {
+     "id": "telecom/uji-b1f2-n24-near",
+     "file": "data/instances/telecom/uji-b1f2-n24-near.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 1, floor 2: channels 1/6/11 with same-channel interference weight <= 95 (minimum + 10 %)",
+     "template": "noClashWithin",
+     "group": "uji-b1f2-n24",
+     "rung": "near",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 95
+     },
+     "reference": {
+      "value": 86,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 86,
+      "seconds": 0.002361,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 9223,
+     "sha256": "63f4058ae008bc40ce26b04ca08084293cbeffee1cf8766eb70aa43c01c37bf6"
+    },
+    {
+     "id": "telecom/uji-b1f2-n24-opt",
+     "file": "data/instances/telecom/uji-b1f2-n24-opt.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 1, floor 2: channels 1/6/11 with same-channel interference weight <= 86 (proven minimum)",
+     "template": "noClashWithin",
+     "group": "uji-b1f2-n24",
+     "rung": "opt",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 86
+     },
+     "reference": {
+      "value": 86,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 86,
+      "seconds": 0.002361,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 9221,
+     "sha256": "f26684fc94e61e6d5611d577b26aa5b03948638a0e21b9041003ebe001edf007"
+    },
+    {
+     "id": "telecom/uji-b1f3-n24-infeasible",
+     "file": "data/instances/telecom/uji-b1f3-n24-infeasible.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 1, floor 3: channels 1/6/11 with same-channel interference weight <= 65 (proven minimum - 1: no plan exists)",
+     "template": "noClashWithin",
+     "group": "uji-b1f3-n24",
+     "rung": "infeasible",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 65
+     },
+     "reference": {
+      "value": 66,
+      "feasible": false,
+      "optimal": true,
+      "status": "INFEASIBLE",
+      "method": "russian-doll",
+      "lower_bound": 66,
+      "seconds": 0.001864,
+      "has_witness": false,
+      "witness_checks": null
+     },
+     "fixture": false,
+     "bytes": 8781,
+     "sha256": "7f5c11851000a78fa69b3e0fd0400cd89e248ebbfbcdaa9b1212958caec80d08"
+    },
+    {
+     "id": "telecom/uji-b1f3-n24-loose",
+     "file": "data/instances/telecom/uji-b1f3-n24-loose.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 1, floor 3: channels 1/6/11 with same-channel interference weight <= 90 (round-robin plan's clash weight)",
+     "template": "noClashWithin",
+     "group": "uji-b1f3-n24",
+     "rung": "loose",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 90
+     },
+     "reference": {
+      "value": 66,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 66,
+      "seconds": 0.001864,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 8674,
+     "sha256": "d06bd4c5c901d04d580ad5511007d47c180125161752efb88ee03db7ee190b7d"
+    },
+    {
+     "id": "telecom/uji-b1f3-n24-near",
+     "file": "data/instances/telecom/uji-b1f3-n24-near.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 1, floor 3: channels 1/6/11 with same-channel interference weight <= 73 (minimum + 10 %)",
+     "template": "noClashWithin",
+     "group": "uji-b1f3-n24",
+     "rung": "near",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 73
+     },
+     "reference": {
+      "value": 66,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 66,
+      "seconds": 0.001864,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 8655,
+     "sha256": "f42de4e6897802072b1b8990f95ea58ad9c7256e3509e61b821477d159e0244a"
+    },
+    {
+     "id": "telecom/uji-b1f3-n24-opt",
+     "file": "data/instances/telecom/uji-b1f3-n24-opt.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 1, floor 3: channels 1/6/11 with same-channel interference weight <= 66 (proven minimum)",
+     "template": "noClashWithin",
+     "group": "uji-b1f3-n24",
+     "rung": "opt",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 66
+     },
+     "reference": {
+      "value": 66,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 66,
+      "seconds": 0.001864,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 8653,
+     "sha256": "e59ef0e864924fd17277e635905d4c0123ec889058ed05b922baa7d293e07115"
+    },
+    {
+     "id": "telecom/uji-b2-n24-infeasible",
+     "file": "data/instances/telecom/uji-b2-n24-infeasible.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 2: channels 1/6/11 with same-channel interference weight <= 237 (proven minimum - 1: no plan exists)",
+     "template": "noClashWithin",
+     "group": "uji-b2-n24",
+     "rung": "infeasible",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 237
+     },
+     "reference": {
+      "value": 238,
+      "feasible": false,
+      "optimal": true,
+      "status": "INFEASIBLE",
+      "method": "russian-doll",
+      "lower_bound": 238,
+      "seconds": 0.141345,
+      "has_witness": false,
+      "witness_checks": null
+     },
+     "fixture": false,
+     "bytes": 11309,
+     "sha256": "65ad0e79b155b8a99759ad358a77f72c2bc570d6b4582d7e829d542c9d02e7b2"
+    },
+    {
+     "id": "telecom/uji-b2-n24-loose",
+     "file": "data/instances/telecom/uji-b2-n24-loose.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 2: channels 1/6/11 with same-channel interference weight <= 292 (round-robin plan's clash weight)",
+     "template": "noClashWithin",
+     "group": "uji-b2-n24",
+     "rung": "loose",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 292
+     },
+     "reference": {
+      "value": 238,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 238,
+      "seconds": 0.141345,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 11198,
+     "sha256": "fca31484a947b67ac432e0b76f9cfe1d42e73941f0a060b19545d3375fe14167"
+    },
+    {
+     "id": "telecom/uji-b2-n24-near",
+     "file": "data/instances/telecom/uji-b2-n24-near.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 2: channels 1/6/11 with same-channel interference weight <= 262 (minimum + 10 %)",
+     "template": "noClashWithin",
+     "group": "uji-b2-n24",
+     "rung": "near",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 262
+     },
+     "reference": {
+      "value": 238,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 238,
+      "seconds": 0.141345,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 11179,
+     "sha256": "5d2877ce74ce24a6d3635dbc890d30e4afd56b756a2c1c8d310ab9a5e712ea74"
+    },
+    {
+     "id": "telecom/uji-b2-n24-opt",
+     "file": "data/instances/telecom/uji-b2-n24-opt.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 2: channels 1/6/11 with same-channel interference weight <= 238 (proven minimum)",
+     "template": "noClashWithin",
+     "group": "uji-b2-n24",
+     "rung": "opt",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 238
+     },
+     "reference": {
+      "value": 238,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 238,
+      "seconds": 0.141345,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 11177,
+     "sha256": "17779ea940fd3fe3206e40bffe0d4deecb9522d1b11c48eb92efdb25fa995cb7"
+    },
+    {
+     "id": "telecom/uji-b2-n30-infeasible",
+     "file": "data/instances/telecom/uji-b2-n30-infeasible.json",
+     "title": "30 most-heard Wi-Fi access points, UJI building 2: channels 1/6/11 with same-channel interference weight <= 368 (proven minimum - 1: no plan exists)",
+     "template": "noClashWithin",
+     "group": "uji-b2-n30",
+     "rung": "infeasible",
+     "n_trits": 30,
+     "tol": {
+      "label": "budget",
+      "value": 368
+     },
+     "reference": {
+      "value": 369,
+      "feasible": false,
+      "optimal": true,
+      "status": "INFEASIBLE",
+      "method": "russian-doll",
+      "lower_bound": 369,
+      "seconds": 4.524343,
+      "has_witness": false,
+      "witness_checks": null
+     },
+     "fixture": false,
+     "bytes": 14365,
+     "sha256": "2c6fdf8528f68d9da9d3acea7351ad9bbb3c8648e76fd8039002165c000dc507"
+    },
+    {
+     "id": "telecom/uji-b2-n30-loose",
+     "file": "data/instances/telecom/uji-b2-n30-loose.json",
+     "title": "30 most-heard Wi-Fi access points, UJI building 2: channels 1/6/11 with same-channel interference weight <= 460 (round-robin plan's clash weight)",
+     "template": "noClashWithin",
+     "group": "uji-b2-n30",
+     "rung": "loose",
+     "n_trits": 30,
+     "tol": {
+      "label": "budget",
+      "value": 460
+     },
+     "reference": {
+      "value": 369,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 369,
+      "seconds": 4.524343,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 14272,
+     "sha256": "88ed820f6a1872ce2f9e67d799b3db338a5e7a4230317df668ef379ca8af8cba"
+    },
+    {
+     "id": "telecom/uji-b2-n30-near",
+     "file": "data/instances/telecom/uji-b2-n30-near.json",
+     "title": "30 most-heard Wi-Fi access points, UJI building 2: channels 1/6/11 with same-channel interference weight <= 406 (minimum + 10 %)",
+     "template": "noClashWithin",
+     "group": "uji-b2-n30",
+     "rung": "near",
+     "n_trits": 30,
+     "tol": {
+      "label": "budget",
+      "value": 406
+     },
+     "reference": {
+      "value": 369,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 369,
+      "seconds": 4.524343,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 14253,
+     "sha256": "5d813ff537ea5e9a99b65cc54a5ed656097c2de12e54268a63bbf290349d39e2"
+    },
+    {
+     "id": "telecom/uji-b2-n30-opt",
+     "file": "data/instances/telecom/uji-b2-n30-opt.json",
+     "title": "30 most-heard Wi-Fi access points, UJI building 2: channels 1/6/11 with same-channel interference weight <= 369 (proven minimum)",
+     "template": "noClashWithin",
+     "group": "uji-b2-n30",
+     "rung": "opt",
+     "n_trits": 30,
+     "tol": {
+      "label": "budget",
+      "value": 369
+     },
+     "reference": {
+      "value": 369,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 369,
+      "seconds": 4.524343,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 14251,
+     "sha256": "11c2b3f26a2fd632ba3280c7bfdf938f1117d8a3d0c37cf754146353711ed303"
+    },
+    {
+     "id": "telecom/uji-b2-n40-best",
+     "file": "data/instances/telecom/uji-b2-n40-best.json",
+     "title": "40 most-heard Wi-Fi access points, UJI building 2: channels 1/6/11 with same-channel interference weight <= 656 (best known, not proven minimal)",
+     "template": "noClashWithin",
+     "group": "uji-b2-n40",
+     "rung": "best",
+     "n_trits": 40,
+     "tol": {
+      "label": "budget",
+      "value": 656
+     },
+     "reference": {
+      "value": 656,
+      "feasible": true,
+      "optimal": false,
+      "status": "FEASIBLE",
+      "method": "russian-doll+tabu+cp-sat",
+      "lower_bound": 442,
+      "seconds": 114.784894,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 20592,
+     "sha256": "a16823845c8163778938cfa18d79537cb51530245d8b2ffa85fc041b8e6c51fb"
+    },
+    {
+     "id": "telecom/uji-b2-n40-loose",
+     "file": "data/instances/telecom/uji-b2-n40-loose.json",
+     "title": "40 most-heard Wi-Fi access points, UJI building 2: channels 1/6/11 with same-channel interference weight <= 793 (round-robin plan's clash weight)",
+     "template": "noClashWithin",
+     "group": "uji-b2-n40",
+     "rung": "loose",
+     "n_trits": 40,
+     "tol": {
+      "label": "budget",
+      "value": 793
+     },
+     "reference": {
+      "value": 656,
+      "feasible": true,
+      "optimal": false,
+      "status": "FEASIBLE",
+      "method": "russian-doll+tabu+cp-sat",
+      "lower_bound": 442,
+      "seconds": 114.784894,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 20595,
+     "sha256": "3476963a87b4242e11a9b7566f6a0441b540ea9f0a601299808f174c37bff939"
+    },
+    {
+     "id": "telecom/uji-b2-n40-near",
+     "file": "data/instances/telecom/uji-b2-n40-near.json",
+     "title": "40 most-heard Wi-Fi access points, UJI building 2: channels 1/6/11 with same-channel interference weight <= 722 (best known + 10 %)",
+     "template": "noClashWithin",
+     "group": "uji-b2-n40",
+     "rung": "near",
+     "n_trits": 40,
+     "tol": {
+      "label": "budget",
+      "value": 722
+     },
+     "reference": {
+      "value": 656,
+      "feasible": true,
+      "optimal": false,
+      "status": "FEASIBLE",
+      "method": "russian-doll+tabu+cp-sat",
+      "lower_bound": 442,
+      "seconds": 114.784894,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 20579,
+     "sha256": "5d56dd5e716bfaca705d9998ac0b05f4f180c95c06dcf48ea1d3813671c24005"
+    },
+    {
+     "id": "telecom/uji-b2-n60-best",
+     "file": "data/instances/telecom/uji-b2-n60-best.json",
+     "title": "60 most-heard Wi-Fi access points, UJI building 2: channels 1/6/11 with same-channel interference weight <= 1090 (best known, not proven minimal)",
+     "template": "noClashWithin",
+     "group": "uji-b2-n60",
+     "rung": "best",
+     "n_trits": 60,
+     "tol": {
+      "label": "budget",
+      "value": 1090
+     },
+     "reference": {
+      "value": 1090,
+      "feasible": true,
+      "optimal": false,
+      "status": "FEASIBLE",
+      "method": "russian-doll+tabu+cp-sat",
+      "lower_bound": 570,
+      "seconds": 101.124308,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 32456,
+     "sha256": "abfa63f42b8412c57bc3a905ef62398886b70dfcdfc11d221eeb791cb8b60770"
+    },
+    {
+     "id": "telecom/uji-b2-n60-loose",
+     "file": "data/instances/telecom/uji-b2-n60-loose.json",
+     "title": "60 most-heard Wi-Fi access points, UJI building 2: channels 1/6/11 with same-channel interference weight <= 1327 (round-robin plan's clash weight)",
+     "template": "noClashWithin",
+     "group": "uji-b2-n60",
+     "rung": "loose",
+     "n_trits": 60,
+     "tol": {
+      "label": "budget",
+      "value": 1327
+     },
+     "reference": {
+      "value": 1090,
+      "feasible": true,
+      "optimal": false,
+      "status": "FEASIBLE",
+      "method": "russian-doll+tabu+cp-sat",
+      "lower_bound": 570,
+      "seconds": 101.124308,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 32459,
+     "sha256": "e4294affa5efacc268a6d19ff078eaa750e77cce9c3617a9ff7ab2eca5c826ca"
+    },
+    {
+     "id": "telecom/uji-b2-n60-near",
+     "file": "data/instances/telecom/uji-b2-n60-near.json",
+     "title": "60 most-heard Wi-Fi access points, UJI building 2: channels 1/6/11 with same-channel interference weight <= 1199 (best known + 10 %)",
+     "template": "noClashWithin",
+     "group": "uji-b2-n60",
+     "rung": "near",
+     "n_trits": 60,
+     "tol": {
+      "label": "budget",
+      "value": 1199
+     },
+     "reference": {
+      "value": 1090,
+      "feasible": true,
+      "optimal": false,
+      "status": "FEASIBLE",
+      "method": "russian-doll+tabu+cp-sat",
+      "lower_bound": 570,
+      "seconds": 101.124308,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 32443,
+     "sha256": "772a2bed6e043ecba78a42efed2fdabae131ef1994698809280095384c9d8c13"
+    },
+    {
+     "id": "telecom/uji-b2f0-n24-infeasible",
+     "file": "data/instances/telecom/uji-b2f0-n24-infeasible.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 2, floor 0: channels 1/6/11 with same-channel interference weight <= 267 (proven minimum - 1: no plan exists)",
+     "template": "noClashWithin",
+     "group": "uji-b2f0-n24",
+     "rung": "infeasible",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 267
+     },
+     "reference": {
+      "value": 268,
+      "feasible": false,
+      "optimal": true,
+      "status": "INFEASIBLE",
+      "method": "russian-doll",
+      "lower_bound": 268,
+      "seconds": 0.792564,
+      "has_witness": false,
+      "witness_checks": null
+     },
+     "fixture": false,
+     "bytes": 11575,
+     "sha256": "ef4351fc99ec8261bde22f10016fcfedeb253915845a93429fc651a38f7acecd"
+    },
+    {
+     "id": "telecom/uji-b2f0-n24-loose",
+     "file": "data/instances/telecom/uji-b2f0-n24-loose.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 2, floor 0: channels 1/6/11 with same-channel interference weight <= 316 (round-robin plan's clash weight)",
+     "template": "noClashWithin",
+     "group": "uji-b2f0-n24",
+     "rung": "loose",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 316
+     },
+     "reference": {
+      "value": 268,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 268,
+      "seconds": 0.792564,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 11463,
+     "sha256": "70d2d52d7b744f3709889ece60d036e558ad7c6de12f72e0cff6eec1861d9e6a"
+    },
+    {
+     "id": "telecom/uji-b2f0-n24-near",
+     "file": "data/instances/telecom/uji-b2f0-n24-near.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 2, floor 0: channels 1/6/11 with same-channel interference weight <= 295 (minimum + 10 %)",
+     "template": "noClashWithin",
+     "group": "uji-b2f0-n24",
+     "rung": "near",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 295
+     },
+     "reference": {
+      "value": 268,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 268,
+      "seconds": 0.792564,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 11444,
+     "sha256": "ca8478c654cf8582f6012c15cc19d839330db70840987b58526e1a4d68e61196"
+    },
+    {
+     "id": "telecom/uji-b2f0-n24-opt",
+     "file": "data/instances/telecom/uji-b2f0-n24-opt.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 2, floor 0: channels 1/6/11 with same-channel interference weight <= 268 (proven minimum)",
+     "template": "noClashWithin",
+     "group": "uji-b2f0-n24",
+     "rung": "opt",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 268
+     },
+     "reference": {
+      "value": 268,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 268,
+      "seconds": 0.792564,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 11442,
+     "sha256": "683d677aa8a59b0ca7e12542d9c15b43ea9dfc5f91e20b2eb0389b968a9e1f49"
+    },
+    {
+     "id": "telecom/uji-b2f1-n24-infeasible",
+     "file": "data/instances/telecom/uji-b2f1-n24-infeasible.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 2, floor 1: channels 1/6/11 with same-channel interference weight <= 296 (proven minimum - 1: no plan exists)",
+     "template": "noClashWithin",
+     "group": "uji-b2f1-n24",
+     "rung": "infeasible",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 296
+     },
+     "reference": {
+      "value": 297,
+      "feasible": false,
+      "optimal": true,
+      "status": "INFEASIBLE",
+      "method": "russian-doll",
+      "lower_bound": 297,
+      "seconds": 0.859307,
+      "has_witness": false,
+      "witness_checks": null
+     },
+     "fixture": false,
+     "bytes": 11483,
+     "sha256": "3284fb09a478fd89cd342b26fc1b0d5b18f3dde91c89c8739ccaad64adff379a"
+    },
+    {
+     "id": "telecom/uji-b2f1-n24-loose",
+     "file": "data/instances/telecom/uji-b2f1-n24-loose.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 2, floor 1: channels 1/6/11 with same-channel interference weight <= 345 (round-robin plan's clash weight)",
+     "template": "noClashWithin",
+     "group": "uji-b2f1-n24",
+     "rung": "loose",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 345
+     },
+     "reference": {
+      "value": 297,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 297,
+      "seconds": 0.859307,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 11372,
+     "sha256": "189502cae454a618967bd429209baf314ca81bf28fcbb15df62f0b9339e0bd21"
+    },
+    {
+     "id": "telecom/uji-b2f1-n24-near",
+     "file": "data/instances/telecom/uji-b2f1-n24-near.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 2, floor 1: channels 1/6/11 with same-channel interference weight <= 327 (minimum + 10 %)",
+     "template": "noClashWithin",
+     "group": "uji-b2f1-n24",
+     "rung": "near",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 327
+     },
+     "reference": {
+      "value": 297,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 297,
+      "seconds": 0.859307,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 11353,
+     "sha256": "3080baf62ff07b337c9782eb17df2c3d49b6fb6cfd0be5fb8d9e4dbc3c307d3f"
+    },
+    {
+     "id": "telecom/uji-b2f1-n24-opt",
+     "file": "data/instances/telecom/uji-b2f1-n24-opt.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 2, floor 1: channels 1/6/11 with same-channel interference weight <= 297 (proven minimum)",
+     "template": "noClashWithin",
+     "group": "uji-b2f1-n24",
+     "rung": "opt",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 297
+     },
+     "reference": {
+      "value": 297,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 297,
+      "seconds": 0.859307,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 11351,
+     "sha256": "cc10ac3ec10d8286b95a37cb3e63019e40ab78a45ef448b2ede1d0e6518c1ad2"
+    },
+    {
+     "id": "telecom/uji-b2f2-n24-infeasible",
+     "file": "data/instances/telecom/uji-b2f2-n24-infeasible.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 2, floor 2: channels 1/6/11 with same-channel interference weight <= 276 (proven minimum - 1: no plan exists)",
+     "template": "noClashWithin",
+     "group": "uji-b2f2-n24",
+     "rung": "infeasible",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 276
+     },
+     "reference": {
+      "value": 277,
+      "feasible": false,
+      "optimal": true,
+      "status": "INFEASIBLE",
+      "method": "russian-doll",
+      "lower_bound": 277,
+      "seconds": 0.203229,
+      "has_witness": false,
+      "witness_checks": null
+     },
+     "fixture": false,
+     "bytes": 11515,
+     "sha256": "c08ed88d0bc7287cbcddcc0407a6022357c120e0b0a7429f6afd28cf0aaa277e"
+    },
+    {
+     "id": "telecom/uji-b2f2-n24-loose",
+     "file": "data/instances/telecom/uji-b2f2-n24-loose.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 2, floor 2: channels 1/6/11 with same-channel interference weight <= 334 (round-robin plan's clash weight)",
+     "template": "noClashWithin",
+     "group": "uji-b2f2-n24",
+     "rung": "loose",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 334
+     },
+     "reference": {
+      "value": 277,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 277,
+      "seconds": 0.203229,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 11404,
+     "sha256": "ec88ebfdb0012ce2c6741e33d34436a8c4a93d3b9976c69131a5c48049facede"
+    },
+    {
+     "id": "telecom/uji-b2f2-n24-near",
+     "file": "data/instances/telecom/uji-b2f2-n24-near.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 2, floor 2: channels 1/6/11 with same-channel interference weight <= 305 (minimum + 10 %)",
+     "template": "noClashWithin",
+     "group": "uji-b2f2-n24",
+     "rung": "near",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 305
+     },
+     "reference": {
+      "value": 277,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 277,
+      "seconds": 0.203229,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 11385,
+     "sha256": "ac1fbad350bfe9fccd980a54b880c2b357015f86630ec245ef7a5013b0558baf"
+    },
+    {
+     "id": "telecom/uji-b2f2-n24-opt",
+     "file": "data/instances/telecom/uji-b2f2-n24-opt.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 2, floor 2: channels 1/6/11 with same-channel interference weight <= 277 (proven minimum)",
+     "template": "noClashWithin",
+     "group": "uji-b2f2-n24",
+     "rung": "opt",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 277
+     },
+     "reference": {
+      "value": 277,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 277,
+      "seconds": 0.203229,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 11383,
+     "sha256": "547d1832c6bf2ded483d9bd443cd9436e5224551f937bcc52da23fdaf001213c"
+    },
+    {
+     "id": "telecom/uji-b2f3-n24-infeasible",
+     "file": "data/instances/telecom/uji-b2f3-n24-infeasible.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 2, floor 3: channels 1/6/11 with same-channel interference weight <= 226 (proven minimum - 1: no plan exists)",
+     "template": "noClashWithin",
+     "group": "uji-b2f3-n24",
+     "rung": "infeasible",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 226
+     },
+     "reference": {
+      "value": 227,
+      "feasible": false,
+      "optimal": true,
+      "status": "INFEASIBLE",
+      "method": "russian-doll",
+      "lower_bound": 227,
+      "seconds": 0.570177,
+      "has_witness": false,
+      "witness_checks": null
+     },
+     "fixture": false,
+     "bytes": 11183,
+     "sha256": "cc800f49ae77a82103eea5eb368b9ed6ca7cec1d08556204348971f4be48deac"
+    },
+    {
+     "id": "telecom/uji-b2f3-n24-loose",
+     "file": "data/instances/telecom/uji-b2f3-n24-loose.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 2, floor 3: channels 1/6/11 with same-channel interference weight <= 297 (round-robin plan's clash weight)",
+     "template": "noClashWithin",
+     "group": "uji-b2f3-n24",
+     "rung": "loose",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 297
+     },
+     "reference": {
+      "value": 227,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 227,
+      "seconds": 0.570177,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 11072,
+     "sha256": "657800099dba1ad2c2388e1762e1f7d90fa7e69dba4ba5b59d2e2d781247d692"
+    },
+    {
+     "id": "telecom/uji-b2f3-n24-near",
+     "file": "data/instances/telecom/uji-b2f3-n24-near.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 2, floor 3: channels 1/6/11 with same-channel interference weight <= 250 (minimum + 10 %)",
+     "template": "noClashWithin",
+     "group": "uji-b2f3-n24",
+     "rung": "near",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 250
+     },
+     "reference": {
+      "value": 227,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 227,
+      "seconds": 0.570177,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 11053,
+     "sha256": "77ad7b5cb53e34053ebc39fab62d5f35f91abc580c9f3aa4742d437337a091f5"
+    },
+    {
+     "id": "telecom/uji-b2f3-n24-opt",
+     "file": "data/instances/telecom/uji-b2f3-n24-opt.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 2, floor 3: channels 1/6/11 with same-channel interference weight <= 227 (proven minimum)",
+     "template": "noClashWithin",
+     "group": "uji-b2f3-n24",
+     "rung": "opt",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 227
+     },
+     "reference": {
+      "value": 227,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 227,
+      "seconds": 0.570177,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 11051,
+     "sha256": "db468abc4fe6550517402d2457cc9890d4c3545413218fb9f880c9b7e42e3e76"
+    },
+    {
+     "id": "telecom/uji-b2f4-n24-infeasible",
+     "file": "data/instances/telecom/uji-b2f4-n24-infeasible.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 2, floor 4: channels 1/6/11 with same-channel interference weight <= 183 (proven minimum - 1: no plan exists)",
+     "template": "noClashWithin",
+     "group": "uji-b2f4-n24",
+     "rung": "infeasible",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 183
+     },
+     "reference": {
+      "value": 184,
+      "feasible": false,
+      "optimal": true,
+      "status": "INFEASIBLE",
+      "method": "russian-doll",
+      "lower_bound": 184,
+      "seconds": 0.043506,
+      "has_witness": false,
+      "witness_checks": null
+     },
+     "fixture": false,
+     "bytes": 10730,
+     "sha256": "870b5b2c13ceb7abffa5e80dd3dca8b51aa6b4e3c0c7adba34eece60cf9764be"
+    },
+    {
+     "id": "telecom/uji-b2f4-n24-loose",
+     "file": "data/instances/telecom/uji-b2f4-n24-loose.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 2, floor 4: channels 1/6/11 with same-channel interference weight <= 235 (round-robin plan's clash weight)",
+     "template": "noClashWithin",
+     "group": "uji-b2f4-n24",
+     "rung": "loose",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 235
+     },
+     "reference": {
+      "value": 184,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 184,
+      "seconds": 0.043506,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 10619,
+     "sha256": "48b574cde046290cadfc4f073ca030c10d1ee9c954a15fd10ac953f2ce6717be"
+    },
+    {
+     "id": "telecom/uji-b2f4-n24-near",
+     "file": "data/instances/telecom/uji-b2f4-n24-near.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 2, floor 4: channels 1/6/11 with same-channel interference weight <= 203 (minimum + 10 %)",
+     "template": "noClashWithin",
+     "group": "uji-b2f4-n24",
+     "rung": "near",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 203
+     },
+     "reference": {
+      "value": 184,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 184,
+      "seconds": 0.043506,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 10600,
+     "sha256": "ed5dc182d5754f0bff601386ec063167687ac9e298cb7bf0feba91114d570e99"
+    },
+    {
+     "id": "telecom/uji-b2f4-n24-opt",
+     "file": "data/instances/telecom/uji-b2f4-n24-opt.json",
+     "title": "24 most-heard Wi-Fi access points, UJI building 2, floor 4: channels 1/6/11 with same-channel interference weight <= 184 (proven minimum)",
+     "template": "noClashWithin",
+     "group": "uji-b2f4-n24",
+     "rung": "opt",
+     "n_trits": 24,
+     "tol": {
+      "label": "budget",
+      "value": 184
+     },
+     "reference": {
+      "value": 184,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "russian-doll",
+      "lower_bound": 184,
+      "seconds": 0.043506,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 10598,
+     "sha256": "c12cd75287027cb5bc8dd06f2e4a4141c12899dad2643eef10505c2f8f9cefd9"
+    }
+   ],
+   "skipped": []
+  },
+  {
+   "domain": "energy",
+   "dataset": "qtl-energy",
+   "pretty_name": "QTL Energy: three-phase balancing instances from real metered electricity",
+   "license": [
+    "cc-by-sa-4.0",
+    "cc-by-4.0"
+   ],
+   "source_datasets": [
+    "Building Data Genome Project 2 (BDG2), github.com/buds-lab/building-data-genome-project-2, doi:10.1038/s41597-020-00712-x",
+    "UCI ElectricityLoadDiagrams20112014, archive.ics.uci.edu/dataset/321, doi:10.24432/C58C86"
+   ],
+   "fixture": false,
+   "stats": "data/stats/energy.json",
+   "instances": [
+    {
+     "id": "energy/bdg2-panther-24x24h-infeasible",
+     "file": "data/instances/energy/bdg2-panther-24x24h-infeasible.json",
+     "title": "24 real residence halls (BDG2 site Panther), 24 hourly loads on 2017-01-09, one phase plan for the whole day; infeasible: tolerance 27673 W (one watt below the proven optimum)",
+     "template": "balancedWithin",
+     "group": "bdg2-panther-24x24h",
+     "rung": "infeasible",
+     "n_trits": 24,
+     "tol": {
+      "label": "tol W",
+      "value": 27673
+     },
+     "reference": {
+      "value": 27674,
+      "feasible": false,
+      "optimal": true,
+      "status": "INFEASIBLE",
+      "method": "cp-sat",
+      "lower_bound": 27674,
+      "seconds": 8.98,
+      "has_witness": false,
+      "witness_checks": null
+     },
+     "fixture": false,
+     "bytes": 8005,
+     "sha256": "b12928c9c0a2b164ebf61001a6f658dfeb0b33f8783fe28bfd2ce430d0cd8d87"
+    },
+    {
+     "id": "energy/bdg2-panther-24x24h-loose",
+     "file": "data/instances/energy/bdg2-panther-24x24h-loose.json",
+     "title": "24 real residence halls (BDG2 site Panther), 24 hourly loads on 2017-01-09, one phase plan for the whole day; loose: tolerance 81624 W (10% of mean phase load)",
+     "template": "balancedWithin",
+     "group": "bdg2-panther-24x24h",
+     "rung": "loose",
+     "n_trits": 24,
+     "tol": {
+      "label": "tol W",
+      "value": 81624
+     },
+     "reference": {
+      "value": 27674,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 27674,
+      "seconds": 144.58,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 8007,
+     "sha256": "5debc9251b7cf5e00c5405b1fc3040caf81a97eda338bdab55f835f76c50fda4"
+    },
+    {
+     "id": "energy/bdg2-panther-24x24h-medium",
+     "file": "data/instances/energy/bdg2-panther-24x24h-medium.json",
+     "title": "24 real residence halls (BDG2 site Panther), 24 hourly loads on 2017-01-09, one phase plan for the whole day; medium: tolerance 54649 W (midway between the loose tolerance and the optimum (2% of mean phase load would not be above the optimum))",
+     "template": "balancedWithin",
+     "group": "bdg2-panther-24x24h",
+     "rung": "medium",
+     "n_trits": 24,
+     "tol": {
+      "label": "tol W",
+      "value": 54649
+     },
+     "reference": {
+      "value": 27674,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 27674,
+      "seconds": 144.58,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 8176,
+     "sha256": "350b850181c81b7c7461bf99733f5842a081ad5225f6b3bc71b2d70fce4a9bd0"
+    },
+    {
+     "id": "energy/bdg2-panther-24x24h-opt",
+     "file": "data/instances/energy/bdg2-panther-24x24h-opt.json",
+     "title": "24 real residence halls (BDG2 site Panther), 24 hourly loads on 2017-01-09, one phase plan for the whole day; opt: tolerance 27674 W (the proven optimum)",
+     "template": "balancedWithin",
+     "group": "bdg2-panther-24x24h",
+     "rung": "opt",
+     "n_trits": 24,
+     "tol": {
+      "label": "tol W",
+      "value": 27674
+     },
+     "reference": {
+      "value": 27674,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 27674,
+      "seconds": 144.58,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 7993,
+     "sha256": "e3f0045454bf4573efa31e96dfce14894dcf89170a3c2362e5c22a324eb18ef3"
+    },
+    {
+     "id": "energy/uci-24x24h-infeasible",
+     "file": "data/instances/energy/uci-24x24h-infeasible.json",
+     "title": "24 real electricity clients (UCI ElectricityLoadDiagrams20112014), 24 hourly loads on 2014-06-13, one phase plan for the whole day; infeasible: tolerance 34319 W (one watt below the proven optimum)",
+     "template": "balancedWithin",
+     "group": "uci-24x24h",
+     "rung": "infeasible",
+     "n_trits": 24,
+     "tol": {
+      "label": "tol W",
+      "value": 34319
+     },
+     "reference": {
+      "value": 34320,
+      "feasible": false,
+      "optimal": true,
+      "status": "INFEASIBLE",
+      "method": "cp-sat",
+      "lower_bound": 34320,
+      "seconds": 10.75,
+      "has_witness": false,
+      "witness_checks": null
+     },
+     "fixture": false,
+     "bytes": 7279,
+     "sha256": "5603b659fa72376147ddc2c8636805f0cfd1ad52d29b2dc22553ae49d50bcb3c"
+    },
+    {
+     "id": "energy/uci-24x24h-loose",
+     "file": "data/instances/energy/uci-24x24h-loose.json",
+     "title": "24 real electricity clients (UCI ElectricityLoadDiagrams20112014), 24 hourly loads on 2014-06-13, one phase plan for the whole day; loose: tolerance 57857 W (10% of mean phase load)",
+     "template": "balancedWithin",
+     "group": "uci-24x24h",
+     "rung": "loose",
+     "n_trits": 24,
+     "tol": {
+      "label": "tol W",
+      "value": 57857
+     },
+     "reference": {
+      "value": 34320,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 34320,
+      "seconds": 139.81,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 7279,
+     "sha256": "bf7667f0ff83f58efc104c51a20a805a64d6f8e24c64350d355337d284396f37"
+    },
+    {
+     "id": "energy/uci-24x24h-medium",
+     "file": "data/instances/energy/uci-24x24h-medium.json",
+     "title": "24 real electricity clients (UCI ElectricityLoadDiagrams20112014), 24 hourly loads on 2014-06-13, one phase plan for the whole day; medium: tolerance 46089 W (midway between the loose tolerance and the optimum (2% of mean phase load would not be above the optimum))",
+     "template": "balancedWithin",
+     "group": "uci-24x24h",
+     "rung": "medium",
+     "n_trits": 24,
+     "tol": {
+      "label": "tol W",
+      "value": 46089
+     },
+     "reference": {
+      "value": 34320,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 34320,
+      "seconds": 139.81,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 7448,
+     "sha256": "43ba74cfde44a514c81c83fbd226bf1ff606016fe0344858f9e8cf9bd716d076"
+    },
+    {
+     "id": "energy/uci-24x24h-opt",
+     "file": "data/instances/energy/uci-24x24h-opt.json",
+     "title": "24 real electricity clients (UCI ElectricityLoadDiagrams20112014), 24 hourly loads on 2014-06-13, one phase plan for the whole day; opt: tolerance 34320 W (the proven optimum)",
+     "template": "balancedWithin",
+     "group": "uci-24x24h",
+     "rung": "opt",
+     "n_trits": 24,
+     "tol": {
+      "label": "tol W",
+      "value": 34320
+     },
+     "reference": {
+      "value": 34320,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 34320,
+      "seconds": 139.81,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 7265,
+     "sha256": "a7bb813567fb28211758e357ced8ecd58c316563b41e3564d109fd9fc1c48549"
+    },
+    {
+     "id": "energy/uci-peak-12-infeasible",
+     "file": "data/instances/energy/uci-peak-12-infeasible.json",
+     "title": "12 real electricity clients (UCI ElectricityLoadDiagrams20112014), each at its peak hourly demand on 2014-06-13, three phases; infeasible: tolerance 4698 W (one watt below the proven optimum)",
+     "template": "balancedWithin",
+     "group": "uci-peak-12",
+     "rung": "infeasible",
+     "n_trits": 12,
+     "tol": {
+      "label": "tol W",
+      "value": 4698
+     },
+     "reference": {
+      "value": 4699,
+      "feasible": false,
+      "optimal": true,
+      "status": "INFEASIBLE",
+      "method": "cp-sat",
+      "lower_bound": 4699,
+      "seconds": 0.1,
+      "has_witness": false,
+      "witness_checks": null
+     },
+     "fixture": false,
+     "bytes": 2619,
+     "sha256": "e3a7324c3ba8defd9973a1eb516b20b0dd0db3dbc803026738fe4f2f3edb7242"
+    },
+    {
+     "id": "energy/uci-peak-12-loose",
+     "file": "data/instances/energy/uci-peak-12-loose.json",
+     "title": "12 real electricity clients (UCI ElectricityLoadDiagrams20112014), each at its peak hourly demand on 2014-06-13, three phases; loose: tolerance 33333 W (10% of mean phase load)",
+     "template": "balancedWithin",
+     "group": "uci-peak-12",
+     "rung": "loose",
+     "n_trits": 12,
+     "tol": {
+      "label": "tol W",
+      "value": 33333
+     },
+     "reference": {
+      "value": 4699,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 4699,
+      "seconds": 1.9,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 2582,
+     "sha256": "5777224202687883cec288e5b0a987f26cc1396288bea21f96e4105838a82529"
+    },
+    {
+     "id": "energy/uci-peak-12-medium",
+     "file": "data/instances/energy/uci-peak-12-medium.json",
+     "title": "12 real electricity clients (UCI ElectricityLoadDiagrams20112014), each at its peak hourly demand on 2014-06-13, three phases; medium: tolerance 6667 W (2% of mean phase load)",
+     "template": "balancedWithin",
+     "group": "uci-peak-12",
+     "rung": "medium",
+     "n_trits": 12,
+     "tol": {
+      "label": "tol W",
+      "value": 6667
+     },
+     "reference": {
+      "value": 4699,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 4699,
+      "seconds": 1.9,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 2580,
+     "sha256": "a76c8b5bf05db6b8f789277387252a743d00eadde5ce635a0c394bbe740f7469"
+    },
+    {
+     "id": "energy/uci-peak-12-opt",
+     "file": "data/instances/energy/uci-peak-12-opt.json",
+     "title": "12 real electricity clients (UCI ElectricityLoadDiagrams20112014), each at its peak hourly demand on 2014-06-13, three phases; opt: tolerance 4699 W (the proven optimum)",
+     "template": "balancedWithin",
+     "group": "uci-peak-12",
+     "rung": "opt",
+     "n_trits": 12,
+     "tol": {
+      "label": "tol W",
+      "value": 4699
+     },
+     "reference": {
+      "value": 4699,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 4699,
+      "seconds": 1.9,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 2565,
+     "sha256": "a7a3cbe173446811a1c6f2d457139fb1e942541cc2ea29a1d7c875365e363ca4"
+    },
+    {
+     "id": "energy/uci-peak-24-infeasible",
+     "file": "data/instances/energy/uci-peak-24-infeasible.json",
+     "title": "24 real electricity clients (UCI ElectricityLoadDiagrams20112014), each at its peak hourly demand on 2014-06-13, three phases; infeasible: tolerance 2 W (one watt below the proven optimum)",
+     "template": "balancedWithin",
+     "group": "uci-peak-24",
+     "rung": "infeasible",
+     "n_trits": 24,
+     "tol": {
+      "label": "tol W",
+      "value": 2
+     },
+     "reference": {
+      "value": 3,
+      "feasible": false,
+      "optimal": true,
+      "status": "INFEASIBLE",
+      "method": "cp-sat",
+      "lower_bound": 3,
+      "seconds": 5.74,
+      "has_witness": false,
+      "witness_checks": null
+     },
+     "fixture": false,
+     "bytes": 2986,
+     "sha256": "3369c6f7770e010c84ebcc6050e907c2ffc0e0ada590f64e65ae8908208f51db"
+    },
+    {
+     "id": "energy/uci-peak-24-loose",
+     "file": "data/instances/energy/uci-peak-24-loose.json",
+     "title": "24 real electricity clients (UCI ElectricityLoadDiagrams20112014), each at its peak hourly demand on 2014-06-13, three phases; loose: tolerance 78253 W (10% of mean phase load)",
+     "template": "balancedWithin",
+     "group": "uci-peak-24",
+     "rung": "loose",
+     "n_trits": 24,
+     "tol": {
+      "label": "tol W",
+      "value": 78253
+     },
+     "reference": {
+      "value": 3,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 3,
+      "seconds": 38.39,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 3006,
+     "sha256": "032a03439965eb0e54b89639118370f6d2cc4c03663987083d3fbacde82d8dd6"
+    },
+    {
+     "id": "energy/uci-peak-24-medium",
+     "file": "data/instances/energy/uci-peak-24-medium.json",
+     "title": "24 real electricity clients (UCI ElectricityLoadDiagrams20112014), each at its peak hourly demand on 2014-06-13, three phases; medium: tolerance 15651 W (2% of mean phase load)",
+     "template": "balancedWithin",
+     "group": "uci-peak-24",
+     "rung": "medium",
+     "n_trits": 24,
+     "tol": {
+      "label": "tol W",
+      "value": 15651
+     },
+     "reference": {
+      "value": 3,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 3,
+      "seconds": 38.39,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 3007,
+     "sha256": "f4b1c7752816cb9d2f569616e7c88940fafaa0c474d730ae9a65e39375a3fe3b"
+    },
+    {
+     "id": "energy/uci-peak-24-opt",
+     "file": "data/instances/energy/uci-peak-24-opt.json",
+     "title": "24 real electricity clients (UCI ElectricityLoadDiagrams20112014), each at its peak hourly demand on 2014-06-13, three phases; opt: tolerance 3 W (the proven optimum)",
+     "template": "balancedWithin",
+     "group": "uci-peak-24",
+     "rung": "opt",
+     "n_trits": 24,
+     "tol": {
+      "label": "tol W",
+      "value": 3
+     },
+     "reference": {
+      "value": 3,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 3,
+      "seconds": 38.39,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 2980,
+     "sha256": "0b2a69451e42b05b8ff0c99d441744a914f8ca163f6135ef270695530692f906"
+    },
+    {
+     "id": "energy/uci-peak-36-loose",
+     "file": "data/instances/energy/uci-peak-36-loose.json",
+     "title": "36 real electricity clients (UCI ElectricityLoadDiagrams20112014), each at its peak hourly demand on 2014-06-13, three phases; loose: tolerance 104594 W (10% of mean phase load)",
+     "template": "balancedWithin",
+     "group": "uci-peak-36",
+     "rung": "loose",
+     "n_trits": 36,
+     "tol": {
+      "label": "tol W",
+      "value": 104594
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 13.63,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 3435,
+     "sha256": "734614857d35382b15799706f9c315cee549bd7de5e9ccc56e7e058569aa24a0"
+    },
+    {
+     "id": "energy/uci-peak-36-medium",
+     "file": "data/instances/energy/uci-peak-36-medium.json",
+     "title": "36 real electricity clients (UCI ElectricityLoadDiagrams20112014), each at its peak hourly demand on 2014-06-13, three phases; medium: tolerance 20919 W (2% of mean phase load)",
+     "template": "balancedWithin",
+     "group": "uci-peak-36",
+     "rung": "medium",
+     "n_trits": 36,
+     "tol": {
+      "label": "tol W",
+      "value": 20919
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 13.63,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 3433,
+     "sha256": "710d0d271f4d0266544a54850bf62be211a8d6df1631e1d82d116908e9d4926d"
+    },
+    {
+     "id": "energy/uci-peak-36-opt",
+     "file": "data/instances/energy/uci-peak-36-opt.json",
+     "title": "36 real electricity clients (UCI ElectricityLoadDiagrams20112014), each at its peak hourly demand on 2014-06-13, three phases; opt: tolerance 0 W (the proven optimum)",
+     "template": "balancedWithin",
+     "group": "uci-peak-36",
+     "rung": "opt",
+     "n_trits": 36,
+     "tol": {
+      "label": "tol W",
+      "value": 0
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 13.63,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 3406,
+     "sha256": "a398929559ef8fc259c0e03721e43978f71310d0a26faaf990f0db03decdad7b"
+    },
+    {
+     "id": "energy/uci-peak-48-loose",
+     "file": "data/instances/energy/uci-peak-48-loose.json",
+     "title": "48 real electricity clients (UCI ElectricityLoadDiagrams20112014), each at its peak hourly demand on 2014-06-13, three phases; loose: tolerance 154506 W (10% of mean phase load)",
+     "template": "balancedWithin",
+     "group": "uci-peak-48",
+     "rung": "loose",
+     "n_trits": 48,
+     "tol": {
+      "label": "tol W",
+      "value": 154506
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 13.72,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 3861,
+     "sha256": "7bc80a757df90e4c22f8933f0e7e73fc7bf737b6b58519a31f12bae342ad5baa"
+    },
+    {
+     "id": "energy/uci-peak-48-medium",
+     "file": "data/instances/energy/uci-peak-48-medium.json",
+     "title": "48 real electricity clients (UCI ElectricityLoadDiagrams20112014), each at its peak hourly demand on 2014-06-13, three phases; medium: tolerance 30902 W (2% of mean phase load)",
+     "template": "balancedWithin",
+     "group": "uci-peak-48",
+     "rung": "medium",
+     "n_trits": 48,
+     "tol": {
+      "label": "tol W",
+      "value": 30902
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 13.72,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 3859,
+     "sha256": "5ecd5a236c2b310a5307cf7aec728581bf9468bb1116657e3310a1269b1af0f9"
+    },
+    {
+     "id": "energy/uci-peak-48-opt",
+     "file": "data/instances/energy/uci-peak-48-opt.json",
+     "title": "48 real electricity clients (UCI ElectricityLoadDiagrams20112014), each at its peak hourly demand on 2014-06-13, three phases; opt: tolerance 0 W (the proven optimum)",
+     "template": "balancedWithin",
+     "group": "uci-peak-48",
+     "rung": "opt",
+     "n_trits": 48,
+     "tol": {
+      "label": "tol W",
+      "value": 0
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 13.72,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 3832,
+     "sha256": "3b7a941732e0c798d6879f588d119d8b464a32baef69bbe905052c169b7b2988"
+    }
+   ],
+   "skipped": []
+  },
+  {
+   "domain": "finance",
+   "dataset": "qtl-finance",
+   "pretty_name": "QTL Finance: market-neutral long/flat/short books from real S&P 500 prices",
+   "license": [
+    "cc-by-sa-4.0"
+   ],
+   "source_datasets": [
+    "plotly/datasets all_stocks_5yr.csv (daily OHLCV of S&P 500 stocks, 2013-02-08 to 2018-02-07)",
+    "datasets/s-and-p-500-companies constituents.csv (GICS sector and SEC CIK, derived from Wikipedia)"
+   ],
+   "fixture": false,
+   "stats": "data/stats/finance.json",
+   "instances": [
+    {
+     "id": "finance/sp500-n16-db-k12-tol0",
+     "file": "data/instances/finance/sp500-n16-db-k12-tol0.json",
+     "title": "16 liquid S&P 500 stocks, dollar + beta neutral, at least 12 open, net beta within +-0.00",
+     "template": "hedgedWithin",
+     "group": "sp500-n16-db-k12",
+     "rung": "tol0",
+     "n_trits": 16,
+     "tol": {
+      "label": "k≥12 · beta tol",
+      "value": 0
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "exhaustive",
+      "lower_bound": 0,
+      "seconds": 1.38104,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 5635,
+     "sha256": "24c0e35e842e1c96d99746371bf287f1485ccbdd63beca0fdd0a554e86964bbe"
+    },
+    {
+     "id": "finance/sp500-n16-db-k12-tol25",
+     "file": "data/instances/finance/sp500-n16-db-k12-tol25.json",
+     "title": "16 liquid S&P 500 stocks, dollar + beta neutral, at least 12 open, net beta within +-0.25",
+     "template": "hedgedWithin",
+     "group": "sp500-n16-db-k12",
+     "rung": "tol25",
+     "n_trits": 16,
+     "tol": {
+      "label": "k≥12 · beta tol",
+      "value": 25
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "exhaustive",
+      "lower_bound": 0,
+      "seconds": 1.38104,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 5639,
+     "sha256": "6f3519cdc15dafcfed6e75604147dc895b1a3268d7a049c6fdfddc9ae3ce90d1"
+    },
+    {
+     "id": "finance/sp500-n16-db-k12-tol5",
+     "file": "data/instances/finance/sp500-n16-db-k12-tol5.json",
+     "title": "16 liquid S&P 500 stocks, dollar + beta neutral, at least 12 open, net beta within +-0.05",
+     "template": "hedgedWithin",
+     "group": "sp500-n16-db-k12",
+     "rung": "tol5",
+     "n_trits": 16,
+     "tol": {
+      "label": "k≥12 · beta tol",
+      "value": 5
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "exhaustive",
+      "lower_bound": 0,
+      "seconds": 1.38104,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 5636,
+     "sha256": "3ca535f6482c00238cd4ff003450a6262888a4082f81d20e3018fa1207cc32d4"
+    },
+    {
+     "id": "finance/sp500-n16-db-k16-tol0",
+     "file": "data/instances/finance/sp500-n16-db-k16-tol0.json",
+     "title": "16 liquid S&P 500 stocks, dollar + beta neutral, at least 16 open, net beta within +-0.00",
+     "template": "hedgedWithin",
+     "group": "sp500-n16-db-k16",
+     "rung": "tol0",
+     "n_trits": 16,
+     "tol": {
+      "label": "k≥16 · beta tol",
+      "value": 0
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "exhaustive",
+      "lower_bound": 0,
+      "seconds": 1.38104,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 5712,
+     "sha256": "3f9ac17f0edbdbb82837eae812083fd11ba7e1d1f9b3b58baec038664f4206af"
+    },
+    {
+     "id": "finance/sp500-n16-db-k16-tol25",
+     "file": "data/instances/finance/sp500-n16-db-k16-tol25.json",
+     "title": "16 liquid S&P 500 stocks, dollar + beta neutral, at least 16 open, net beta within +-0.25",
+     "template": "hedgedWithin",
+     "group": "sp500-n16-db-k16",
+     "rung": "tol25",
+     "n_trits": 16,
+     "tol": {
+      "label": "k≥16 · beta tol",
+      "value": 25
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "exhaustive",
+      "lower_bound": 0,
+      "seconds": 1.38104,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 5716,
+     "sha256": "688bf1a6330eeec692db2050ece9697f250676d4804a6edfa80435115685f500"
+    },
+    {
+     "id": "finance/sp500-n16-db-k16-tol5",
+     "file": "data/instances/finance/sp500-n16-db-k16-tol5.json",
+     "title": "16 liquid S&P 500 stocks, dollar + beta neutral, at least 16 open, net beta within +-0.05",
+     "template": "hedgedWithin",
+     "group": "sp500-n16-db-k16",
+     "rung": "tol5",
+     "n_trits": 16,
+     "tol": {
+      "label": "k≥16 · beta tol",
+      "value": 5
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "exhaustive",
+      "lower_bound": 0,
+      "seconds": 1.38104,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 5713,
+     "sha256": "8e6804d49dbf776092c326db5a793f61fbef409bf581ecf84c8c46243cbb159f"
+    },
+    {
+     "id": "finance/sp500-n16-db-k8-tol0",
+     "file": "data/instances/finance/sp500-n16-db-k8-tol0.json",
+     "title": "16 liquid S&P 500 stocks, dollar + beta neutral, at least 8 open, net beta within +-0.00",
+     "template": "hedgedWithin",
+     "group": "sp500-n16-db-k8",
+     "rung": "tol0",
+     "n_trits": 16,
+     "tol": {
+      "label": "k≥8 · beta tol",
+      "value": 0
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "exhaustive",
+      "lower_bound": 0,
+      "seconds": 1.38104,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 5633,
+     "sha256": "6937e966ec9880026d87204894baa6193923b0bf3acb5a822b22c2139f3cfa38"
+    },
+    {
+     "id": "finance/sp500-n16-db-k8-tol25",
+     "file": "data/instances/finance/sp500-n16-db-k8-tol25.json",
+     "title": "16 liquid S&P 500 stocks, dollar + beta neutral, at least 8 open, net beta within +-0.25",
+     "template": "hedgedWithin",
+     "group": "sp500-n16-db-k8",
+     "rung": "tol25",
+     "n_trits": 16,
+     "tol": {
+      "label": "k≥8 · beta tol",
+      "value": 25
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "exhaustive",
+      "lower_bound": 0,
+      "seconds": 1.38104,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 5636,
+     "sha256": "d3882c9903530dc6e9f46a7ae22b0d99f5ea39343d60e3c87cf2f36a32b02f28"
+    },
+    {
+     "id": "finance/sp500-n16-db-k8-tol5",
+     "file": "data/instances/finance/sp500-n16-db-k8-tol5.json",
+     "title": "16 liquid S&P 500 stocks, dollar + beta neutral, at least 8 open, net beta within +-0.05",
+     "template": "hedgedWithin",
+     "group": "sp500-n16-db-k8",
+     "rung": "tol5",
+     "n_trits": 16,
+     "tol": {
+      "label": "k≥8 · beta tol",
+      "value": 5
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "exhaustive",
+      "lower_bound": 0,
+      "seconds": 1.38104,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 5634,
+     "sha256": "35335bb4d308a8836815ac7e87f4a0fcc50541b8a0b68192f529b6b0af271add"
+    },
+    {
+     "id": "finance/sp500-n16-dbs-k10-tol0",
+     "file": "data/instances/finance/sp500-n16-dbs-k10-tol0.json",
+     "title": "16 liquid S&P 500 stocks, dollar + beta + sector neutral, at least 10 open, net beta within +-0.00",
+     "template": "hedgedWithin",
+     "group": "sp500-n16-dbs-k10",
+     "rung": "tol0",
+     "n_trits": 16,
+     "tol": {
+      "label": "k≥10 · beta tol",
+      "value": 0
+     },
+     "reference": {
+      "value": 1,
+      "feasible": false,
+      "optimal": true,
+      "status": "INFEASIBLE",
+      "method": "exhaustive",
+      "lower_bound": 1,
+      "seconds": 1.38104,
+      "has_witness": false,
+      "witness_checks": null
+     },
+     "fixture": false,
+     "bytes": 6845,
+     "sha256": "0374040f1a5be45c1b7f55ae6d48bfc6d3800c8be138b74b1cff5e9d4c2d59a7"
+    },
+    {
+     "id": "finance/sp500-n16-dbs-k10-tol1",
+     "file": "data/instances/finance/sp500-n16-dbs-k10-tol1.json",
+     "title": "16 liquid S&P 500 stocks, dollar + beta + sector neutral, at least 10 open, net beta within +-0.01",
+     "template": "hedgedWithin",
+     "group": "sp500-n16-dbs-k10",
+     "rung": "tol1",
+     "n_trits": 16,
+     "tol": {
+      "label": "k≥10 · beta tol",
+      "value": 1
+     },
+     "reference": {
+      "value": 1,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "exhaustive",
+      "lower_bound": 1,
+      "seconds": 1.38104,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 6850,
+     "sha256": "2dbc1979b4f64306a65bc0b98a6a7b8c9b75962e4bafbe3468703b8c2b59de50"
+    },
+    {
+     "id": "finance/sp500-n16-dbs-k10-tol26",
+     "file": "data/instances/finance/sp500-n16-dbs-k10-tol26.json",
+     "title": "16 liquid S&P 500 stocks, dollar + beta + sector neutral, at least 10 open, net beta within +-0.26",
+     "template": "hedgedWithin",
+     "group": "sp500-n16-dbs-k10",
+     "rung": "tol26",
+     "n_trits": 16,
+     "tol": {
+      "label": "k≥10 · beta tol",
+      "value": 26
+     },
+     "reference": {
+      "value": 1,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "exhaustive",
+      "lower_bound": 1,
+      "seconds": 1.38104,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 6854,
+     "sha256": "1dd4a3d8f32a8259191e09e6bc464b2320733a6745af688c6fc1e2e54416a936"
+    },
+    {
+     "id": "finance/sp500-n16-dbs-k10-tol6",
+     "file": "data/instances/finance/sp500-n16-dbs-k10-tol6.json",
+     "title": "16 liquid S&P 500 stocks, dollar + beta + sector neutral, at least 10 open, net beta within +-0.06",
+     "template": "hedgedWithin",
+     "group": "sp500-n16-dbs-k10",
+     "rung": "tol6",
+     "n_trits": 16,
+     "tol": {
+      "label": "k≥10 · beta tol",
+      "value": 6
+     },
+     "reference": {
+      "value": 1,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "exhaustive",
+      "lower_bound": 1,
+      "seconds": 1.38104,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 6851,
+     "sha256": "38d78706ae279ad5e505a5f8335cc0cbbfbdab4d30b557ffdac18f7c87bbb6f4"
+    },
+    {
+     "id": "finance/sp500-n16-dbs-k12-tol25",
+     "file": "data/instances/finance/sp500-n16-dbs-k12-tol25.json",
+     "title": "16 liquid S&P 500 stocks, dollar + beta + sector neutral, at least 12 open, net beta within +-0.25",
+     "template": "hedgedWithin",
+     "group": "sp500-n16-dbs-k12",
+     "rung": "tol25",
+     "n_trits": 16,
+     "tol": {
+      "label": "k≥12 · beta tol",
+      "value": 25
+     },
+     "reference": {
+      "value": null,
+      "feasible": false,
+      "optimal": false,
+      "status": "INFEASIBLE",
+      "method": "exhaustive",
+      "lower_bound": null,
+      "seconds": 1.38104,
+      "has_witness": false,
+      "witness_checks": null
+     },
+     "fixture": false,
+     "bytes": 7197,
+     "sha256": "30015823b538717fa8cecd1f3c44f73f87858160dc9e8fe44251e309c712cb71"
+    },
+    {
+     "id": "finance/sp500-n16-dbs-k8-tol0",
+     "file": "data/instances/finance/sp500-n16-dbs-k8-tol0.json",
+     "title": "16 liquid S&P 500 stocks, dollar + beta + sector neutral, at least 8 open, net beta within +-0.00",
+     "template": "hedgedWithin",
+     "group": "sp500-n16-dbs-k8",
+     "rung": "tol0",
+     "n_trits": 16,
+     "tol": {
+      "label": "k≥8 · beta tol",
+      "value": 0
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "exhaustive",
+      "lower_bound": 0,
+      "seconds": 1.38104,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 6958,
+     "sha256": "f04c5525c9d2b93c8144a2c99bf99368abc065686d1568ef455a1a34e1e13a56"
+    },
+    {
+     "id": "finance/sp500-n16-dbs-k8-tol25",
+     "file": "data/instances/finance/sp500-n16-dbs-k8-tol25.json",
+     "title": "16 liquid S&P 500 stocks, dollar + beta + sector neutral, at least 8 open, net beta within +-0.25",
+     "template": "hedgedWithin",
+     "group": "sp500-n16-dbs-k8",
+     "rung": "tol25",
+     "n_trits": 16,
+     "tol": {
+      "label": "k≥8 · beta tol",
+      "value": 25
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "exhaustive",
+      "lower_bound": 0,
+      "seconds": 1.38104,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 6962,
+     "sha256": "3ef5672be34e37ae23889c1711ac4d4c2b0e231c91bcc90dfa9dd21591698e0b"
+    },
+    {
+     "id": "finance/sp500-n16-dbs-k8-tol5",
+     "file": "data/instances/finance/sp500-n16-dbs-k8-tol5.json",
+     "title": "16 liquid S&P 500 stocks, dollar + beta + sector neutral, at least 8 open, net beta within +-0.05",
+     "template": "hedgedWithin",
+     "group": "sp500-n16-dbs-k8",
+     "rung": "tol5",
+     "n_trits": 16,
+     "tol": {
+      "label": "k≥8 · beta tol",
+      "value": 5
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "exhaustive",
+      "lower_bound": 0,
+      "seconds": 1.38104,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 6959,
+     "sha256": "2f9b5e63799dfa58239a1c347073af121b47bfe16a6960604b15d420358421e5"
+    },
+    {
+     "id": "finance/sp500-n24-db-k12-tol0",
+     "file": "data/instances/finance/sp500-n24-db-k12-tol0.json",
+     "title": "24 liquid S&P 500 stocks, dollar + beta neutral, at least 12 open, net beta within +-0.00",
+     "template": "hedgedWithin",
+     "group": "sp500-n24-db-k12",
+     "rung": "tol0",
+     "n_trits": 24,
+     "tol": {
+      "label": "k≥12 · beta tol",
+      "value": 0
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.221633,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 7300,
+     "sha256": "cf42113735844821ca25df2ba09ad738ded56f280c45b8491007c397768f6214"
+    },
+    {
+     "id": "finance/sp500-n24-db-k12-tol25",
+     "file": "data/instances/finance/sp500-n24-db-k12-tol25.json",
+     "title": "24 liquid S&P 500 stocks, dollar + beta neutral, at least 12 open, net beta within +-0.25",
+     "template": "hedgedWithin",
+     "group": "sp500-n24-db-k12",
+     "rung": "tol25",
+     "n_trits": 24,
+     "tol": {
+      "label": "k≥12 · beta tol",
+      "value": 25
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.221633,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 7302,
+     "sha256": "7e4f2c54697b854072e87827f359391d7114514c2bec9fd56c9aafaf7336d771"
+    },
+    {
+     "id": "finance/sp500-n24-db-k12-tol5",
+     "file": "data/instances/finance/sp500-n24-db-k12-tol5.json",
+     "title": "24 liquid S&P 500 stocks, dollar + beta neutral, at least 12 open, net beta within +-0.05",
+     "template": "hedgedWithin",
+     "group": "sp500-n24-db-k12",
+     "rung": "tol5",
+     "n_trits": 24,
+     "tol": {
+      "label": "k≥12 · beta tol",
+      "value": 5
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.221633,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 7300,
+     "sha256": "265f02b4ffb4e49b18eda260504381240154092c14d004954f19506a4908298c"
+    },
+    {
+     "id": "finance/sp500-n24-db-k18-tol0",
+     "file": "data/instances/finance/sp500-n24-db-k18-tol0.json",
+     "title": "24 liquid S&P 500 stocks, dollar + beta neutral, at least 18 open, net beta within +-0.00",
+     "template": "hedgedWithin",
+     "group": "sp500-n24-db-k18",
+     "rung": "tol0",
+     "n_trits": 24,
+     "tol": {
+      "label": "k≥18 · beta tol",
+      "value": 0
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.214047,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 7300,
+     "sha256": "2104b1e53e7b77520121d97edd4e2add3dffd5dedb71ff8b08794742326b7712"
+    },
+    {
+     "id": "finance/sp500-n24-db-k18-tol25",
+     "file": "data/instances/finance/sp500-n24-db-k18-tol25.json",
+     "title": "24 liquid S&P 500 stocks, dollar + beta neutral, at least 18 open, net beta within +-0.25",
+     "template": "hedgedWithin",
+     "group": "sp500-n24-db-k18",
+     "rung": "tol25",
+     "n_trits": 24,
+     "tol": {
+      "label": "k≥18 · beta tol",
+      "value": 25
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.214047,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 7302,
+     "sha256": "ccbb697dc14a87a1be17cd3294b27f349c68e2370176a35106fb4ad5c07199db"
+    },
+    {
+     "id": "finance/sp500-n24-db-k18-tol5",
+     "file": "data/instances/finance/sp500-n24-db-k18-tol5.json",
+     "title": "24 liquid S&P 500 stocks, dollar + beta neutral, at least 18 open, net beta within +-0.05",
+     "template": "hedgedWithin",
+     "group": "sp500-n24-db-k18",
+     "rung": "tol5",
+     "n_trits": 24,
+     "tol": {
+      "label": "k≥18 · beta tol",
+      "value": 5
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.214047,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 7300,
+     "sha256": "23cd7367e92c63aa3c2c6ac0001d7e85243668c1a9f0ef2366f4f962245aea71"
+    },
+    {
+     "id": "finance/sp500-n24-db-k24-tol0",
+     "file": "data/instances/finance/sp500-n24-db-k24-tol0.json",
+     "title": "24 liquid S&P 500 stocks, dollar + beta neutral, at least 24 open, net beta within +-0.00",
+     "template": "hedgedWithin",
+     "group": "sp500-n24-db-k24",
+     "rung": "tol0",
+     "n_trits": 24,
+     "tol": {
+      "label": "k≥24 · beta tol",
+      "value": 0
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "meet-in-the-middle",
+      "lower_bound": 0,
+      "seconds": 0.001268,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 7520,
+     "sha256": "72a64d5187760c3ccfe2e4627f9dea82304c46da2d43ff74e1393701a59514e7"
+    },
+    {
+     "id": "finance/sp500-n24-db-k24-tol25",
+     "file": "data/instances/finance/sp500-n24-db-k24-tol25.json",
+     "title": "24 liquid S&P 500 stocks, dollar + beta neutral, at least 24 open, net beta within +-0.25",
+     "template": "hedgedWithin",
+     "group": "sp500-n24-db-k24",
+     "rung": "tol25",
+     "n_trits": 24,
+     "tol": {
+      "label": "k≥24 · beta tol",
+      "value": 25
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "meet-in-the-middle",
+      "lower_bound": 0,
+      "seconds": 0.001268,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 7522,
+     "sha256": "5a874cd9411a5f88c0d26a6843cd5c1bda6237b5f68f026bd7c17f2c7f9f3a91"
+    },
+    {
+     "id": "finance/sp500-n24-db-k24-tol5",
+     "file": "data/instances/finance/sp500-n24-db-k24-tol5.json",
+     "title": "24 liquid S&P 500 stocks, dollar + beta neutral, at least 24 open, net beta within +-0.05",
+     "template": "hedgedWithin",
+     "group": "sp500-n24-db-k24",
+     "rung": "tol5",
+     "n_trits": 24,
+     "tol": {
+      "label": "k≥24 · beta tol",
+      "value": 5
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "meet-in-the-middle",
+      "lower_bound": 0,
+      "seconds": 0.001268,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 7520,
+     "sha256": "1a9b9988569100d4bdcce7272f9b50c6587bd0d8a35dafed17cf42c3f9e0545a"
+    },
+    {
+     "id": "finance/sp500-n24-dbs-k12-tol0",
+     "file": "data/instances/finance/sp500-n24-dbs-k12-tol0.json",
+     "title": "24 liquid S&P 500 stocks, dollar + beta + sector neutral, at least 12 open, net beta within +-0.00",
+     "template": "hedgedWithin",
+     "group": "sp500-n24-dbs-k12",
+     "rung": "tol0",
+     "n_trits": 24,
+     "tol": {
+      "label": "k≥12 · beta tol",
+      "value": 0
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.168446,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 8822,
+     "sha256": "a12d281d0b12802039f9efaf38de8c58a95f3f233f87c84f79668d8c0b50c047"
+    },
+    {
+     "id": "finance/sp500-n24-dbs-k12-tol25",
+     "file": "data/instances/finance/sp500-n24-dbs-k12-tol25.json",
+     "title": "24 liquid S&P 500 stocks, dollar + beta + sector neutral, at least 12 open, net beta within +-0.25",
+     "template": "hedgedWithin",
+     "group": "sp500-n24-dbs-k12",
+     "rung": "tol25",
+     "n_trits": 24,
+     "tol": {
+      "label": "k≥12 · beta tol",
+      "value": 25
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.168446,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 8824,
+     "sha256": "be59c2543fb639ae8407a9f269d2e18999f2374742f1d016b68ee22e940d2a4f"
+    },
+    {
+     "id": "finance/sp500-n24-dbs-k12-tol5",
+     "file": "data/instances/finance/sp500-n24-dbs-k12-tol5.json",
+     "title": "24 liquid S&P 500 stocks, dollar + beta + sector neutral, at least 12 open, net beta within +-0.05",
+     "template": "hedgedWithin",
+     "group": "sp500-n24-dbs-k12",
+     "rung": "tol5",
+     "n_trits": 24,
+     "tol": {
+      "label": "k≥12 · beta tol",
+      "value": 5
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.168446,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 8822,
+     "sha256": "7b4618a8eed08b43637635dc42f10875d935819d6726dfa58bcc15299627d6a5"
+    },
+    {
+     "id": "finance/sp500-n24-dbs-k18-tol0",
+     "file": "data/instances/finance/sp500-n24-dbs-k18-tol0.json",
+     "title": "24 liquid S&P 500 stocks, dollar + beta + sector neutral, at least 18 open, net beta within +-0.00",
+     "template": "hedgedWithin",
+     "group": "sp500-n24-dbs-k18",
+     "rung": "tol0",
+     "n_trits": 24,
+     "tol": {
+      "label": "k≥18 · beta tol",
+      "value": 0
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.169939,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 8822,
+     "sha256": "47a9e1138bf0e6947dde9f2afdfd9db1030b623bbda52a901005bce76368d451"
+    },
+    {
+     "id": "finance/sp500-n24-dbs-k18-tol25",
+     "file": "data/instances/finance/sp500-n24-dbs-k18-tol25.json",
+     "title": "24 liquid S&P 500 stocks, dollar + beta + sector neutral, at least 18 open, net beta within +-0.25",
+     "template": "hedgedWithin",
+     "group": "sp500-n24-dbs-k18",
+     "rung": "tol25",
+     "n_trits": 24,
+     "tol": {
+      "label": "k≥18 · beta tol",
+      "value": 25
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.169939,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 8824,
+     "sha256": "c50597b1dc9c8bf45e380cf760ab7168c244eef157b108cb07ba173ffca24dda"
+    },
+    {
+     "id": "finance/sp500-n24-dbs-k18-tol5",
+     "file": "data/instances/finance/sp500-n24-dbs-k18-tol5.json",
+     "title": "24 liquid S&P 500 stocks, dollar + beta + sector neutral, at least 18 open, net beta within +-0.05",
+     "template": "hedgedWithin",
+     "group": "sp500-n24-dbs-k18",
+     "rung": "tol5",
+     "n_trits": 24,
+     "tol": {
+      "label": "k≥18 · beta tol",
+      "value": 5
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.169939,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 8822,
+     "sha256": "7263282a66cc3ee880918fecd0a13c6923f6c39229abbc920647f3bc11b27899"
+    },
+    {
+     "id": "finance/sp500-n24-dbs-k19-tol25",
+     "file": "data/instances/finance/sp500-n24-dbs-k19-tol25.json",
+     "title": "24 liquid S&P 500 stocks, dollar + beta + sector neutral, at least 19 open, net beta within +-0.25",
+     "template": "hedgedWithin",
+     "group": "sp500-n24-dbs-k19",
+     "rung": "tol25",
+     "n_trits": 24,
+     "tol": {
+      "label": "k≥19 · beta tol",
+      "value": 25
+     },
+     "reference": {
+      "value": null,
+      "feasible": false,
+      "optimal": false,
+      "status": "INFEASIBLE",
+      "method": "cp-sat",
+      "lower_bound": null,
+      "seconds": 0.031961,
+      "has_witness": false,
+      "witness_checks": null
+     },
+     "fixture": false,
+     "bytes": 9043,
+     "sha256": "7a1d7ce593573e12e2eea6edee465fe47a96ba31889e0997d5ecd2a05ed292a8"
+    },
+    {
+     "id": "finance/sp500-n32-db-k16-tol0",
+     "file": "data/instances/finance/sp500-n32-db-k16-tol0.json",
+     "title": "32 liquid S&P 500 stocks, dollar + beta neutral, at least 16 open, net beta within +-0.00",
+     "template": "hedgedWithin",
+     "group": "sp500-n32-db-k16",
+     "rung": "tol0",
+     "n_trits": 32,
+     "tol": {
+      "label": "k≥16 · beta tol",
+      "value": 0
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.275755,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 9033,
+     "sha256": "be96c6f1c80e3878498f47f52223c62cf0139c08b0d191156c316bab06cecdbb"
+    },
+    {
+     "id": "finance/sp500-n32-db-k16-tol25",
+     "file": "data/instances/finance/sp500-n32-db-k16-tol25.json",
+     "title": "32 liquid S&P 500 stocks, dollar + beta neutral, at least 16 open, net beta within +-0.25",
+     "template": "hedgedWithin",
+     "group": "sp500-n32-db-k16",
+     "rung": "tol25",
+     "n_trits": 32,
+     "tol": {
+      "label": "k≥16 · beta tol",
+      "value": 25
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.275755,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 9035,
+     "sha256": "e41c8a7a6b85e283ea074cfa5bb98fdbbdc41eeca979e928b041d163348277eb"
+    },
+    {
+     "id": "finance/sp500-n32-db-k16-tol5",
+     "file": "data/instances/finance/sp500-n32-db-k16-tol5.json",
+     "title": "32 liquid S&P 500 stocks, dollar + beta neutral, at least 16 open, net beta within +-0.05",
+     "template": "hedgedWithin",
+     "group": "sp500-n32-db-k16",
+     "rung": "tol5",
+     "n_trits": 32,
+     "tol": {
+      "label": "k≥16 · beta tol",
+      "value": 5
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.275755,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 9033,
+     "sha256": "1d75379043d5f87dfb78c0851714d1765ea0de19d7b2209b471bce710be2f158"
+    },
+    {
+     "id": "finance/sp500-n32-db-k24-tol0",
+     "file": "data/instances/finance/sp500-n32-db-k24-tol0.json",
+     "title": "32 liquid S&P 500 stocks, dollar + beta neutral, at least 24 open, net beta within +-0.00",
+     "template": "hedgedWithin",
+     "group": "sp500-n32-db-k24",
+     "rung": "tol0",
+     "n_trits": 32,
+     "tol": {
+      "label": "k≥24 · beta tol",
+      "value": 0
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.296746,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 9033,
+     "sha256": "012eedda7279d079cc51c77d2f2aae3640494d1ec25a02775d73ee9508a48088"
+    },
+    {
+     "id": "finance/sp500-n32-db-k24-tol25",
+     "file": "data/instances/finance/sp500-n32-db-k24-tol25.json",
+     "title": "32 liquid S&P 500 stocks, dollar + beta neutral, at least 24 open, net beta within +-0.25",
+     "template": "hedgedWithin",
+     "group": "sp500-n32-db-k24",
+     "rung": "tol25",
+     "n_trits": 32,
+     "tol": {
+      "label": "k≥24 · beta tol",
+      "value": 25
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.296746,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 9035,
+     "sha256": "49bc5f44a2759d3e402e5a74cb3bf28e8c7d72f462187db54c8a2dcd2796b242"
+    },
+    {
+     "id": "finance/sp500-n32-db-k24-tol5",
+     "file": "data/instances/finance/sp500-n32-db-k24-tol5.json",
+     "title": "32 liquid S&P 500 stocks, dollar + beta neutral, at least 24 open, net beta within +-0.05",
+     "template": "hedgedWithin",
+     "group": "sp500-n32-db-k24",
+     "rung": "tol5",
+     "n_trits": 32,
+     "tol": {
+      "label": "k≥24 · beta tol",
+      "value": 5
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.296746,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 9033,
+     "sha256": "21ad31802117b8856910c1618471c569530bb34a724f2fb88d79f2432ade1a6e"
+    },
+    {
+     "id": "finance/sp500-n32-db-k32-tol0",
+     "file": "data/instances/finance/sp500-n32-db-k32-tol0.json",
+     "title": "32 liquid S&P 500 stocks, dollar + beta neutral, at least 32 open, net beta within +-0.00",
+     "template": "hedgedWithin",
+     "group": "sp500-n32-db-k32",
+     "rung": "tol0",
+     "n_trits": 32,
+     "tol": {
+      "label": "k≥32 · beta tol",
+      "value": 0
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "meet-in-the-middle",
+      "lower_bound": 0,
+      "seconds": 0.010968,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 9256,
+     "sha256": "fe4614e8eca0a0ef279482a3608eb2b22d8f2b04d79adfdc05a609b870db2b02"
+    },
+    {
+     "id": "finance/sp500-n32-db-k32-tol25",
+     "file": "data/instances/finance/sp500-n32-db-k32-tol25.json",
+     "title": "32 liquid S&P 500 stocks, dollar + beta neutral, at least 32 open, net beta within +-0.25",
+     "template": "hedgedWithin",
+     "group": "sp500-n32-db-k32",
+     "rung": "tol25",
+     "n_trits": 32,
+     "tol": {
+      "label": "k≥32 · beta tol",
+      "value": 25
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "meet-in-the-middle",
+      "lower_bound": 0,
+      "seconds": 0.010968,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 9258,
+     "sha256": "05fc21b9d15c2fef80b46a5914d6b13bb859d9abc712b146a4f9659e381955ad"
+    },
+    {
+     "id": "finance/sp500-n32-db-k32-tol5",
+     "file": "data/instances/finance/sp500-n32-db-k32-tol5.json",
+     "title": "32 liquid S&P 500 stocks, dollar + beta neutral, at least 32 open, net beta within +-0.05",
+     "template": "hedgedWithin",
+     "group": "sp500-n32-db-k32",
+     "rung": "tol5",
+     "n_trits": 32,
+     "tol": {
+      "label": "k≥32 · beta tol",
+      "value": 5
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "meet-in-the-middle",
+      "lower_bound": 0,
+      "seconds": 0.010968,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 9256,
+     "sha256": "aef13aa50d6286dacc847675ce0be8cfcc6af88bcb9479620ef76d6af06674e2"
+    },
+    {
+     "id": "finance/sp500-n32-dbs-k16-tol0",
+     "file": "data/instances/finance/sp500-n32-dbs-k16-tol0.json",
+     "title": "32 liquid S&P 500 stocks, dollar + beta + sector neutral, at least 16 open, net beta within +-0.00",
+     "template": "hedgedWithin",
+     "group": "sp500-n32-dbs-k16",
+     "rung": "tol0",
+     "n_trits": 32,
+     "tol": {
+      "label": "k≥16 · beta tol",
+      "value": 0
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.25936,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 10746,
+     "sha256": "efbf7a988f67df5f1506d2e7987a16ac21970d357049fc1c03ce2aae3437e470"
+    },
+    {
+     "id": "finance/sp500-n32-dbs-k16-tol25",
+     "file": "data/instances/finance/sp500-n32-dbs-k16-tol25.json",
+     "title": "32 liquid S&P 500 stocks, dollar + beta + sector neutral, at least 16 open, net beta within +-0.25",
+     "template": "hedgedWithin",
+     "group": "sp500-n32-dbs-k16",
+     "rung": "tol25",
+     "n_trits": 32,
+     "tol": {
+      "label": "k≥16 · beta tol",
+      "value": 25
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.25936,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 10748,
+     "sha256": "9658c1aeb0a65c247eb760d942bf8a3ac5e407fa9236affd177d715a45a9a021"
+    },
+    {
+     "id": "finance/sp500-n32-dbs-k16-tol5",
+     "file": "data/instances/finance/sp500-n32-dbs-k16-tol5.json",
+     "title": "32 liquid S&P 500 stocks, dollar + beta + sector neutral, at least 16 open, net beta within +-0.05",
+     "template": "hedgedWithin",
+     "group": "sp500-n32-dbs-k16",
+     "rung": "tol5",
+     "n_trits": 32,
+     "tol": {
+      "label": "k≥16 · beta tol",
+      "value": 5
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.25936,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 10746,
+     "sha256": "7db4b867326dfce1f2192ce3b48da6fa0cec17f176100966964a440a0ee6ca47"
+    },
+    {
+     "id": "finance/sp500-n32-dbs-k24-tol0",
+     "file": "data/instances/finance/sp500-n32-dbs-k24-tol0.json",
+     "title": "32 liquid S&P 500 stocks, dollar + beta + sector neutral, at least 24 open, net beta within +-0.00",
+     "template": "hedgedWithin",
+     "group": "sp500-n32-dbs-k24",
+     "rung": "tol0",
+     "n_trits": 32,
+     "tol": {
+      "label": "k≥24 · beta tol",
+      "value": 0
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.26117,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 10746,
+     "sha256": "57deb7db95214ea37cf23da0d44731c74787044b60bc990f7dbbeca618fa9bdf"
+    },
+    {
+     "id": "finance/sp500-n32-dbs-k24-tol25",
+     "file": "data/instances/finance/sp500-n32-dbs-k24-tol25.json",
+     "title": "32 liquid S&P 500 stocks, dollar + beta + sector neutral, at least 24 open, net beta within +-0.25",
+     "template": "hedgedWithin",
+     "group": "sp500-n32-dbs-k24",
+     "rung": "tol25",
+     "n_trits": 32,
+     "tol": {
+      "label": "k≥24 · beta tol",
+      "value": 25
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.26117,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 10748,
+     "sha256": "3c50b1e0ffa2b48aa178b7937dcc0cdefaf619cb24cc900524472f44baadfa3b"
+    },
+    {
+     "id": "finance/sp500-n32-dbs-k24-tol5",
+     "file": "data/instances/finance/sp500-n32-dbs-k24-tol5.json",
+     "title": "32 liquid S&P 500 stocks, dollar + beta + sector neutral, at least 24 open, net beta within +-0.05",
+     "template": "hedgedWithin",
+     "group": "sp500-n32-dbs-k24",
+     "rung": "tol5",
+     "n_trits": 32,
+     "tol": {
+      "label": "k≥24 · beta tol",
+      "value": 5
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.26117,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 10746,
+     "sha256": "505ab6af9a42447db399927cda65b5141f58b687fa8517e4094e877b13042171"
+    },
+    {
+     "id": "finance/sp500-n32-dbs-k29-tol25",
+     "file": "data/instances/finance/sp500-n32-dbs-k29-tol25.json",
+     "title": "32 liquid S&P 500 stocks, dollar + beta + sector neutral, at least 29 open, net beta within +-0.25",
+     "template": "hedgedWithin",
+     "group": "sp500-n32-dbs-k29",
+     "rung": "tol25",
+     "n_trits": 32,
+     "tol": {
+      "label": "k≥29 · beta tol",
+      "value": 25
+     },
+     "reference": {
+      "value": null,
+      "feasible": false,
+      "optimal": false,
+      "status": "INFEASIBLE",
+      "method": "cp-sat",
+      "lower_bound": null,
+      "seconds": 0.019437,
+      "has_witness": false,
+      "witness_checks": null
+     },
+     "fixture": false,
+     "bytes": 10939,
+     "sha256": "6a8bfd6027f79ac8bcd00ff42ed2128dfa13074ea4a0a70a0c3e06bcc1487287"
+    },
+    {
+     "id": "finance/sp500-n48-db-k24-tol0",
+     "file": "data/instances/finance/sp500-n48-db-k24-tol0.json",
+     "title": "48 liquid S&P 500 stocks, dollar + beta neutral, at least 24 open, net beta within +-0.00",
+     "template": "hedgedWithin",
+     "group": "sp500-n48-db-k24",
+     "rung": "tol0",
+     "n_trits": 48,
+     "tol": {
+      "label": "k≥24 · beta tol",
+      "value": 0
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.429745,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 12500,
+     "sha256": "10a20295cbfc74e0aa32f8393f5681767aefff04c93fc589a3801cb092f99623"
+    },
+    {
+     "id": "finance/sp500-n48-db-k24-tol25",
+     "file": "data/instances/finance/sp500-n48-db-k24-tol25.json",
+     "title": "48 liquid S&P 500 stocks, dollar + beta neutral, at least 24 open, net beta within +-0.25",
+     "template": "hedgedWithin",
+     "group": "sp500-n48-db-k24",
+     "rung": "tol25",
+     "n_trits": 48,
+     "tol": {
+      "label": "k≥24 · beta tol",
+      "value": 25
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.429745,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 12502,
+     "sha256": "bfe4116ed95fcb4bef588b1486f5812ba611584bcbff1b5b0992b16c9c503b70"
+    },
+    {
+     "id": "finance/sp500-n48-db-k24-tol5",
+     "file": "data/instances/finance/sp500-n48-db-k24-tol5.json",
+     "title": "48 liquid S&P 500 stocks, dollar + beta neutral, at least 24 open, net beta within +-0.05",
+     "template": "hedgedWithin",
+     "group": "sp500-n48-db-k24",
+     "rung": "tol5",
+     "n_trits": 48,
+     "tol": {
+      "label": "k≥24 · beta tol",
+      "value": 5
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.429745,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 12500,
+     "sha256": "4b901537c210a9ca855d1585b0e3348d2d7a84cbd9c58a11d42950193a444150"
+    },
+    {
+     "id": "finance/sp500-n48-db-k36-tol0",
+     "file": "data/instances/finance/sp500-n48-db-k36-tol0.json",
+     "title": "48 liquid S&P 500 stocks, dollar + beta neutral, at least 36 open, net beta within +-0.00",
+     "template": "hedgedWithin",
+     "group": "sp500-n48-db-k36",
+     "rung": "tol0",
+     "n_trits": 48,
+     "tol": {
+      "label": "k≥36 · beta tol",
+      "value": 0
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.43958,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 12499,
+     "sha256": "ee21e4976bd4fa7e7722d6a93750360a92853367f8a116b8f0b9775577353d96"
+    },
+    {
+     "id": "finance/sp500-n48-db-k36-tol25",
+     "file": "data/instances/finance/sp500-n48-db-k36-tol25.json",
+     "title": "48 liquid S&P 500 stocks, dollar + beta neutral, at least 36 open, net beta within +-0.25",
+     "template": "hedgedWithin",
+     "group": "sp500-n48-db-k36",
+     "rung": "tol25",
+     "n_trits": 48,
+     "tol": {
+      "label": "k≥36 · beta tol",
+      "value": 25
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.43958,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 12501,
+     "sha256": "a4a5e1a216da805d8c8910071f9fd177bc1dc78416db12445a7a5fe58b6eac3d"
+    },
+    {
+     "id": "finance/sp500-n48-db-k36-tol5",
+     "file": "data/instances/finance/sp500-n48-db-k36-tol5.json",
+     "title": "48 liquid S&P 500 stocks, dollar + beta neutral, at least 36 open, net beta within +-0.05",
+     "template": "hedgedWithin",
+     "group": "sp500-n48-db-k36",
+     "rung": "tol5",
+     "n_trits": 48,
+     "tol": {
+      "label": "k≥36 · beta tol",
+      "value": 5
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.43958,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 12499,
+     "sha256": "49b8e3bad8fe63788e355c720e7af88afdbdc4aa1ef091c12cb32103ba60c157"
+    },
+    {
+     "id": "finance/sp500-n48-db-k48-tol0",
+     "file": "data/instances/finance/sp500-n48-db-k48-tol0.json",
+     "title": "48 liquid S&P 500 stocks, dollar + beta neutral, at least 48 open, net beta within +-0.00",
+     "template": "hedgedWithin",
+     "group": "sp500-n48-db-k48",
+     "rung": "tol0",
+     "n_trits": 48,
+     "tol": {
+      "label": "k≥48 · beta tol",
+      "value": 0
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "meet-in-the-middle",
+      "lower_bound": 0,
+      "seconds": 4.943861,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 12732,
+     "sha256": "6115bc1169a670c6d2e9022a7f83342314e2c837ae4cc4e18cd09cb2fe84ac60"
+    },
+    {
+     "id": "finance/sp500-n48-db-k48-tol25",
+     "file": "data/instances/finance/sp500-n48-db-k48-tol25.json",
+     "title": "48 liquid S&P 500 stocks, dollar + beta neutral, at least 48 open, net beta within +-0.25",
+     "template": "hedgedWithin",
+     "group": "sp500-n48-db-k48",
+     "rung": "tol25",
+     "n_trits": 48,
+     "tol": {
+      "label": "k≥48 · beta tol",
+      "value": 25
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "meet-in-the-middle",
+      "lower_bound": 0,
+      "seconds": 4.943861,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 12734,
+     "sha256": "2a8e90c80d69dec09509077424867da15fcc30a938871097bcc75d3cf2d92fab"
+    },
+    {
+     "id": "finance/sp500-n48-db-k48-tol5",
+     "file": "data/instances/finance/sp500-n48-db-k48-tol5.json",
+     "title": "48 liquid S&P 500 stocks, dollar + beta neutral, at least 48 open, net beta within +-0.05",
+     "template": "hedgedWithin",
+     "group": "sp500-n48-db-k48",
+     "rung": "tol5",
+     "n_trits": 48,
+     "tol": {
+      "label": "k≥48 · beta tol",
+      "value": 5
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "meet-in-the-middle",
+      "lower_bound": 0,
+      "seconds": 4.943861,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 12732,
+     "sha256": "35599086815bf0749403fdbefad0e232532f9e2d06760a62483463b1a85b65e6"
+    },
+    {
+     "id": "finance/sp500-n48-dbs-k24-tol0",
+     "file": "data/instances/finance/sp500-n48-dbs-k24-tol0.json",
+     "title": "48 liquid S&P 500 stocks, dollar + beta + sector neutral, at least 24 open, net beta within +-0.00",
+     "template": "hedgedWithin",
+     "group": "sp500-n48-dbs-k24",
+     "rung": "tol0",
+     "n_trits": 48,
+     "tol": {
+      "label": "k≥24 · beta tol",
+      "value": 0
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.588001,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 14594,
+     "sha256": "e5e1498e699febeade9957391bf8fa441f4442028031018ce1d3d6990e82eaaf"
+    },
+    {
+     "id": "finance/sp500-n48-dbs-k24-tol25",
+     "file": "data/instances/finance/sp500-n48-dbs-k24-tol25.json",
+     "title": "48 liquid S&P 500 stocks, dollar + beta + sector neutral, at least 24 open, net beta within +-0.25",
+     "template": "hedgedWithin",
+     "group": "sp500-n48-dbs-k24",
+     "rung": "tol25",
+     "n_trits": 48,
+     "tol": {
+      "label": "k≥24 · beta tol",
+      "value": 25
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.588001,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 14596,
+     "sha256": "c7a2ac69016455b76ad77bcf14438142a97ca6ef0eb749b4a7f4fe75c9e17f9e"
+    },
+    {
+     "id": "finance/sp500-n48-dbs-k24-tol5",
+     "file": "data/instances/finance/sp500-n48-dbs-k24-tol5.json",
+     "title": "48 liquid S&P 500 stocks, dollar + beta + sector neutral, at least 24 open, net beta within +-0.05",
+     "template": "hedgedWithin",
+     "group": "sp500-n48-dbs-k24",
+     "rung": "tol5",
+     "n_trits": 48,
+     "tol": {
+      "label": "k≥24 · beta tol",
+      "value": 5
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.588001,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 14594,
+     "sha256": "471df7af0295c333646b40d5fe629ded558ce2255adfb0b78bc7513541982032"
+    },
+    {
+     "id": "finance/sp500-n48-dbs-k36-tol0",
+     "file": "data/instances/finance/sp500-n48-dbs-k36-tol0.json",
+     "title": "48 liquid S&P 500 stocks, dollar + beta + sector neutral, at least 36 open, net beta within +-0.00",
+     "template": "hedgedWithin",
+     "group": "sp500-n48-dbs-k36",
+     "rung": "tol0",
+     "n_trits": 48,
+     "tol": {
+      "label": "k≥36 · beta tol",
+      "value": 0
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.605211,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 14594,
+     "sha256": "b5485437b948768cddc492a760574e019d780f47c3cebb3d295119c4f64bc138"
+    },
+    {
+     "id": "finance/sp500-n48-dbs-k36-tol25",
+     "file": "data/instances/finance/sp500-n48-dbs-k36-tol25.json",
+     "title": "48 liquid S&P 500 stocks, dollar + beta + sector neutral, at least 36 open, net beta within +-0.25",
+     "template": "hedgedWithin",
+     "group": "sp500-n48-dbs-k36",
+     "rung": "tol25",
+     "n_trits": 48,
+     "tol": {
+      "label": "k≥36 · beta tol",
+      "value": 25
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.605211,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 14596,
+     "sha256": "64d088b9ba203638e8982c2b1676eeed0dded06faaeb2deb3634c3a7e49c8fc3"
+    },
+    {
+     "id": "finance/sp500-n48-dbs-k36-tol5",
+     "file": "data/instances/finance/sp500-n48-dbs-k36-tol5.json",
+     "title": "48 liquid S&P 500 stocks, dollar + beta + sector neutral, at least 36 open, net beta within +-0.05",
+     "template": "hedgedWithin",
+     "group": "sp500-n48-dbs-k36",
+     "rung": "tol5",
+     "n_trits": 48,
+     "tol": {
+      "label": "k≥36 · beta tol",
+      "value": 5
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.605211,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 14594,
+     "sha256": "2fd41f6443eff94b56aa340ad2ca5e956e11fdfc2b00aa70a5b7cf9ccf19855b"
+    },
+    {
+     "id": "finance/sp500-n48-dbs-k43-tol25",
+     "file": "data/instances/finance/sp500-n48-dbs-k43-tol25.json",
+     "title": "48 liquid S&P 500 stocks, dollar + beta + sector neutral, at least 43 open, net beta within +-0.25",
+     "template": "hedgedWithin",
+     "group": "sp500-n48-dbs-k43",
+     "rung": "tol25",
+     "n_trits": 48,
+     "tol": {
+      "label": "k≥43 · beta tol",
+      "value": 25
+     },
+     "reference": {
+      "value": null,
+      "feasible": false,
+      "optimal": false,
+      "status": "INFEASIBLE",
+      "method": "cp-sat",
+      "lower_bound": null,
+      "seconds": 1.063309,
+      "has_witness": false,
+      "witness_checks": null
+     },
+     "fixture": false,
+     "bytes": 14734,
+     "sha256": "0421906ab3518d221de70396b5e797fdbca7cb01bfb616e7f46f05780b843065"
+    }
+   ],
+   "skipped": []
+  },
+  {
+   "domain": "math",
+   "dataset": "qtl-math",
+   "pretty_name": "QTL Math: linear-combination certificate instances from Mathlib's own tests",
+   "license": [
+    "apache-2.0"
+   ],
+   "source_datasets": [
+    "Mathlib4 (github.com/leanprover-community/mathlib4), commit 5780ca6d312a579165324de76d459a0a57651f4f: MathlibTest/Tactic/LinearCombination.lean, Mathlib/Tactic/LinearCombination.lean, MathlibTest/Tactic/Grind/Grobner.lean, MathlibTest/TacticTimeout.lean",
+    "Mathlib4 tag v4.23.0 (commit 37df177aaa770670452312393d4e84aaad56e7b6): MathlibTest/polyrith.lean (archived polyrith test with recorded outputs)"
+   ],
+   "fixture": false,
+   "stats": "data/stats/math.json",
+   "instances": [
+    {
+     "id": "math/lcdoc-l238-mathlib",
+     "file": "data/instances/math/lcdoc-l238-mathlib.json",
+     "title": "z * (x * w - y * z) = 0 from h₁, h₂ over ℤ (LinearCombination.lean:238); mathlib: 1 digit, 10 trits",
+     "template": "lincomb",
+     "group": "lcdoc-l238",
+     "rung": "mathlib",
+     "n_trits": 10,
+     "tol": {
+      "label": "digits",
+      "value": 1
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.0,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 3672,
+     "sha256": "7b728c95fbaf22857c9b472d6c845920282b437d5c374bf804a249d7adeddb09"
+    },
+    {
+     "id": "math/lcdoc-l245-mathlib",
+     "file": "data/instances/math/lcdoc-l245-mathlib.json",
+     "title": "a ^ 2 = b ^ 2 from h over R with [CommRing] (LinearCombination.lean:245); mathlib: 1 digit, 3 trits",
+     "template": "lincomb",
+     "group": "lcdoc-l245",
+     "rung": "mathlib",
+     "n_trits": 3,
+     "tol": {
+      "label": "digits",
+      "value": 1
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.0,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 3168,
+     "sha256": "c0599b4f6988e6dedf023d4593824df9d16589802ca48ebc990727f315b335ea"
+    },
+    {
+     "id": "math/lct-l021-mathlib",
+     "file": "data/instances/math/lct-l021-mathlib.json",
+     "title": "3 * x + 2 * y = 10 from h1 over ℤ (LinearCombination.lean:21); mathlib: 1 digit, 3 trits",
+     "template": "lincomb",
+     "group": "lct-l021",
+     "rung": "mathlib",
+     "n_trits": 3,
+     "tol": {
+      "label": "digits",
+      "value": 1
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.0,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 4626,
+     "sha256": "0c8515096f5b478249a6efce623fceff6363d4f33e22bb6e00283d01c62df629"
+    },
+    {
+     "id": "math/lct-l027-mathlib",
+     "file": "data/instances/math/lct-l027-mathlib.json",
+     "title": "2 * x + 4 = -6 from h1, _h2 over ℤ (LinearCombination.lean:27); mathlib: 2 digits, 8 trits",
+     "template": "lincomb",
+     "group": "lct-l027",
+     "rung": "mathlib",
+     "n_trits": 8,
+     "tol": {
+      "label": "digits",
+      "value": 2
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.0,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 3318,
+     "sha256": "6cf3bf2bf73d26074e0efde83fd5654161190302b61f08f4806377378b03609d"
+    },
+    {
+     "id": "math/lct-l030-infeasible",
+     "file": "data/instances/math/lct-l030-infeasible.json",
+     "title": "x * y = -2 * y + 1 from h1, h2 over ℤ (LinearCombination.lean:30); infeasible: 1 digit, 6 trits, proven infeasible",
+     "template": "lincomb",
+     "group": "lct-l030",
+     "rung": "infeasible",
+     "n_trits": 6,
+     "tol": {
+      "label": "digits",
+      "value": 1
+     },
+     "reference": {
+      "value": 2,
+      "feasible": false,
+      "optimal": true,
+      "status": "INFEASIBLE",
+      "method": "cp-sat",
+      "lower_bound": 2,
+      "seconds": 0.004,
+      "has_witness": false,
+      "witness_checks": null
+     },
+     "fixture": false,
+     "bytes": 4624,
+     "sha256": "4ece29a68e9c455a2ef7fd5c29479f43c4a3d6a2f4c694719b411de90f19ece3"
+    },
+    {
+     "id": "math/lct-l030-mathlib",
+     "file": "data/instances/math/lct-l030-mathlib.json",
+     "title": "x * y = -2 * y + 1 from h1, h2 over ℤ (LinearCombination.lean:30); mathlib: 2 digits, 12 trits",
+     "template": "lincomb",
+     "group": "lct-l030",
+     "rung": "mathlib",
+     "n_trits": 12,
+     "tol": {
+      "label": "digits",
+      "value": 2
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.0,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 4740,
+     "sha256": "7d6596e4dedbee65871f60a19d05356577a7a92468981a0a10087d2e57d890f7"
+    },
+    {
+     "id": "math/lct-l036-infeasible",
+     "file": "data/instances/math/lct-l036-infeasible.json",
+     "title": "2 * x + 4 - y = -16 from h1, h2 over ℤ (LinearCombination.lean:36); infeasible: 1 digit, 6 trits, proven infeasible",
+     "template": "lincomb",
+     "group": "lct-l036",
+     "rung": "infeasible",
+     "n_trits": 6,
+     "tol": {
+      "label": "digits",
+      "value": 1
+     },
+     "reference": {
+      "value": 2,
+      "feasible": false,
+      "optimal": true,
+      "status": "INFEASIBLE",
+      "method": "cp-sat",
+      "lower_bound": 2,
+      "seconds": 0.004,
+      "has_witness": false,
+      "witness_checks": null
+     },
+     "fixture": false,
+     "bytes": 4267,
+     "sha256": "c307894dee2f87176cdcfe63ea25c12abaa20ba55c5032efe43319e624ed20c5"
+    },
+    {
+     "id": "math/lct-l036-mathlib",
+     "file": "data/instances/math/lct-l036-mathlib.json",
+     "title": "2 * x + 4 - y = -16 from h1, h2 over ℤ (LinearCombination.lean:36); mathlib: 2 digits, 12 trits",
+     "template": "lincomb",
+     "group": "lct-l036",
+     "rung": "mathlib",
+     "n_trits": 12,
+     "tol": {
+      "label": "digits",
+      "value": 2
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.0,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 4383,
+     "sha256": "51e7671a8e6204e88a69c17eeada9e6b41162910045ad0b03d06ceb066ba3e54"
+    },
+    {
+     "id": "math/lct-l042-mathlib",
+     "file": "data/instances/math/lct-l042-mathlib.json",
+     "title": "11 * y = -11 from h1, h2 over ℤ (LinearCombination.lean:42); mathlib: 2 digits, 8 trits",
+     "template": "lincomb",
+     "group": "lct-l042",
+     "rung": "mathlib",
+     "n_trits": 8,
+     "tol": {
+      "label": "digits",
+      "value": 2
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.0,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 3426,
+     "sha256": "d528f1f6b4acebc4d04b710410142bb15b96534ee17a2a4523451329993a9e15"
+    },
+    {
+     "id": "math/lct-l045-mathlib",
+     "file": "data/instances/math/lct-l045-mathlib.json",
+     "title": "-11 * y = 11 from h1, h2 over ℤ (LinearCombination.lean:45); mathlib: 2 digits, 8 trits",
+     "template": "lincomb",
+     "group": "lct-l045",
+     "rung": "mathlib",
+     "n_trits": 8,
+     "tol": {
+      "label": "digits",
+      "value": 2
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.001,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 4697,
+     "sha256": "84e73b9034107c02c9ce5aab61ec145bea42a9648aaab6a433368be623bc77fb"
+    },
+    {
+     "id": "math/lct-l051-mathlib",
+     "file": "data/instances/math/lct-l051-mathlib.json",
+     "title": "11 + 1 - 1 = -11 * y from h1, h2 over ℤ (LinearCombination.lean:51); mathlib: 2 digits, 8 trits",
+     "template": "lincomb",
+     "group": "lct-l051",
+     "rung": "mathlib",
+     "n_trits": 8,
+     "tol": {
+      "label": "digits",
+      "value": 2
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.0,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 3448,
+     "sha256": "ac17d25a789675c05bf032b2979ef89dc04940e377b3ba82b5a0485a391b869c"
+    },
+    {
+     "id": "math/lct-l070-infeasible",
+     "file": "data/instances/math/lct-l070-infeasible.json",
+     "title": "-3 * x - 3 * y - 4 * z = 2 from ha, hb, hc over ℝ (LinearCombination.lean:70); infeasible: 1 digit, 12 trits, proven infeasible",
+     "template": "lincomb",
+     "group": "lct-l070",
+     "rung": "infeasible",
+     "n_trits": 12,
+     "tol": {
+      "label": "digits",
+      "value": 1
+     },
+     "reference": {
+      "value": 2,
+      "feasible": false,
+      "optimal": true,
+      "status": "INFEASIBLE",
+      "method": "cp-sat",
+      "lower_bound": 2,
+      "seconds": 0.021,
+      "has_witness": false,
+      "witness_checks": null
+     },
+     "fixture": false,
+     "bytes": 4342,
+     "sha256": "d5f06a0bdae29e917349802d8b0afd5139ca3fabb64bad6043a37c66dc7faf5e"
+    },
+    {
+     "id": "math/lct-l070-mathlib",
+     "file": "data/instances/math/lct-l070-mathlib.json",
+     "title": "-3 * x - 3 * y - 4 * z = 2 from ha, hb, hc over ℝ (LinearCombination.lean:70); mathlib: 2 digits, 24 trits",
+     "template": "lincomb",
+     "group": "lct-l070",
+     "rung": "mathlib",
+     "n_trits": 24,
+     "tol": {
+      "label": "digits",
+      "value": 2
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.003,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 4590,
+     "sha256": "ea5cc07b6ea1d8bf017d33881c531396babb4ad4ada788ad95edbc863b063ceb"
+    },
+    {
+     "id": "math/lct-l073-infeasible",
+     "file": "data/instances/math/lct-l073-infeasible.json",
+     "title": "6 * x = -10 from ha, hb, hc over ℝ (LinearCombination.lean:73); infeasible: 1 digit, 6 trits, proven infeasible",
+     "template": "lincomb",
+     "group": "lct-l073",
+     "rung": "infeasible",
+     "n_trits": 6,
+     "tol": {
+      "label": "digits",
+      "value": 1
+     },
+     "reference": {
+      "value": 2,
+      "feasible": false,
+      "optimal": true,
+      "status": "INFEASIBLE",
+      "method": "cp-sat",
+      "lower_bound": 2,
+      "seconds": 0.004,
+      "has_witness": false,
+      "witness_checks": null
+     },
+     "fixture": false,
+     "bytes": 4155,
+     "sha256": "571845e771c7345a47dd956c189d58021b69e7267e7eb62814c265d2eac0800a"
+    },
+    {
+     "id": "math/lct-l073-mathlib",
+     "file": "data/instances/math/lct-l073-mathlib.json",
+     "title": "6 * x = -10 from ha, hb, hc over ℝ (LinearCombination.lean:73); mathlib: 2 digits, 12 trits",
+     "template": "lincomb",
+     "group": "lct-l073",
+     "rung": "mathlib",
+     "n_trits": 12,
+     "tol": {
+      "label": "digits",
+      "value": 2
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.001,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 4291,
+     "sha256": "ecb2fedf3554244b846dc5679ffb18c421c2e8aa0471eca3ed7120dbb0c05473"
+    },
+    {
+     "id": "math/lct-l081-infeasible",
+     "file": "data/instances/math/lct-l081-infeasible.json",
+     "title": "x + 2.2 * y + 2 * z - 5 * w = -8.5 from h1, h2, h3 over ℝ (LinearCombination.lean:81); infeasible: 1 digit, 15 trits, proven infeasible",
+     "template": "lincomb",
+     "group": "lct-l081",
+     "rung": "infeasible",
+     "n_trits": 15,
+     "tol": {
+      "label": "digits",
+      "value": 1
+     },
+     "reference": {
+      "value": 3,
+      "feasible": false,
+      "optimal": true,
+      "status": "INFEASIBLE",
+      "method": "cp-sat",
+      "lower_bound": 3,
+      "seconds": 0.086,
+      "has_witness": false,
+      "witness_checks": null
+     },
+     "fixture": false,
+     "bytes": 5236,
+     "sha256": "219295cdcdb8a5a910854b7c8101a680033c7f03a90caaba3a754b1400488bdb"
+    },
+    {
+     "id": "math/lct-l081-mathlib",
+     "file": "data/instances/math/lct-l081-mathlib.json",
+     "title": "x + 2.2 * y + 2 * z - 5 * w = -8.5 from h1, h2, h3 over ℝ (LinearCombination.lean:81); mathlib: 2 digits, 30 trits",
+     "template": "lincomb",
+     "group": "lct-l081",
+     "rung": "mathlib",
+     "n_trits": 30,
+     "tol": {
+      "label": "digits",
+      "value": 2
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.001,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 5539,
+     "sha256": "3715eb492b9276b2918af9fa3c505d70c96170b9c60c18cdd04d23d0e77ce9e9"
+    },
+    {
+     "id": "math/lct-l089-infeasible",
+     "file": "data/instances/math/lct-l089-infeasible.json",
+     "title": "2 * a - 3 + 9 * c + 3 * d = 8 - b + 3 * d - 3 * a from h1, h2, h3, h4 over ℚ (LinearCombination.lean:89); infeasible: 1 digit, 20 trits, proven infeasible",
+     "template": "lincomb",
+     "group": "lct-l089",
+     "rung": "infeasible",
+     "n_trits": 20,
+     "tol": {
+      "label": "digits",
+      "value": 1
+     },
+     "reference": {
+      "value": 3,
+      "feasible": false,
+      "optimal": true,
+      "status": "INFEASIBLE",
+      "method": "cp-sat",
+      "lower_bound": 3,
+      "seconds": 0.02,
+      "has_witness": false,
+      "witness_checks": null
+     },
+     "fixture": false,
+     "bytes": 4519,
+     "sha256": "c9933e725df53b3a4ff65cdb44468197fa42f970b1a03d22de6563fdf766e526"
+    },
+    {
+     "id": "math/lct-l089-mathlib",
+     "file": "data/instances/math/lct-l089-mathlib.json",
+     "title": "2 * a - 3 + 9 * c + 3 * d = 8 - b + 3 * d - 3 * a from h1, h2, h3, h4 over ℚ (LinearCombination.lean:89); mathlib: 2 digits, 40 trits",
+     "template": "lincomb",
+     "group": "lct-l089",
+     "rung": "mathlib",
+     "n_trits": 40,
+     "tol": {
+      "label": "digits",
+      "value": 2
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.002,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 4945,
+     "sha256": "8a79dd194187390cc17cd2c06fd3b056083d17ed648663b4d6a80242bb6a05ea"
+    },
+    {
+     "id": "math/lct-l093-infeasible",
+     "file": "data/instances/math/lct-l093-infeasible.json",
+     "title": "6 - 3 * c + 3 * a + 3 * d = 2 * b - d + 12 - 3 * a from h1, h2, h3, h4 over ℚ (LinearCombination.lean:93); infeasible: 1 digit, 20 trits, proven infeasible",
+     "template": "lincomb",
+     "group": "lct-l093",
+     "rung": "infeasible",
+     "n_trits": 20,
+     "tol": {
+      "label": "digits",
+      "value": 1
+     },
+     "reference": {
+      "value": 2,
+      "feasible": false,
+      "optimal": true,
+      "status": "INFEASIBLE",
+      "method": "cp-sat",
+      "lower_bound": 2,
+      "seconds": 0.028,
+      "has_witness": false,
+      "witness_checks": null
+     },
+     "fixture": false,
+     "bytes": 4665,
+     "sha256": "91408fee0164fe8da967b30ba849773d56dd73c6391e70f4aa089a63822ebf8f"
+    },
+    {
+     "id": "math/lct-l093-mathlib",
+     "file": "data/instances/math/lct-l093-mathlib.json",
+     "title": "6 - 3 * c + 3 * a + 3 * d = 2 * b - d + 12 - 3 * a from h1, h2, h3, h4 over ℚ (LinearCombination.lean:93); mathlib: 2 digits, 40 trits",
+     "template": "lincomb",
+     "group": "lct-l093",
+     "rung": "mathlib",
+     "n_trits": 40,
+     "tol": {
+      "label": "digits",
+      "value": 2
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.004,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 5091,
+     "sha256": "9d1ac31b96e1ce0143c46a881fd8a25b38cb0c2e900969e4ac0a5d5394b45546"
+    },
+    {
+     "id": "math/lct-l111-mathlib",
+     "file": "data/instances/math/lct-l111-mathlib.json",
+     "title": "a * a = a * b from h over ℤ (LinearCombination.lean:111); mathlib: 1 digit, 3 trits",
+     "template": "lincomb",
+     "group": "lct-l111",
+     "rung": "mathlib",
+     "n_trits": 3,
+     "tol": {
+      "label": "digits",
+      "value": 1
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.0,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 3322,
+     "sha256": "1908dcc432d5415a48d5d3e1b7d9785bd5cd8b47703096b5adc385c68370e4f4"
+    },
+    {
+     "id": "math/lct-l113-mathlib",
+     "file": "data/instances/math/lct-l113-mathlib.json",
+     "title": "a * c = b * c from h over ℤ (LinearCombination.lean:113); mathlib: 1 digit, 4 trits",
+     "template": "lincomb",
+     "group": "lct-l113",
+     "rung": "mathlib",
+     "n_trits": 4,
+     "tol": {
+      "label": "digits",
+      "value": 1
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.0,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 3384,
+     "sha256": "c925374e85f2e0da80f3717f5c2c3005ea5bd1e3ac380eaaa833c0166f1e926a"
+    },
+    {
+     "id": "math/lct-l115-mathlib",
+     "file": "data/instances/math/lct-l115-mathlib.json",
+     "title": "c * a + b = c * b + 1 from h1, h2 over ℤ (LinearCombination.lean:115); mathlib: 1 digit, 8 trits",
+     "template": "lincomb",
+     "group": "lct-l115",
+     "rung": "mathlib",
+     "n_trits": 8,
+     "tol": {
+      "label": "digits",
+      "value": 1
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.001,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 3808,
+     "sha256": "85d01bdace942f06ff0b3849a9dcfb11cfa9a04db75e94545b827c1b00fa9ef9"
+    },
+    {
+     "id": "math/lct-l118-infeasible",
+     "file": "data/instances/math/lct-l118-infeasible.json",
+     "title": "x * x * y + y * x * y + 6 * x = 3 * x * y + 14 from h1, h2 over ℚ (LinearCombination.lean:118); infeasible: 1 digit, 12 trits, proven infeasible",
+     "template": "lincomb",
+     "group": "lct-l118",
+     "rung": "infeasible",
+     "n_trits": 12,
+     "tol": {
+      "label": "digits",
+      "value": 1
+     },
+     "reference": {
+      "value": 2,
+      "feasible": false,
+      "optimal": true,
+      "status": "INFEASIBLE",
+      "method": "cp-sat",
+      "lower_bound": 2,
+      "seconds": 0.012,
+      "has_witness": false,
+      "witness_checks": null
+     },
+     "fixture": false,
+     "bytes": 4373,
+     "sha256": "414bc946a74f8262416e7cc71b37de9134b653d2573d2208a5df9e5893f2edbb"
+    },
+    {
+     "id": "math/lct-l118-mathlib",
+     "file": "data/instances/math/lct-l118-mathlib.json",
+     "title": "x * x * y + y * x * y + 6 * x = 3 * x * y + 14 from h1, h2 over ℚ (LinearCombination.lean:118); mathlib: 2 digits, 24 trits",
+     "template": "lincomb",
+     "group": "lct-l118",
+     "rung": "mathlib",
+     "n_trits": 24,
+     "tol": {
+      "label": "digits",
+      "value": 2
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.001,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 4608,
+     "sha256": "3eac38216c1f0aba0fd2a628d9e45b41f798a7a7b5eb1c87da65b348421ab236"
+    },
+    {
+     "id": "math/lct-l122-mathlib",
+     "file": "data/instances/math/lct-l122-mathlib.json",
+     "title": "c * (a * f - b * e) = 0 from h1, h2 over α with [CommRing] (LinearCombination.lean:122); mathlib: 1 digit, 12 trits",
+     "template": "lincomb",
+     "group": "lct-l122",
+     "rung": "mathlib",
+     "n_trits": 12,
+     "tol": {
+      "label": "digits",
+      "value": 1
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.0,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 4089,
+     "sha256": "a50c69af70e747242b7b12c9f7c7285d266f4a1b7f9b1f9230371f5cf9681832"
+    },
+    {
+     "id": "math/lct-l125-mathlib",
+     "file": "data/instances/math/lct-l125-mathlib.json",
+     "title": "x * z + 2 * y * z = x * w + 2 * y * w from hzw over ℚ (LinearCombination.lean:125); mathlib: 2 digits, 10 trits",
+     "template": "lincomb",
+     "group": "lct-l125",
+     "rung": "mathlib",
+     "n_trits": 10,
+     "tol": {
+      "label": "digits",
+      "value": 2
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.0,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 3752,
+     "sha256": "07672f071002fbeeebb0ca906d50fda59b4f30c156f888345e7a7c4305c3f211"
+    },
+    {
+     "id": "math/lct-l128-mathlib",
+     "file": "data/instances/math/lct-l128-mathlib.json",
+     "title": "y ^ 2 * x = 0 from h over ℤ (LinearCombination.lean:128); mathlib: 1 digit, 6 trits",
+     "template": "lincomb",
+     "group": "lct-l128",
+     "rung": "mathlib",
+     "n_trits": 6,
+     "tol": {
+      "label": "digits",
+      "value": 1
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.0,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 3041,
+     "sha256": "5c0d0f0e06b29dbd95026cd9361a56fcfad9e7f687658385564b12ba9d344fdf"
+    },
+    {
+     "id": "math/lct-l248-mathlib",
+     "file": "data/instances/math/lct-l248-mathlib.json",
+     "title": "2 * x = -6 from h1, _h2 over ℤ (LinearCombination.lean:248); mathlib: 2 digits, 8 trits",
+     "template": "lincomb",
+     "group": "lct-l248",
+     "rung": "mathlib",
+     "n_trits": 8,
+     "tol": {
+      "label": "digits",
+      "value": 2
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.001,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 3265,
+     "sha256": "9f45e01b08593863361eaa6729cab844280d6fef7e1a02b3a452243d8597189d"
+    },
+    {
+     "id": "math/lct-l255-mathlib",
+     "file": "data/instances/math/lct-l255-mathlib.json",
+     "title": "z + w = w + z from _h₁, _h₂ over ℤ (LinearCombination.lean:255); mathlib: 1 digit, 6 trits",
+     "template": "lincomb",
+     "group": "lct-l255",
+     "rung": "mathlib",
+     "n_trits": 6,
+     "tol": {
+      "label": "digits",
+      "value": 1
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.001,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 3555,
+     "sha256": "2a9e6aec17deb1257c170fd53afbc72e6d41bd636cd6c89f3eb46360de3a6d4b"
+    },
+    {
+     "id": "math/lct-l358-infeasible",
+     "file": "data/instances/math/lct-l358-infeasible.json",
+     "title": "x + y*z = 0 from h, h2 over ℚ, exp 2 (LinearCombination.lean:358); infeasible: 1 digit, 32 trits, proven infeasible",
+     "template": "lincomb",
+     "group": "lct-l358",
+     "rung": "infeasible",
+     "n_trits": 32,
+     "tol": {
+      "label": "digits",
+      "value": 1
+     },
+     "reference": {
+      "value": 1,
+      "feasible": false,
+      "optimal": true,
+      "status": "INFEASIBLE",
+      "method": "cp-sat",
+      "lower_bound": 1,
+      "seconds": 0.008,
+      "has_witness": false,
+      "witness_checks": null
+     },
+     "fixture": false,
+     "bytes": 4075,
+     "sha256": "065477b71bfc586dd2fc9087b823f7a409ec21742252b3eb1c067d7ce69e8993"
+    },
+    {
+     "id": "math/lct-l358-mathlib",
+     "file": "data/instances/math/lct-l358-mathlib.json",
+     "title": "x + y*z = 0 from h, h2 over ℚ, exp 2 (LinearCombination.lean:358); mathlib: 2 digits, 64 trits",
+     "template": "lincomb",
+     "group": "lct-l358",
+     "rung": "mathlib",
+     "n_trits": 64,
+     "tol": {
+      "label": "digits",
+      "value": 2
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.001,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 4738,
+     "sha256": "67f342efcd0906ceb1421870a8f4fb0086f2e5533e795597064d5016044d12b1"
+    },
+    {
+     "id": "math/lct-l483-mathlib",
+     "file": "data/instances/math/lct-l483-mathlib.json",
+     "title": "r * s = (a + 1 : ℤ) * (b + 1) from h₁, h₂ over ℤ (ℕ variables cast to ℤ) (LinearCombination.lean:483); mathlib: 1 digit, 10 trits",
+     "template": "lincomb",
+     "group": "lct-l483",
+     "rung": "mathlib",
+     "n_trits": 10,
+     "tol": {
+      "label": "digits",
+      "value": 1
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.001,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 4038,
+     "sha256": "6b9974d77e478e2ad9fe9410b6d9718abe77652d68484fde3b7bc7e8ce9fd585"
+    },
+    {
+     "id": "math/polyrith-l199-mathlib",
+     "file": "data/instances/math/polyrith-l199-mathlib.json",
+     "title": "«¥» * (3*«¥» + 2*y) = 10 * «¥» from h1 over ℤ (polyrith.lean:199); mathlib: 1 digit, 3 trits",
+     "template": "lincomb",
+     "group": "polyrith-l199",
+     "rung": "mathlib",
+     "n_trits": 3,
+     "tol": {
+      "label": "digits",
+      "value": 1
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.0,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 3867,
+     "sha256": "2024e388cf97beb32dde46f1c845dc9108017868473c88823be322ad23472fd6"
+    },
+    {
+     "id": "math/polyrith-l384-mathlib",
+     "file": "data/instances/math/polyrith-l384-mathlib.json",
+     "title": "x = -2 from h1 over ℤ (polyrith.lean:384); mathlib: 1 digit, 2 trits",
+     "template": "lincomb",
+     "group": "polyrith-l384",
+     "rung": "mathlib",
+     "n_trits": 2,
+     "tol": {
+      "label": "digits",
+      "value": 1
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.0,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 3470,
+     "sha256": "7e7c74fdf7906211eb9c1ec664c1738a2263a3946051f07e09d08a0a80e909d1"
+    },
+    {
+     "id": "math/polyrith-l404-mathlib",
+     "file": "data/instances/math/polyrith-l404-mathlib.json",
+     "title": "x = -3 from h1 over ℤ (polyrith.lean:404); mathlib: 1 digit, 2 trits",
+     "template": "lincomb",
+     "group": "polyrith-l404",
+     "rung": "mathlib",
+     "n_trits": 2,
+     "tol": {
+      "label": "digits",
+      "value": 1
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.0,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 3782,
+     "sha256": "d8b41212987c11d5196c0ee49201a2840c90e50e18e1725992bd9419b1cf1467"
+    },
+    {
+     "id": "math/polyrith-l424-mathlib",
+     "file": "data/instances/math/polyrith-l424-mathlib.json",
+     "title": "(1 : ℤ) = 2 from h1, h2 over ℤ (polyrith.lean:424); mathlib: 1 digit, 2 trits",
+     "template": "lincomb",
+     "group": "polyrith-l424",
+     "rung": "mathlib",
+     "n_trits": 2,
+     "tol": {
+      "label": "digits",
+      "value": 1
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.0,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 3793,
+     "sha256": "b8f39c296dc0831cf295e805d0ba017d96be9bd6381ca8e64b387384b2615a85"
+    },
+    {
+     "id": "math/polyrith-l434-mathlib",
+     "file": "data/instances/math/polyrith-l434-mathlib.json",
+     "title": "x + x = 0 from h2 over R with [CommRing] (polyrith.lean:434); mathlib: 1 digit, 2 trits",
+     "template": "lincomb",
+     "group": "polyrith-l434",
+     "rung": "mathlib",
+     "n_trits": 2,
+     "tol": {
+      "label": "digits",
+      "value": 1
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.0,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 3419,
+     "sha256": "60bd37f97787ae665c0b94d0177eeab7c5a374cf3aa5637b933c7984157ee1b6"
+    },
+    {
+     "id": "math/polyrith-l444-mathlib",
+     "file": "data/instances/math/polyrith-l444-mathlib.json",
+     "title": "(0 : R) = 2 from h over R with [CommRing] (polyrith.lean:444); mathlib: 1 digit, 1 trits",
+     "template": "lincomb",
+     "group": "polyrith-l444",
+     "rung": "mathlib",
+     "n_trits": 1,
+     "tol": {
+      "label": "digits",
+      "value": 1
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.0,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 3396,
+     "sha256": "8209466cb15e5849bb4b4f762d2f52e688cae8ef5c18f089f325758320159fe4"
+    },
+    {
+     "id": "math/timeout-l086-opt",
+     "file": "data/instances/math/timeout-l086-opt.json",
+     "title": "-2*a + b + 2*c + d + -3*f + -g + 3*h + -3*i = 0 from h0, h1, h2, h3, h4, h5, h6, h7, h8, h9 over ℤ (TacticTimeout.lean:86); opt: 1 digit, 60 trits",
+     "template": "lincomb",
+     "group": "timeout-l086",
+     "rung": "opt",
+     "n_trits": 60,
+     "tol": {
+      "label": "digits",
+      "value": 1
+     },
+     "reference": {
+      "value": 0,
+      "feasible": true,
+      "optimal": true,
+      "status": "OPTIMAL",
+      "method": "cp-sat",
+      "lower_bound": 0,
+      "seconds": 0.008,
+      "has_witness": true,
+      "witness_checks": true
+     },
+     "fixture": false,
+     "bytes": 9219,
+     "sha256": "f650b0463297d100b41418da0e830b581cb52ec4cc066af3acecdaf66b806ff2"
+    }
+   ],
+   "skipped": []
+  }
+ ],
+ "counts": {
+  "instances": 223,
+  "fixture_domains": []
+ }
+}

@@ -58,7 +58,7 @@
   },
   "schema": "qtl.instance/v1",
   "template": "balancedWithin",
-  "title": "12 real electricity clients (UCI, Portugal), each at its peak hourly demand on 2014-06-13, three phases; opt: tolerance 4699 W (the proven optimum)",
+  "title": "12 real electricity clients (UCI ElectricityLoadDiagrams20112014), each at its peak hourly demand on 2014-06-13, three phases; opt: tolerance 4699 W (the proven optimum)",
   "trit_meaning": {
     "-1": "phase A",
     "0": "phase B",

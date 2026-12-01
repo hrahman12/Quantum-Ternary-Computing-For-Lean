@@ -1,0 +1,8 @@
+# Raw downloads are re-fetched (and sha-checked) by each dataset's build.py
+**/raw/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+lean/.lake/
+web/node_modules/
+*.whl

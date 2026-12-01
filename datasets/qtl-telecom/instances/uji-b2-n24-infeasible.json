@@ -310,6 +310,7 @@
    "fingerprints": 9384
   },
   "selection": "the 24 WAPs strongly heard (RSSI >= -75 dBm) in the most fingerprints of building 2 (ties: lower WAP number); node i = rank i",
+  "rows": ["WAP496", "WAP502", "WAP501", "WAP517", "WAP495", "WAP516", "WAP131", "WAP132", "WAP117", "WAP118", "WAP011", "WAP012", "WAP121", "WAP122", "WAP489", "WAP083", "WAP098", "WAP127", "WAP204", "WAP203", "WAP082", "WAP099", "WAP065", "WAP066"],
   "edges_rule": "edge when both APs are heard at >= -75 dBm in at least 5 of all 20411 fingerprints (both splits, all buildings, exact duplicate training rows removed); w = min(5, 1 + floor(log2(c / 5)))",
   "files": ["data/waps.csv", "data/cohearing_pairs.csv", "data/families.csv"]
  },
@@ -341,7 +342,7 @@
    "value": 238,
    "bound": 85,
    "seconds": 6.25165,
-   "note": "deterministic run (num_workers=4, interleave_search, random_seed=0, max_deterministic_time=10), hinted with the witness; its value is never below and its bound never above the reference value"
+   "note": "deterministic run (num_workers=4, interleave_search, random_seed=0, max_deterministic_time=10), hinted with the witness, so its value equals the reference by construction and is not independent evidence; only its bound is a check (never above the reference value)"
   },
   "notes": "Exact: Russian-doll search, order 'greedy max weight to the prefix' proved the minimum (5180388 search nodes). Witness canonicalised so that the most-heard AP is on channel 1. seconds = Russian-doll wall time on the build machine."
  }

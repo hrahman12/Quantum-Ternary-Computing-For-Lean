@@ -171,9 +171,23 @@
  "provenance": {
   "certificate_source": "mathlib",
   "commit": "5780ca6d312a579165324de76d459a0a57651f4f",
+  "copyright": null,
   "dataset": "qtl-math",
   "digits_rule": "one digit fewer than the proven minimum",
-  "duplicates": [],
+  "duplicates": [
+   {
+    "commit": "5780ca6d312a579165324de76d459a0a57651f4f",
+    "file": "MathlibTest/Tactic/LinearCombination.lean",
+    "goal": "6 - 3 * c + 3 * a + 3 * d = 2 * b - d + 12 - 3 * a",
+    "lines": [
+     277,
+     282
+    ],
+    "mathlib_certificate": "linear_combination (norm := ring_nf) 2 * h2; linear_combination (norm := ring_nf) -h3; linear_combination (norm := ring_nf) 3 * h1; linear_combination (norm := ring_nf) -3 * h4",
+    "ring": "ℚ",
+    "source_id": "lct"
+   }
+  ],
   "family": "lct-l093",
   "file": "MathlibTest/Tactic/LinearCombination.lean",
   "flags": [],
@@ -186,6 +200,7 @@
   ],
   "lean_source": "example (a b c d : ℚ) (h1 : a = 4) (h2 : 3 = b) (h3 : c * 3 = d) (h4 : -d = a) :\n    6 - 3 * c + 3 * a + 3 * d = 2 * b - d + 12 - 3 * a := by\n  linear_combination 2 * h2 - h3 + 3 * h1 - 3 * h4",
   "licence": "Apache-2.0",
+  "licence_file": "LICENSE-mathlib.txt",
   "lines": [
    93,
    95

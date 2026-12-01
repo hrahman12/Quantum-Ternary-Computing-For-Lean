@@ -38,7 +38,7 @@
     "licence": "CC-BY-4.0",
     "rows": ["MT_002", "MT_010", "MT_020", "MT_028", "MT_033", "MT_041", "MT_048", "MT_054", "MT_060", "MT_071", "MT_077", "MT_085", "MT_097", "MT_129", "MT_140", "MT_156", "MT_167", "MT_176", "MT_230", "MT_249", "MT_270", "MT_285", "MT_302", "MT_311"],
     "rung": "medium",
-    "selection": "the 24 clients of uci-peak-24; loads = their 24 hourly demands (mean of the four 15-min kW values, x1000, rounded to W) on 2014-06-13",
+    "selection": "the 24 clients of uci-peak-24; loads = their 24 hourly demands (mean of the four 15-min kW values, x1000, rounded to W exactly, ties to even) on 2014-06-13",
     "source": "UCI ElectricityLoadDiagrams20112014",
     "times": ["2014-06-13T00:00", "2014-06-13T01:00", "2014-06-13T02:00", "2014-06-13T03:00", "2014-06-13T04:00", "2014-06-13T05:00", "2014-06-13T06:00", "2014-06-13T07:00", "2014-06-13T08:00", "2014-06-13T09:00", "2014-06-13T10:00", "2014-06-13T11:00", "2014-06-13T12:00", "2014-06-13T13:00", "2014-06-13T14:00", "2014-06-13T15:00", "2014-06-13T16:00", "2014-06-13T17:00", "2014-06-13T18:00", "2014-06-13T19:00", "2014-06-13T20:00", "2014-06-13T21:00", "2014-06-13T22:00", "2014-06-13T23:00"],
     "tolerance_rule": "midway between the loose tolerance and the optimum (2% of mean phase load would not be above the optimum)"
@@ -70,7 +70,7 @@
   },
   "schema": "qtl.instance/v1",
   "template": "balancedWithin",
-  "title": "24 real electricity clients (UCI, Portugal), 24 hourly loads on 2014-06-13, one phase plan for the whole day; medium: tolerance 46089 W (midway between the loose tolerance and the optimum (2% of mean phase load would not be above the optimum))",
+  "title": "24 real electricity clients (UCI ElectricityLoadDiagrams20112014), 24 hourly loads on 2014-06-13, one phase plan for the whole day; medium: tolerance 46089 W (midway between the loose tolerance and the optimum (2% of mean phase load would not be above the optimum))",
   "trit_meaning": {
     "-1": "phase A",
     "0": "phase B",

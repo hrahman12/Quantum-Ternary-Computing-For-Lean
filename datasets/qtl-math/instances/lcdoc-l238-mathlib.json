@@ -99,6 +99,7 @@
  "provenance": {
   "certificate_source": "mathlib",
   "commit": "5780ca6d312a579165324de76d459a0a57651f4f",
+  "copyright": "Copyright (c) 2022 Abby J. Goldberg. All rights reserved.",
   "dataset": "qtl-math",
   "digits_rule": "fewest digits that hold the source certificate",
   "duplicates": [],
@@ -112,6 +113,7 @@
   ],
   "lean_source": "example {x y z w : ℤ} (h₁ : x * z = y ^ 2) (h₂ : y * w = z ^ 2) :\n    z * (x * w - y * z) = 0 := by\n  linear_combination w * h₁ + y * h₂",
   "licence": "Apache-2.0",
+  "licence_file": "LICENSE-mathlib.txt",
   "lines": [
    238,
    240

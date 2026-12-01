@@ -44,6 +44,7 @@
  "provenance": {
   "certificate_source": "polyrith-recorded",
   "commit": "37df177aaa770670452312393d4e84aaad56e7b6",
+  "copyright": "Copyright (c) 2022 Dhruv Bhatia. All rights reserved.",
   "dataset": "qtl-math",
   "digits_rule": "fewest digits that hold the source certificate",
   "duplicates": [],
@@ -58,13 +59,14 @@
   ],
   "lean_source": "example {R} [CommRing R] (x : R) (h2 : (2 : R) = 0) : x + x = 0 := by\n  test_polyrith\n  \"{\\\"data\\\":[\\\"(poly.var 0)\\\"],\\\"success\\\":true}\"\n  [\"ff\",\n  \"R\",\n  \"1\",\n  \"[(2 - 0)]\",\n  \"((var0 + var0) - 0)\"]\n  \"linear_combination x * h2\"",
   "licence": "Apache-2.0",
+  "licence_file": "LICENSE-mathlib.txt",
   "lines": [
    434,
    442
   ],
   "mathlib_certificate": "linear_combination x * h2",
   "multiplier_rule": "all monomials of degree <= 1 in the goal's and certificate's variables (x), graded order; capped at 64 trits by keeping the certificate's monomials and the first decoys",
-  "note": "Recorded polyrith output from the archived (commented-out) Lean 3 port of the polyrith test at Mathlib tag v4.23.0; lean_source is the uncommented test block.",
+  "note": "Expected polyrith output (`expected_out` of a Lean 3 `test_polyrith` call, computed by polyrith from a recorded Sage reply) in the archived, commented-out polyrith test at Mathlib tag v4.23.0; lean_source is that test block with the leading `--` comment markers removed.",
   "ring": "R with [CommRing]",
   "rung": "mathlib",
   "source": "Mathlib4",

@@ -78,6 +78,7 @@
  "provenance": {
   "certificate_source": "mathlib",
   "commit": "5780ca6d312a579165324de76d459a0a57651f4f",
+  "copyright": null,
   "dataset": "qtl-math",
   "digits_rule": "fewest digits that hold the source certificate",
   "duplicates": [],
@@ -91,6 +92,7 @@
   ],
   "lean_source": "example (x y : ℤ) (h1 : x = -3) (_h2 : y = 10) : 2 * x = -6 := by\n  linear_combination (norm := skip) 2 * h1\n  ring1",
   "licence": "Apache-2.0",
+  "licence_file": "LICENSE-mathlib.txt",
   "lines": [
    248,
    250

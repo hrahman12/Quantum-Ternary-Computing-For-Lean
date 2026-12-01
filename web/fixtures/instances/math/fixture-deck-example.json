@@ -1,0 +1,121 @@
+{
+ "data": {
+  "digits": 2,
+  "exp": 1,
+  "field": "Q",
+  "goal": {
+   "lhs": [
+    [
+     1,
+     1,
+     {
+      "x": 1,
+      "y": 1
+     }
+    ]
+   ],
+   "rhs": [
+    [
+     -2,
+     1,
+     {
+      "y": 1
+     }
+    ],
+    [
+     1,
+     1,
+     {}
+    ]
+   ]
+  },
+  "hyps": [
+   {
+    "lhs": [
+     [
+      1,
+      1,
+      {
+       "x": 1,
+       "y": 1
+      }
+     ],
+     [
+      2,
+      1,
+      {
+       "x": 1
+      }
+     ]
+    ],
+    "name": "h1",
+    "rhs": [
+     [
+      1,
+      1,
+      {}
+     ]
+    ]
+   },
+   {
+    "lhs": [
+     [
+      1,
+      1,
+      {
+       "x": 1
+      }
+     ]
+    ],
+    "name": "h2",
+    "rhs": [
+     [
+      1,
+      1,
+      {
+       "y": 1
+      }
+     ]
+    ]
+   }
+  ],
+  "multipliers": [
+   {}
+  ],
+  "vars": [
+   "x",
+   "y"
+  ]
+ },
+ "domain": "math",
+ "fixture": true,
+ "id": "math/fixture-deck-example",
+ "provenance": {
+  "dataset": "web-fixtures",
+  "seed": 0,
+  "source": "synthetic dev fixture from web/make_fixtures.py (random.Random seed in 'seed'); NOT real data"
+ },
+ "reference": {
+  "feasible": true,
+  "lower_bound": 0,
+  "method": "exhaustive",
+  "optimal": true,
+  "status": "OPTIMAL",
+  "value": 0,
+  "witness": [
+   1,
+   0,
+   1,
+   -1
+  ]
+ },
+ "schema": "qtl.instance/v1",
+ "template": "lincomb",
+ "title": "FIXTURE: x*y + 2x = 1, x = y |- x*y = -2y + 1 (the deck's example)",
+ "trit_meaning": {
+  "-1": "balanced-ternary digit -1",
+  "0": "balanced-ternary digit 0",
+  "1": "balanced-ternary digit +1"
+ },
+ "units": {}
+}

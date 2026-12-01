@@ -56,8 +56,8 @@ that fit the template. Many are the same problem stated twice, so after merging 
 
 - {{N_MATHLIB_FAM}} families use the certificate written in Mathlib's `linear_combination` tests and
   docstring;
-- {{N_POLY_FAM}} families use a certificate that `polyrith` produced and the archived polyrith test
-  file recorded;
+- {{N_POLY_FAM}} families use the polyrith output recorded as the expected result of a test in the
+  archived polyrith test file;
 - {{N_CPSAT_FAM}} family is a Mathlib goal stated without a certificate (proved there by
   `nlinarith`), whose certificate CP-SAT found.
 
@@ -81,15 +81,24 @@ Each family is a small ladder over the digit budget:
 
 ## Sources and licences
 
-All inputs are files of the Mathlib4 repository, released under the **Apache License 2.0**. The
-repository `LICENSE` file is hashed in `provenance.json`, and source headers say "Released under
-Apache 2.0 license as described in the file LICENSE". This dataset quotes declarations from those
-files verbatim (`provenance.lean_source`) and derives integer tables from them. It is released under
-Apache-2.0 with attribution to the mathlib Community.
+All inputs are files of the Mathlib4 repository, released under the **Apache License 2.0**.
+Source headers say "Released under Apache 2.0 license as described in the file LICENSE". A byte copy
+of that `LICENSE` file is committed with this package as
+[`{{LICENSE_COPY}}`]({{LICENSE_COPY}}) (sha256 `{{LICENSE_SHA}}`). Mathlib has no `NOTICE` file at
+the pinned commit. The copyright notices in the headers of the source files are, verbatim:
+
+{{COPYRIGHT_LINES}}
+
+This dataset quotes declarations from those files (`provenance.lean_source`, and the goal and
+certificate columns of `data/declarations.csv`). The quotes are verbatim, except for the polyrith
+test, where the leading `--` comment markers are removed. Every instance names its licence, the
+licence file and the copyright line of its source file. The quoted text stays under Apache-2.0, and
+so the card declares `apache-2.0`. The integer tables and instances are derived from it. This
+repository has no licence file of its own, so the licence of the package's own additions (tables,
+instances, code) is for the repository owner to state.
 
 Most files come from master at commit `{{HEAD}}` ({{HEAD_DATE}}). The archived polyrith test comes
-from tag `v4.23.0` = `{{V4230}}`. That tag is the last release containing `MathlibTest/polyrith.lean`
-(fetching the file at tags v4.24.0 to v4.28.0 returned 404).
+from tag `v4.23.0` = `{{V4230}}`. {{TAG_NOTE}}
 
 {{SOURCES_TABLE}}
 
@@ -97,7 +106,7 @@ Evidence files, hashed but not parsed:
 
 - `Mathlib/Tactic/Polyrith.lean`: polyrith "relied on an external Sage server which has been shut
   down" and now only throws an error.
-- `LICENSE`: Apache License, Version 2.0.
+- `LICENSE`: Apache License, Version 2.0, committed as `{{LICENSE_COPY}}`.
 - `CITATION.md`: Mathlib's citation request, quoted below.
 
 ## Collection
@@ -113,10 +122,13 @@ The test file `MathlibTest/Tactic/LinearCombination.lean` has no header. It belo
 test suite (`MathlibTest`), which Lean compiles, so `ring1` checks its certificates there. In that
 file `ℝ` is a mocked axiom type with a `Field` instance.
 
-The polyrith certificates are different. Polyrith produced them by sending the goal to the SageMathCell
-web service. They were recorded as the `expected_out` string of `test_polyrith` calls in the Lean 3
-era. In Mathlib 4 the whole file is commented out, so Lean 4 CI no longer checks these strings; this
-dataset re-checks every one exactly.
+The polyrith certificates come from a different kind of test. Each is the `expected_out` string of
+a Lean 3 `test_polyrith` call: the final output that polyrith's post-processing (`process_output`)
+had to produce from a recorded Sage reply (`sage_out`). The file says that `test_polyrith` "behaves
+like `tactic.polyrith`, but takes an extra argument representing the expected output from a call to
+Sage. Allows for testing without actually making API calls." The file does not record how or when
+each Sage reply was obtained. In Mathlib 4 the whole file is commented out, so Lean 4 CI no longer
+checks these strings. This dataset checks all {{N_POLY_CERT}} of them exactly (step 7 below).
 
 Retrieval: on {{RETRIEVED}} we ran `git clone --depth 1 --filter=blob:none --sparse` of Mathlib4 and
 a sparse checkout of `MathlibTest` and `Mathlib/Tactic/{Polyrith,LinearCombination}*`, which gave
@@ -125,8 +137,13 @@ commits and verifies each sha256 and size. The fetched copies are byte-identical
 
 ## Processing
 
-`build.py` runs end to end. It is deterministic: a re-run reproduces every committed file byte for
-byte (`python3 build.py --check`).
+`build.py` runs end to end. Re-running it over the committed package reproduces every committed
+file byte for byte (`python3 build.py --check`). One measured number is carried over: the wall-clock
+`reference.seconds`, which SPEC §3 asks for. It is taken from the committed instance file whenever
+the re-run gives the same solver result, including CP-SAT's deterministic time. A build from an
+empty package, or with `--fresh-timing`, reproduces everything except those `seconds`. The instance
+files and the files that quote or hash them (`instances_index.csv`, `stats.json`, `croissant.json`,
+this card) then differ only there.
 
 1. **Download** the {{N_FILES}} files in `provenance.json` into `raw/<commit[:12]>/<path>` (git-ignored). The
    build stops on any sha256 or size mismatch.
@@ -134,7 +151,7 @@ byte (`python3 build.py --check`).
    `example`/`theorem` is located. Sources need different handling:
    - For `Mathlib/Tactic/LinearCombination.lean`, only the "Example usage" code block of the tactic
      docstring is scanned.
-   - For the archived polyrith test, the leading `-- ` is stripped from the lines before "We comment
+   - For the archived polyrith test, the leading `--` comment marker is stripped from the lines before "We comment
      the following tests ...". The certificate is the last string argument of `test_polyrith`, or the
      `linear_combination` line after `test_sage_output`.
 3. **Parse** binders, goal and proof. A Pratt parser follows Lean 4 precedences: `+ −` 65, `* /` 70,
@@ -142,8 +159,13 @@ byte (`python3 build.py --check`).
    `Fraction` coefficients; `2.1` becomes 21/10. The `linear_combination` argument becomes
    `{hypothesis: coefficient polynomial}`. Proof-free constant terms are dropped, as Lean warns ("this
    constant has no effect"). Multi-step proofs are summed: a `(norm := ring_nf)` step followed by
-   further `linear_combination` steps. A `(norm := skip)` step is accepted only when `ring`/`ring1`
-   closes it.
+   further `linear_combination` steps. When the last step itself uses `(norm := ring_nf)`, the summed
+   certificate is accepted only if its residual is exactly zero, so that `ring_nf` closes the goal;
+   otherwise the declaration is skipped as `incomplete`. A `(norm := skip)` step is accepted only
+   when `ring`/`ring1` closes it. The carrier is read from the binders. When every variable is ℕ,
+   the declaration is kept only if every equation (each hypothesis and the goal) is ascribed to the
+   same ring, as in `(r : ℤ) = a + 1`. Lean then casts each ℕ leaf into that ring, and each `↑v`
+   becomes an atom; otherwise the declaration is skipped as `semiring_nat`.
 4. **Skip** declarations outside the template, with a stable reason (table below). A certificate whose
    coefficients stay non-integer after collecting terms (`ha / 6 + hab / 3`) is skipped, not rescaled,
    because rescaling would change the goal.
@@ -155,8 +177,14 @@ byte (`python3 build.py --check`).
    of the goal and the certificate, in graded order. These are the certificate's own monomials plus
    decoys. If `hyps × multipliers × digits` would exceed {{MAX_TRITS}}, keep the certificate's
    monomials and the first decoys in graded order.
-7. **Encode** the source certificate in balanced ternary and assert that `core.check_lincomb` accepts
-   it. All {{N_SRC_FAM}} source certificates pass, with no exceptions or manual fixes.
+7. **Check every source certificate.** Each of the {{N_CHECKED}} declarations with a source
+   certificate is checked: the {{N_CHECKED_FAM}} family representatives and the {{N_CHECKED_DUP}}
+   duplicates. Its own certificate is encoded in balanced ternary against its own hypotheses and
+   goal, over exactly the monomials it uses, and `build.py` asserts that `core.check_lincomb`
+   accepts it. All {{N_CHECKED}} pass, with no exceptions or manual fixes. The encodings and results
+   are in `data/source_certificates.jsonl`, and `tests/test_math.py` re-checks every one. The family
+   instances then encode the representative's certificate over the multipliers of step 6, and the
+   check is asserted again there.
 8. **Reference solver** ({{SOLVER}}). The unknowns are the integers `c_{j,m}`. The constraints are
    one linear equation per monomial of the residual, with denominators cleared by their LCM. CP-SAT
    (a) minimises max |c|, which gives the `opt` digit count; (b) counts certificates within the
@@ -164,11 +192,9 @@ byte (`python3 build.py --check`).
    the number of non-zero residual monomials and, separately, `Σ residual²`. The second is exactly the
    BEG energy of `core.compile_lincomb`. Both optimisers' assignments are re-encoded as trits and
    re-evaluated with `qflux.core` before they are recorded.
-9. **Write** `instances/*.json`, `data/*.csv`, `stats.json`, `provenance.json`, `croissant.json`
+9. **Write** `instances/*.json`, `data/*.csv`, `data/source_certificates.jsonl`, `stats.json`,
+   `provenance.json`, `croissant.json`, `{{LICENSE_COPY}}` (a byte copy of the fetched `LICENSE`)
    and this card. All JSON keys are sorted.
-
-The only machine-dependent number is wall-clock `seconds`. It keeps the committed value when a
-re-run reproduces the same solver result (`--fresh-timing` overwrites it).
 
 Skipped declarations, by reason:
 
@@ -191,11 +217,17 @@ Skipped declarations, by reason:
   `n_trits = hyps × multipliers × digits`.
 - `provenance`:
   - `file`, `commit`, `lines`, `url`: a GitHub permalink to the exact lines.
-  - `lean_source`: the declaration as written. For polyrith it is the uncommented test block.
+  - `lean_source`: the declaration as written. For polyrith it is the test block with the leading
+    `--` comment markers removed.
   - `goal_text`, `hyps_text`.
   - `mathlib_certificate`: the source's `linear_combination` call(s), or `null`.
   - `certificate_source`: `mathlib`, `polyrith-recorded` or `cp-sat`.
-  - `duplicates`, `flags`, `multiplier_rule`, `digits_rule`, `licence`.
+  - `duplicates`, `flags`, `multiplier_rule`, `digits_rule`.
+  - `licence` (`Apache-2.0`), `licence_file` (`{{LICENSE_COPY}}`) and `copyright` (the source file's
+    copyright line, or `null` when the file has no header).
+  - `flags` include `cast_atoms` (a variable occurs under `↑`), `nat_variables_cast` (ℕ variables
+    that occur only cast into the equation's ring, so each `↑v` is an atom of that ring),
+    `closed_by_ring_nf`, `multi_step` and `constant_term_dropped`.
 - `reference`:
   - `method` = `cp-sat`, `solver`, `feasible`, `status`, `optimal`, `seconds`,
     `deterministic_time`.
@@ -218,6 +250,13 @@ Skipped declarations, by reason:
   `witness_source`, `hyp_index`, `hyp`, `multiplier` and `coefficient`.
 - `instances_index.csv`: one row per instance file, with its sha256, size, digits, feasibility and
   solver results.
+- `source_certificates.jsonl`: one JSON record per declaration with a source certificate, covering
+  family representatives and duplicates. Fields: `declaration`, `source_id`, `file`, `commit`,
+  `lines`, `url`, `status`, `family`, `certificate_source`, `mathlib_certificate`, `goal_text`,
+  `hyps_text`, `flags`, `data` (a `lincomb` problem in the instance schema, over the declaration's
+  own names), `witness`, `coefficients` and `check` (the `core.check_lincomb` result).
+
+`{{LICENSE_COPY}}` is a byte copy of Mathlib's `LICENSE`.
 
 Units: coefficients are pure integers. `min_energy` is in the integer units of
 `core.compile_lincomb`: the LCM of the denominators squared, times the sum of squared residual
@@ -238,13 +277,17 @@ certificates with every |c| ≤ (3^digits − 1)/2; a `+` means the count stoppe
   Many instances are tiny: the median is {{TRITS_MED}} trits and the smallest has {{TRITS_MIN}}.
   They test that a solver is correct, not how it scales.
 - **Selection is by template, not by interest.** Most declarations are skipped (counts above):
-  inequalities, modules, ℕ, rational certificates, negative tests, and goals without certificates.
+  inequalities, modules, equations in ℕ, rational certificates, negative tests, and goals without
+  certificates. Equations over ℕ variables are kept only when every equation is ascribed to a ring
+  (`(r : ℤ) = a + 1`), so that Lean casts each ℕ leaf into that ring.
   Rational certificates such as `ha / 6 + hab / 3`, or the `(exp := 6)` example with coefficients
   `/ 7`, are excluded rather than rescaled.
 - **Duplicates are merged up to variable renaming.** For example, `«def evil»` and `x` give the same
   family. All occurrences stay listed in `provenance.duplicates` and in `declarations.csv`.
 - **Archived polyrith outputs.** These come from a commented-out Lean 3 test, so Lean 4 does not check
-  them in CI. Every one passes `core.check_lincomb` here, which is an exact polynomial-identity test.
+  them in CI. All {{N_POLY_CERT}} of them ({{N_POLY_FAM}} family representatives and {{N_POLY_DUP}}
+  duplicates) pass `core.check_lincomb` here, an exact polynomial-identity test, each against its own
+  declaration (`data/source_certificates.jsonl`).
 - **One solver-certified family.** `TacticTimeout.lean`'s `linear_combination_with_10_terms` is
   proved in Mathlib by `nlinarith`. Its certificate comes from CP-SAT, not from Mathlib. It is labelled
   `certificate_source: cp-sat`.
@@ -287,3 +330,6 @@ commit `{{HEAD12}}`:
 
 The source files themselves: `leanprover-community/mathlib4` at commits `{{HEAD}}` and `{{V4230}}`
 (tag v4.23.0), Apache-2.0.
+
+`croissant.json` gives `citeAs` as BibTeX. It has an `@misc` entry for this package, whose URL points
+to branch `{{REPO_BRANCH}}`, where the package is developed, followed by Mathlib's entry above.

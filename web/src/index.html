@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Quantum LEAN</title>
+<meta name="description" content="Quantum Ternary Computing for Lean: a simulated fluxon chip searches real telecom, energy, finance and Mathlib instances; an exact checker and the Lean kernel decide.">
+<link rel="icon" href="data:,">
+<style>
+/* VOICE  work: an instrument console for a lab demo, calm and exact
+   IDEA   the readout rack of a dilution refrigerator: navy cold stage, gilded copper plates, cyan flux lines
+   PICTURE the live chip on real data: the Wi-Fi graph, load curves, betas or the goal, coloured by trits as the chip settles
+   COLOUR navy ground (night) / frost ground (day); copper gold leads, fluxon cyan supports, green/red only for verdicts
+   TYPE   Archivo-style grotesque from the system stack; ui-monospace for numbers, energies and Lean
+   LAYOUT laptop: picture 2fr beside the control rack 1fr, cards in pairs below; phone: title, picture, controls, cards */
+:root {
+  color-scheme: light;
+  --bg: #eef2f7;
+  --bg-2: #e3e9f1;
+  --panel: #ffffff;
+  --panel-2: #f5f8fb;
+  --ink: #0a1626;
+  --ink-2: #26364b;
+  --muted: #55657a;
+  --line: rgba(10, 22, 38, 0.13);
+  --line-2: rgba(10, 22, 38, 0.22);
+  --gold: #9a5f17;
+  --gold-2: #c58a3a;
+  --gold-ink: #fff8ee;
+  --gold-hover: #7d4b10;
+  --cyan: #0a7f9e;
+  --cyan-2: #12a7cc;
+  --ok: #157a3c;
+  --ok-bg: rgba(34, 197, 94, 0.14);
+  --bad: #b42323;
+  --bad-bg: rgba(239, 68, 68, 0.13);
+  --t-neg: #0a8fb3;
+  --t-zero: #6b7d93;
+  --t-pos: #b8761f;
+  --clash: #d3363b;
+  --code-bg: #0c1522;
+  --code-ink: #dbe6f3;
+  --shadow: 0 1px 0 rgba(10, 22, 38, 0.04), 0 8px 24px -18px rgba(10, 22, 38, 0.35);
+  --night: #05080d;
+  --night-2: #0b1420;
+  --ice: #dce6f2;
+  --ice-2: #9fb3c9;
+  /* theme-invariant: the top bar, hero and trust band are night surfaces in both themes */
+  --on-night: #ffffff;
+  --night-line: rgba(220, 230, 242, 0.08);
+  --night-line-2: rgba(220, 230, 242, 0.16);
+  --night-line-3: rgba(220, 230, 242, 0.35);
+  --night-gold: #e3a857;
+  --night-gold-2: #f0c27f;
+  --night-gold-ink: #1a1006;
+  --night-gold-line: rgba(227, 168, 87, 0.55);
+  --night-cyan: #43d5f0;
+  --band-1: #13233a;
+  --band-2: #0d2036;
+  --band-3: #12304b;
+  --trit-word: rgba(220, 230, 242, 0.07);
+  --trit-cyan: rgba(67, 213, 240, 0.10);
+  --trit-gold: rgba(227, 168, 87, 0.10);
+  --chip-line: rgba(67, 213, 240, 0.45);
+  --chip-ink: #bfeef8;
+  --arc-1: rgba(220, 230, 242, 0.55);
+  --arc-2: rgba(120, 190, 230, 0.18);
+  --arc-line: rgba(139, 230, 247, 0.45);
+  --hero-scrim: rgba(5, 8, 13, 0.8);
+  --mask-ink: #000000;
+  --font: "Archivo", "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --narrow: "Archivo Narrow", "Arial Narrow", "Roboto Condensed", ui-sans-serif, system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --gutter-l: max(16px, 4vw, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, 4vw, env(safe-area-inset-right, 0px));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #060b14;
+    --bg-2: #0a121e;
+    --panel: #0c1522;
+    --panel-2: #101c2c;
+    --ink: #e6edf6;
+    --ink-2: #c3cfdd;
+    --muted: #93a3b8;
+    --line: rgba(220, 230, 242, 0.10);
+    --line-2: rgba(220, 230, 242, 0.20);
+    --gold: #e3a857;
+    --gold-2: #f0c27f;
+    --gold-ink: #1a1006;
+    --gold-hover: #f0c27f;
+    --cyan: #43d5f0;
+    --cyan-2: #8be6f7;
+    --ok: #4ade80;
+    --ok-bg: rgba(34, 197, 94, 0.16);
+    --bad: #f87171;
+    --bad-bg: rgba(239, 68, 68, 0.16);
+    --t-neg: #39cbe8;
+    --t-zero: #7d8ea4;
+    --t-pos: #e3a857;
+    --clash: #ff5a5f;
+    --code-bg: #070d16;
+    --code-ink: #dbe6f3;
+    --shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 10px 30px -20px rgba(0, 0, 0, 0.9);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #060b14;
+  --bg-2: #0a121e;
+  --panel: #0c1522;
+  --panel-2: #101c2c;
+  --ink: #e6edf6;
+  --ink-2: #c3cfdd;
+  --muted: #93a3b8;
+  --line: rgba(220, 230, 242, 0.10);
+  --line-2: rgba(220, 230, 242, 0.20);
+  --gold: #e3a857;
+  --gold-2: #f0c27f;
+  --gold-ink: #1a1006;
+  --gold-hover: #f0c27f;
+  --cyan: #43d5f0;
+  --cyan-2: #8be6f7;
+  --ok: #4ade80;
+  --ok-bg: rgba(34, 197, 94, 0.16);
+  --bad: #f87171;
+  --bad-bg: rgba(239, 68, 68, 0.16);
+  --t-neg: #39cbe8;
+  --t-zero: #7d8ea4;
+  --t-pos: #e3a857;
+  --clash: #ff5a5f;
+  --code-bg: #070d16;
+  --code-ink: #dbe6f3;
+  --shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 10px 30px -20px rgba(0, 0, 0, 0.9);
+}
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--font); overflow-x: clip; }
+a { color: var(--cyan); }
+button, input, select { font: inherit; color: inherit; }
+img { max-width: 100%; display: block; }
+[hidden] { display: none !important; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.muted { color: var(--muted); }
+.wrap { padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+.inner { max-width: 1320px; margin: 0 auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* top bar */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--night) 94%, transparent); color: var(--ice); border-bottom: 1px solid var(--night-line); backdrop-filter: blur(8px); }
+body::before { content: ""; position: fixed; inset: 0 0 auto 0; height: env(safe-area-inset-top, 0px); background: var(--night); z-index: 21; }
+.top .inner { display: flex; align-items: center; gap: 12px; min-height: 56px; flex-wrap: wrap; }
+.mark { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ice); font-weight: 650; letter-spacing: -0.03em; font-size: 19px; }
+.mark svg { flex: none; }
+.nav { display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap; }
+.nav a, .theme-btn { color: var(--ice-2); text-decoration: none; font-family: var(--narrow); text-transform: uppercase; letter-spacing: 0.04em; font-size: 14px; padding: 8px 10px; border-radius: 6px; border: 1px solid transparent; background: none; cursor: pointer; min-height: 40px; display: inline-flex; align-items: center; }
+.nav a:hover, .theme-btn:hover { color: var(--on-night); border-color: var(--night-line-2); }
+.nav a[aria-current="page"] { color: var(--on-night); border-color: var(--night-gold-line); }
+.theme-btn { gap: 6px; }
+.testflag { font-family: var(--mono); font-size: 12px; color: var(--night-gold-ink); background: var(--night-gold); border-radius: 4px; padding: 2px 8px; }
+
+/* hero */
+.hero { position: relative; overflow: hidden; background: radial-gradient(120% 90% at 70% 0%, var(--band-1) 0%, var(--night-2) 45%, var(--night) 100%); color: var(--ice); padding-top: clamp(28px, 5vw, 64px); padding-bottom: clamp(28px, 4vw, 56px); }
+.hero .inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 56px); align-items: center; }
+.trit-word { position: absolute; inset: 0 0 auto 0; display: flex; justify-content: space-between; font-weight: 200; font-size: clamp(64px, 13vw, 168px); line-height: 0.9; letter-spacing: -0.02em; color: var(--trit-word); text-shadow: -2px 0 var(--trit-cyan), 2px 0 var(--trit-gold); pointer-events: none; user-select: none; padding: 0 var(--gutter-r) 0 var(--gutter-l); }
+.hero h1 { font-size: clamp(38px, 5.6vw, 66px); line-height: 1.02; letter-spacing: -0.045em; font-weight: 450; margin: 0 0 18px; max-width: 13ch; }
+.hero .lead { font-size: clamp(17px, 1.6vw, 21px); line-height: 1.45; font-weight: 300; color: var(--ice-2); max-width: 36em; margin: 0 0 22px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; padding: 0; list-style: none; }
+.chips li { border: 1px solid var(--chip-line); color: var(--chip-ink); font-family: var(--narrow); text-transform: uppercase; font-size: 13px; letter-spacing: 0.05em; padding: 6px 10px; border-radius: 2px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--panel-2); color: var(--ink); text-decoration: none; cursor: pointer; font-weight: 550; font-size: 15px; transition: background 0.15s, border-color 0.15s, transform 0.05s; }
+.btn:hover { border-color: var(--gold); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible, .seg button:focus-visible, input:focus-visible, select:focus-visible, .tab:focus-visible, a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+.btn.primary { background: var(--gold); border-color: var(--gold); color: var(--gold-ink); }
+.btn.primary:hover { background: var(--gold-hover); border-color: var(--gold-hover); }
+.btn.big { min-height: 56px; padding: 14px 22px; font-family: var(--narrow); text-transform: uppercase; letter-spacing: 0.05em; font-size: 17px; border-radius: 2px; }
+.btn.ghost-dark { background: transparent; color: var(--ice); border-color: var(--night-line-3); }
+.btn.ghost-dark:hover { border-color: var(--night-cyan); }
+.btn.gold-dark { background: var(--night-gold); border-color: var(--night-gold); color: var(--night-gold-ink); }
+.btn.gold-dark:hover { background: var(--night-gold-2); border-color: var(--night-gold-2); }
+.hero-pic { position: relative; }
+.hero-pic img { width: 100%; height: auto; aspect-ratio: 16 / 10.2; object-fit: cover; border-radius: 4px; -webkit-mask-image: radial-gradient(70% 72% at 50% 46%, var(--mask-ink) 52%, transparent 100%); mask-image: radial-gradient(70% 72% at 50% 46%, var(--mask-ink) 52%, transparent 100%); }
+.arc { position: absolute; left: -10%; right: -10%; bottom: -46%; height: 70%; border-radius: 50%; background: radial-gradient(60% 55% at 50% 30%, var(--arc-1) 0%, var(--arc-2) 45%, transparent 70%); border-top: 1px solid var(--arc-line); filter: blur(0.3px); pointer-events: none; }
+.bignum { position: relative; margin-top: -28px; margin-left: auto; width: fit-content; max-width: 100%; text-align: right; color: var(--ice); background: var(--hero-scrim); padding: 8px 12px 6px; border-radius: 6px; }
+.bignum b { display: block; font-weight: 300; font-size: clamp(34px, 4.4vw, 54px); letter-spacing: -0.04em; line-height: 1; }
+.bignum b sup { font-size: 0.5em; vertical-align: 0.9em; }
+.bignum span { font-family: var(--narrow); text-transform: uppercase; letter-spacing: 0.05em; font-size: 13px; color: var(--ice); overflow-wrap: anywhere; }
+.bignum:empty { display: none; }
+
+/* bands below the hero */
+.band { padding-top: clamp(32px, 5vw, 64px); padding-bottom: clamp(32px, 5vw, 64px); }
+.band h2 { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.05; letter-spacing: -0.035em; font-weight: 500; margin: 0 0 10px; }
+.band .sub { color: var(--muted); max-width: 62ch; margin: 0 0 26px; font-size: 17px; }
+.pipe { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); box-shadow: var(--shadow); overflow: hidden; }
+.pipe li { list-style: none; padding: 18px 18px 20px; border-right: 1px solid var(--line); position: relative; }
+.pipe li:last-child { border-right: 0; }
+.pipe .k { font-family: var(--mono); font-size: 13px; color: var(--gold); }
+.pipe h3 { margin: 6px 0 6px; font-size: 18px; letter-spacing: -0.02em; font-weight: 600; }
+.pipe p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.5; }
+.pipe svg { display: block; margin-bottom: 8px; }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.tile { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow); }
+.tile h3 { margin: 0; font-size: 21px; letter-spacing: -0.02em; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.tile .ds { color: var(--muted); font-size: 14px; line-height: 1.45; margin: 0; }
+.tile dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 0; font-size: 14px; }
+.tile dt { color: var(--muted); }
+.tile dd { margin: 0; text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.tile .btn { margin-top: auto; align-self: flex-start; }
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 999px; font-size: 12.5px; font-weight: 600; border: 1px solid var(--line-2); color: var(--muted); white-space: nowrap; }
+.badge.fixture { color: var(--bad); border-color: var(--bad); }
+.badge.gold { color: var(--gold); border-color: color-mix(in srgb, var(--gold) 55%, transparent); }
+.trust { background: linear-gradient(120deg, var(--night) 0%, var(--band-2) 60%, var(--band-3) 100%); color: var(--ice); }
+.trust .inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 32px; align-items: start; }
+.trust h2 { color: var(--on-night); }
+.trust p { color: var(--ice-2); margin: 0 0 12px; font-size: 17px; }
+.trust code { font-family: var(--mono); color: var(--night-gold-2); }
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; padding-top: 22px; padding-bottom: calc(26px + env(safe-area-inset-bottom, 0px)); }
+footer .inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
+
+/* app */
+.app { padding-top: 18px; padding-bottom: 40px; }
+.demo { border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent); background: color-mix(in srgb, var(--gold) 8%, var(--panel)); border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 18px; align-items: center; }
+.demo .step { font-family: var(--narrow); text-transform: uppercase; letter-spacing: 0.05em; font-size: 13.5px; color: var(--gold); }
+.demo h2 { margin: 2px 0 4px; font-size: 22px; letter-spacing: -0.02em; font-weight: 600; }
+.demo p { margin: 0; color: var(--ink-2); font-size: 15.5px; max-width: 80ch; }
+.demo .nav-btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.dots { display: flex; gap: 6px; margin-top: 8px; }
+.dots span { width: 22px; height: 4px; border-radius: 2px; background: var(--line-2); }
+.dots span.on { background: var(--gold); }
+.dots span.done { background: color-mix(in srgb, var(--gold) 45%, transparent); }
+.apphead { display: flex; align-items: flex-end; gap: 12px; border-bottom: 1px solid var(--line); margin-bottom: 14px; flex-wrap: wrap; }
+.tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; flex: 1 1 360px; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px 12px; border: 0; background: none; cursor: pointer; color: var(--muted); font-weight: 550; border-bottom: 2px solid transparent; white-space: nowrap; min-height: 44px; }
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--gold); }
+.tab .ct { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+.search { flex: 0 1 280px; margin-bottom: 8px; }
+.search input { width: 100%; min-height: 40px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--panel); padding: 8px 12px; font-size: 16px; }
+.crumbs { font-family: var(--mono); font-size: 13px; color: var(--muted); margin: 0 0 4px; overflow-wrap: anywhere; }
+.titlebar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: end; margin-bottom: 14px; }
+.titlebar h1 { margin: 0; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.15; letter-spacing: -0.025em; font-weight: 600; max-width: 46ch; }
+.titlebar .subt { margin: 4px 0 0; color: var(--ink-2); font-size: 15.5px; max-width: 80ch; }
+.titlebar .prov { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+.grid-main { display: grid; grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr); gap: 14px; align-items: stretch; }
+#card-data { display: flex; flex-direction: column; }
+#card-data > .fig { flex: 1 1 auto; }
+#card-controls { align-self: start; }
+.grid-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; margin-top: 14px; align-items: start; }
+.card { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); box-shadow: var(--shadow); padding: 14px 16px 16px; position: relative; }
+.card > header { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; flex-wrap: wrap; }
+.card > header h2 { font-size: 16px; margin: 0; font-weight: 650; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; }
+.card > header .right { margin-left: auto; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.card.flash { animation: flash 1.2s ease-out; }
+@keyframes flash { 0% { box-shadow: 0 0 0 2px var(--gold); } 100% { box-shadow: var(--shadow); } }
+.stepno { font-family: var(--mono); font-size: 12px; color: var(--gold); border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent); border-radius: 4px; padding: 0 5px; }
+.fig { position: relative; min-height: 380px; }
+.fig > svg, .fig > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fig.trace { min-height: 220px; }
+.fig svg text { font-family: var(--font); font-size: 12.5px; fill: var(--muted); paint-order: stroke; stroke: var(--panel); stroke-width: 3px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13.5px; color: var(--muted); margin-top: 8px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.legend i.line { width: 16px; height: 3px; border-radius: 2px; vertical-align: 3px; }
+.caption { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
+.math-view { display: grid; gap: 10px; }
+.math-view .stmt { font-family: var(--mono); font-size: 15px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; overflow-x: auto; white-space: pre; }
+.math-view .lbl { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+.coef-grid { border-collapse: collapse; font-family: var(--mono); font-size: 13.5px; }
+.coef-grid th, .coef-grid td { border: 1px solid var(--line); padding: 4px 8px; text-align: center; white-space: nowrap; }
+.coef-grid th { color: var(--muted); font-weight: 500; }
+.coef-grid td.nz { color: var(--gold); font-weight: 700; }
+.scroll { overflow-x: auto; }
+
+/* controls */
+.rack { display: grid; gap: 14px; }
+.field label, .field .lab { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; color: var(--ink-2); margin-bottom: 6px; }
+.field .val { font-family: var(--mono); color: var(--gold); font-size: 13.5px; }
+select, .numin { width: 100%; min-height: 42px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--panel-2); padding: 8px 10px; font-size: 16px; }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; background: var(--panel-2); padding: 9px 8px; cursor: pointer; font-size: 14px; min-height: 42px; color: var(--muted); }
+.seg button + button { border-left: 1px solid var(--line-2); }
+.seg button[aria-pressed="true"] { background: color-mix(in srgb, var(--gold) 18%, var(--panel)); color: var(--ink); font-weight: 650; }
+input[type="range"] { width: 100%; accent-color: var(--gold); height: 28px; }
+.row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+details.dev { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; background: var(--panel-2); }
+details.dev summary { cursor: pointer; font-weight: 600; font-size: 14.5px; min-height: 32px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+details.dev summary > span:first-child { flex: none; }
+details.dev summary .val { text-align: right; font-weight: 500; font-size: 12.5px; }
+details.dev[open] summary { margin-bottom: 10px; }
+.dev .grid { display: grid; gap: 12px; }
+.actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.actions .btn { width: 100%; }
+.actions .btn .k { font-family: var(--mono); font-size: 12px; opacity: 0.75; }
+.hint { font-size: 13px; color: var(--muted); margin: 0; }
+
+/* stats, tables, pills */
+.kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5em, 1fr)); gap: 8px; }
+.kv div { background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.kv b { display: block; font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 17px; font-weight: 600; overflow-wrap: anywhere; }
+.kv span { font-size: 12.5px; color: var(--muted); }
+table.t { border-collapse: collapse; width: 100%; font-size: 14px; }
+table.t th, table.t td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.t th { color: var(--muted); font-weight: 550; font-size: 13px; }
+table.t td.n, table.t th.n { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pill { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 3px 10px; font-size: 13px; font-weight: 650; white-space: nowrap; }
+.pill.ok { color: var(--ok); background: var(--ok-bg); }
+.pill.bad { color: var(--bad); background: var(--bad-bg); }
+.pill.idle { color: var(--muted); background: var(--panel-2); border: 1px solid var(--line); }
+.yes { color: var(--ok); font-weight: 700; }
+.no { color: var(--bad); font-weight: 700; }
+.verdict { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; align-items: center; margin-bottom: 12px; }
+.delta { font-size: clamp(30px, 3.2vw, 40px); font-weight: 600; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.delta.ok { color: var(--ok); }
+.delta.bad { color: var(--bad); }
+.livebar { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.2em, 1fr)); gap: 8px; margin-bottom: 10px; }
+.livebar div { border-left: 2px solid var(--line-2); padding: 2px 0 2px 8px; }
+.livebar b { display: block; font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 16px; font-weight: 600; overflow-wrap: anywhere; line-height: 1.3; }
+.livebar span { font-size: 12.5px; color: var(--muted); }
+.trylog { font-family: var(--mono); font-size: 13px; margin-top: 10px; max-height: 190px; overflow: auto; border-top: 1px solid var(--line); }
+.trylog div { display: grid; grid-template-columns: 4.6em minmax(0, 1fr) auto; gap: 8px; padding: 5px 0; border-bottom: 1px dashed var(--line); }
+.trylog div span:nth-child(2) { overflow-wrap: anywhere; }
+pre.lean { margin: 0; background: var(--code-bg); color: var(--code-ink); border-radius: 10px; padding: 14px 16px; font: 13px/1.55 var(--mono); overflow: auto; max-height: 460px; white-space: pre; border: 1px solid var(--line); }
+.empty { color: var(--muted); font-size: 14.5px; padding: 18px 0; }
+.err { color: var(--bad); }
+.compare { margin-top: 14px; }
+.cmp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.cmp { border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: var(--panel-2); }
+.cmp h3 { margin: 0 0 8px; font-size: 15px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cmp h3 i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+.cmp dl { display: grid; grid-template-columns: minmax(11em, max-content) minmax(0, 1fr); gap: 4px 12px; margin: 0; font-size: 14px; }
+.cmp dt { color: var(--muted); }
+.cmp dd { margin: 0; text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.loading { padding: 40px 0; color: var(--muted); }
+
+@media (max-width: 1100px) {
+  .grid-main { grid-template-columns: minmax(0, 1fr); }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pipe { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pipe li { border-bottom: 1px solid var(--line); }
+  .pipe li:nth-child(2n) { border-right: 0; }
+}
+@media (max-width: 860px) {
+  .grid-2 { grid-template-columns: minmax(0, 1fr); }
+  .hero .inner { grid-template-columns: minmax(0, 1fr); }
+  .trust .inner { grid-template-columns: minmax(0, 1fr); }
+  .hero-pic { min-height: 0; }
+}
+@media (max-width: 600px) {
+  .tiles, .pipe { grid-template-columns: minmax(0, 1fr); }
+  .pipe li { border-right: 0; }
+  .titlebar { grid-template-columns: minmax(0, 1fr); }
+  .demo { grid-template-columns: minmax(0, 1fr); }
+  .demo .nav-btns { justify-content: flex-start; }
+  .cmp-grid { grid-template-columns: minmax(0, 1fr); }
+  .fig { min-height: 320px; }
+  .nav a, .theme-btn { padding: 8px 7px; font-size: 13px; }
+  .mark { font-size: 17px; }
+  table.t { font-size: 13px; }
+  table.t th, table.t td { padding: 6px 4px; }
+  .bignum { position: static; text-align: left; margin-top: 12px; margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <div class="inner">
+    <a class="mark" href="#" aria-label="Quantum LEAN overview">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="3" width="20" height="20" rx="3" fill="none" stroke="var(--night-gold)" stroke-width="2"/><rect x="10.5" y="1" width="5" height="5" rx="1" fill="var(--night-cyan)"/><circle cx="13" cy="13" r="2.6" fill="var(--ice)"/></svg>
+      <span>quantum lean</span>
+    </a>
+    <span class="testflag" id="test-flag" hidden></span>
+    <nav class="nav" aria-label="Main">
+      <a href="#" data-route="home">Overview</a>
+      <a href="#app" data-route="app">App</a>
+      <a href="#demo-1" data-route="demo">Guided demo</a>
+      <button class="theme-btn" id="theme-btn" type="button" aria-label="Colour theme: automatic">Auto</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="view-home" class="view" aria-label="Overview">
+  <div class="hero wrap">
+    <div class="trit-word" aria-hidden="true"><span>T</span><span>R</span><span>I</span><span>T</span></div>
+    <div class="inner">
+      <div>
+        <h1>The ternary computer for Lean</h1>
+        <p class="lead">Each superconducting loop holds a trit: −1, 0 or +1 flux quanta. A Lean goal that asks for a plan compiles to a Blume–Emery–Griffiths energy, a simulated fluxon chip searches for a low-energy plan, and an exact checker and the Lean kernel decide. Fluxon physics proposes, Lean proves.</p>
+        <ul class="chips" aria-label="Principles">
+          <li>Exact checker</li><li>−1 0 +1 trits</li><li>Lean kernel</li><li>Real data</li>
+        </ul>
+        <div class="cta">
+          <a class="btn big gold-dark" href="#demo-1">Run the guided demo</a>
+          <a class="btn big ghost-dark" href="#app">Open the app</a>
+        </div>
+      </div>
+      <div class="hero-pic">
+        <img src="assets/hero_cell.jpg" alt="Render of one rf-SQUID loop cell with its glowing Josephson junction" width="1600" height="1022">
+        <div class="arc" aria-hidden="true"></div>
+        <div class="bignum" id="hero-num"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band wrap">
+    <div class="inner">
+      <h2>From a Lean goal to a kernel-checked plan</h2>
+      <p class="sub">Five stations, each one exact except the chip, which only proposes.</p>
+      <ol class="pipe" style="padding:0;margin:0">
+        <li><svg width="34" height="22" aria-hidden="true"><path d="M3 11h9M7 5l-4 6 4 6M22 4h9M22 11h9M22 18h6" stroke="currentColor" stroke-width="2" fill="none" style="color:var(--gold)"/></svg><span class="k">∃ plan, check plan = true</span><h3>Lean goal</h3><p>A template states the problem on real data: a channel plan, a phase plan, a book, or a certificate.</p></li>
+        <li><svg width="34" height="22" aria-hidden="true"><path d="M2 18c6-14 10-14 15 0s9 14 15 0" stroke="currentColor" stroke-width="2" fill="none" style="color:var(--cyan)"/></svg><span class="k">E = Σ Δn² + hn + Jnn + Kn²n²</span><h3>BEG energy</h3><p>An integer energy whose minimum encodes the template. Compiled exactly, BigInt in the browser.</p></li>
+        <li><svg width="34" height="22" aria-hidden="true"><rect x="2" y="3" width="30" height="16" rx="3" stroke="currentColor" stroke-width="2" fill="none" style="color:var(--gold)"/><circle cx="10" cy="11" r="3" fill="var(--t-neg)"/><circle cx="17" cy="11" r="3" fill="var(--t-zero)"/><circle cx="24" cy="11" r="3" fill="var(--t-pos)"/></svg><span class="k">phase slips · tunnelling</span><h3>Fluxon chip</h3><p>A stochastic model of phase-slip kinetics at <span id="phys-kt">the bath temperature</span> with a tunnelling term. It is never trusted.</p></li>
+        <li><svg width="34" height="22" aria-hidden="true"><path d="M4 12l7 7L30 3" stroke="currentColor" stroke-width="2.4" fill="none" style="color:var(--ok)"/></svg><span class="k">check(instance, trits)</span><h3>Exact checker</h3><p>Integer and rational arithmetic decides the answer. A failed check means try again.</p></li>
+        <li><svg width="34" height="22" aria-hidden="true"><path d="M5 19V3h7c5 0 5 7 0 7H5M15 10l7 9" stroke="currentColor" stroke-width="2" fill="none" style="color:var(--cyan)"/></svg><span class="k">by decide</span><h3>Lean kernel</h3><p>The witness becomes a theorem the kernel checks; math goals close with <span class="mono">linear_combination</span>.</p></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="band wrap" style="padding-top:0">
+    <div class="inner">
+      <h2>Four real datasets</h2>
+      <p class="sub" id="tiles-sub">Every number below is read from the dataset files at load time.</p>
+      <div class="tiles" id="tiles"><div class="loading">Loading the catalog…</div></div>
+    </div>
+  </div>
+
+  <div class="band wrap trust">
+    <div class="inner">
+      <h2>The chip is never trusted.</h2>
+      <div>
+        <p>The engine's answer is only a proposal. The exact checker accepts or rejects it with integer arithmetic, and the Lean kernel re-checks the same witness with <code>decide</code>. Each instance also carries the classical reference: the optimum or a proven bound from OR-Tools CP-SAT, exhaustive search or branch and bound, shown beside the chip's result.</p>
+        <p>This is a stochastic model of phase-slip kinetics with a tunnelling-rate term (Caldeira–Leggett style). It is not a simulation of quantum dynamics, and no speedup over classical solvers is claimed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="view-app" class="view app wrap" aria-label="App" hidden>
+  <div class="inner">
+    <div class="demo" id="demo" hidden aria-live="polite">
+      <div>
+        <div class="step" id="demo-step"></div>
+        <h2 id="demo-title"></h2>
+        <p id="demo-text"></p>
+        <div class="dots" id="demo-dots" aria-hidden="true"></div>
+      </div>
+      <div class="nav-btns">
+        <button class="btn" id="demo-back" type="button">Back</button>
+        <button class="btn" id="demo-replay" type="button">Run again</button>
+        <button class="btn primary" id="demo-next" type="button">Next</button>
+        <button class="btn" id="demo-exit" type="button">Exit demo</button>
+      </div>
+    </div>
+
+    <div class="apphead">
+      <div class="tabs" role="tablist" aria-label="Domain" id="tabs"></div>
+      <div class="search"><label class="sr" for="search">Search instances</label><input id="search" type="search" placeholder="Search instances…" autocomplete="off"></div>
+    </div>
+    <p class="crumbs" id="crumbs"></p>
+    <div class="titlebar">
+      <div>
+        <h1 id="inst-title">Loading…</h1>
+        <p class="subt" id="inst-sub" hidden></p>
+        <p class="prov" id="inst-prov"></p>
+      </div>
+      <button class="btn primary big" id="run-top" type="button">Run chip</button>
+    </div>
+
+    <div class="grid-main">
+      <article class="card" id="card-data" aria-labelledby="h-data">
+        <header><h2 id="h-data"><span class="stepno">data</span> <span id="data-head">Real data</span></h2><div class="right" id="data-badges"></div></header>
+        <div class="fig" id="fig-data" role="img" aria-label="Instance data"></div>
+        <div class="legend" id="data-legend"></div>
+        <p class="caption" id="data-caption"></p>
+      </article>
+
+      <aside class="card" id="card-controls" aria-labelledby="h-controls">
+        <header><h2 id="h-controls">Chip controls</h2></header>
+        <div class="rack">
+          <div class="field">
+            <label for="inst-select"><span>Instance</span><span class="val" id="inst-count"></span></label>
+            <select id="inst-select"></select>
+          </div>
+          <div class="field">
+            <span class="lab" id="lab-physics"><span>Physics</span><span class="val" id="val-physics"></span></span>
+            <div class="seg" role="group" aria-labelledby="lab-physics" id="seg-physics">
+              <button type="button" data-v="tunnelling" aria-pressed="true">Tunnelling</button>
+              <button type="button" data-v="thermal" aria-pressed="false">Thermal only</button>
+            </div>
+          </div>
+          <details class="dev" id="dev" open>
+            <summary><span>Device</span><span class="val" id="dev-sum"></span></summary>
+            <div class="grid">
+              <div class="seg" role="group" aria-label="Device preset" id="seg-preset">
+                <button type="button" data-v="ideal" aria-pressed="true">Ideal</button>
+                <button type="button" data-v="noisy" aria-pressed="false">Noisy</button>
+                <button type="button" data-v="ft" aria-pressed="false">Fault-tolerant</button>
+              </div>
+              <div class="field"><label for="in-trapped"><span>Trapped flux (per loop)</span><span class="val" id="v-trapped"></span></label><input id="in-trapped" type="range" min="0" max="0.4" step="0.01" value="0"></div>
+              <div class="field"><label for="in-noise"><span>Flux noise σ (× scale)</span><span class="val" id="v-noise"></span></label><input id="in-noise" type="range" min="0" max="1" step="0.01" value="0"></div>
+              <div class="field"><label for="in-readout"><span>Readout error (per read)</span><span class="val" id="v-readout"></span></label><input id="in-readout" type="range" min="0" max="0.3" step="0.01" value="0"></div>
+              <div class="row2">
+                <div class="field"><label for="in-reads"><span>Reads</span></label><select id="in-reads"><option>1</option><option>3</option><option>5</option><option>7</option><option>9</option></select></div>
+                <div class="field"><label for="in-spares"><span>Spare loops</span></label><input class="numin" id="in-spares" type="number" min="0" max="64" step="1" value="0" inputmode="numeric"></div>
+              </div>
+            </div>
+          </details>
+          <div class="row2">
+            <div class="field"><label for="in-seed"><span>Seed</span></label><input class="numin" id="in-seed" type="number" min="0" max="999999" step="1" value="0" inputmode="numeric"></div>
+            <div class="field"><label for="in-sweeps"><span>Sweeps / try</span></label><input class="numin" id="in-sweeps" type="number" min="50" max="20000" step="50" value="1000" inputmode="numeric"></div>
+          </div>
+          <p class="hint" id="engine-hint"></p>
+          <div class="actions">
+            <button class="btn" id="btn-compile" type="button"><span class="k">1</span> Compile</button>
+            <button class="btn primary" id="btn-run" type="button"><span class="k">2</span> Run chip</button>
+            <button class="btn" id="btn-check" type="button" disabled><span class="k">3</span> Check</button>
+            <button class="btn" id="btn-lean" type="button"><span class="k">4</span> Lean</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="card compare" id="card-compare" hidden aria-labelledby="h-compare">
+      <header><h2 id="h-compare">Side by side</h2></header>
+      <div class="cmp-grid" id="cmp-grid"></div>
+    </section>
+
+    <div class="grid-2">
+      <article class="card" id="card-compile" aria-labelledby="h-compile">
+        <header><h2 id="h-compile"><span class="stepno">1</span> Compile to a BEG energy</h2><div class="right"><span class="pill idle" id="compile-pill">not yet</span></div></header>
+        <div id="compile-body" class="empty">Press Compile to build the integer energy from the instance.</div>
+      </article>
+      <article class="card" id="card-run" aria-labelledby="h-run">
+        <header><h2 id="h-run"><span class="stepno">2</span> Run the chip</h2><div class="right"><span class="pill idle" id="run-pill">idle</span></div></header>
+        <div class="livebar" id="livebar"></div>
+        <div class="fig trace" id="fig-trace"><canvas id="trace" aria-label="Energy trace: best replica energy per sweep"></canvas></div>
+        <div class="legend" id="trace-legend"></div>
+        <div class="trylog" id="trylog" aria-live="polite"></div>
+      </article>
+    </div>
+    <div class="grid-2">
+      <article class="card" id="card-check" aria-labelledby="h-check">
+        <header><h2 id="h-check"><span class="stepno">3</span> Check exactly</h2><div class="right"><span class="pill idle" id="check-pill">no answer yet</span></div></header>
+        <div id="check-body" class="empty">Run the chip, then check its answer with the exact checker.</div>
+      </article>
+      <article class="card" id="card-lean" aria-labelledby="h-lean">
+        <header><h2 id="h-lean"><span class="stepno">4</span> Lean theorem</h2><div class="right"><span class="badge gold" id="lean-badge">kernel: decide</span><button class="btn" id="btn-copy" type="button">Copy</button></div></header>
+        <p class="hint" id="lean-note"></p>
+        <pre class="lean" id="lean-code" tabindex="0" aria-label="Generated Lean source"></pre>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <div class="inner">
+    <span>Quantum LEAN · Quantum Ternary Computing for Lean. Simulated fluxon chip; no speedup over classical solvers is claimed.</span>
+    <span id="foot-data"></span>
+  </div>
+</footer>
+
+<!-- BUILD:SCRIPTS -->
+<script type="module" src="app.js"></script>
+<!-- /BUILD:SCRIPTS -->
+</body>
+</html>

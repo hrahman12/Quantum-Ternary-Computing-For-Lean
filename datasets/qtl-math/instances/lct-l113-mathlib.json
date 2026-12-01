@@ -72,6 +72,7 @@
  "provenance": {
   "certificate_source": "mathlib",
   "commit": "5780ca6d312a579165324de76d459a0a57651f4f",
+  "copyright": null,
   "dataset": "qtl-math",
   "digits_rule": "fewest digits that hold the source certificate",
   "duplicates": [
@@ -97,6 +98,7 @@
   ],
   "lean_source": "example (a b c : ℤ) (h : a = b) : a * c = b * c := by linear_combination c * h",
   "licence": "Apache-2.0",
+  "licence_file": "LICENSE-mathlib.txt",
   "lines": [
    113,
    113

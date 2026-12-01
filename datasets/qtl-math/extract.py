@@ -37,18 +37,18 @@ REASONS = {
     "expected_failure": "a negative test: #guard_msgs records an error, the proof is meant to fail",
     "inequality": "goal or hypothesis is an inequality (linear_combination over ordered fields)",
     "module": "goal lives in a module or additive group (•, abel, module, match_scalars)",
-    "semiring_nat": "carrier is ℕ, a semiring with truncated subtraction, not a commutative ring",
+    "semiring_nat": "the equations live in ℕ (no ascription or cast to a ring), a semiring with truncated subtraction",
     "rational_certificate": "a certificate coefficient is a non-integer rational after collecting terms",
     "proof_term": "certificate uses a proof term other than a hypothesis name (∀-instance or axiom)",
-    "no_hypotheses": "no hypotheses: a pure ring identity, so the instance would have 0 trits",
-    "incomplete": "the certificate leaves a goal open (norm := ring_nf with nothing after it)",
+    "no_hypotheses": "no hypotheses and a certificate that names no proof: a pure ring identity, so the instance would have 0 trits",
+    "incomplete": "the last step uses norm := ring_nf and the summed certificate leaves a non-zero residual, so a goal stays open",
     "other_tactic": "the proof uses tactics besides linear_combination/ring (dsimp, simp, have, field_simp, ...)",
     "sorry": "the proof is closed by a sorry-like axiom, so the certificate is not checked by Lean",
     "subgoal": "certificate for a subgoal inside have/contrapose/rw, whose context is not stated in the source",
     "mixed_types": "hypotheses live in more than one carrier type",
     "non_polynomial": "a term is not a polynomial (user function, ⁻¹, non-numeral exponent, ...)",
     "division": "division by a non-constant, or division in a ring that is not a field",
-    "no_certificate": "proved by another tactic (grobner, nlinarith); the source gives no certificate",
+    "no_certificate": "the source gives no certificate: the goal is closed by a tactic that prints none (grobner)",
     "too_many_trits": "the certificate needs more than 64 trits",
     "unknown_identifier": "an identifier is neither a bound variable nor a hypothesis (autoImplicit / axiom)",
     "not_equation": "the goal is not an equation (True, a conjunction, ...)",
@@ -638,7 +638,10 @@ def split_tactics(proof: str):
 
 
 def certificate_steps(tactics):
-    """Interpret the tactic list. Returns (steps, closing) or raises Skip."""
+    """Interpret the tactic list. Returns (steps, closing, open_end) or raises Skip.
+    open_end is True when the last step is `linear_combination (norm := ring_nf) ...`: ring_nf
+    closes the goal exactly when the summed certificate leaves a zero residual, which `_analyse`
+    decides with exact polynomial arithmetic (label `incomplete` otherwise)."""
     steps, closing = [], None
     for t in tactics:
         head = t.split()[0]
@@ -667,15 +670,14 @@ def certificate_steps(tactics):
         if s["exp"] != 1:
             raise Skip("other_tactic", "exp in a later step")
     last = steps[-1]
-    if last["norm"] == "ring_nf":
-        raise Skip("incomplete", "norm := ring_nf leaves a goal")
+    open_end = last["norm"] == "ring_nf"
     if last["norm"] == "skip" and closing is None:
         raise Skip("other_tactic", "norm := skip closed by another tactic")
-    if last["norm"] not in (None, "ring", "ring1", "skip"):
+    if last["norm"] not in (None, "ring", "ring1", "skip", "ring_nf"):
         n = last["norm"]
         raise Skip("module" if n.split()[0] in ("module", "abel", "match_scalars", "module_nf") else "other_tactic",
                    f"norm := {n}")
-    return steps, closing
+    return steps, closing, open_end
 
 
 # --------------------------------------------------------------------------- one declaration
@@ -701,7 +703,7 @@ def _analyse(decl, proof_style, rec):
     pre = decl["prefix_code"]
     m = re.match(r"\s*(example|theorem|lemma)\b\s*", code)
     rec["kind"] = m.group(1)
-    if re.search(r"#guard_msgs\b", pre) and re.search(r"(^|\n)\s*error:", decl["prefix_src"]):
+    if re.search(r"#guard_msgs\b", pre) and re.search(r"(^|\n)\s*(/--\s*)?error:", decl["prefix_src"]):
         raise Skip("expected_failure", "#guard_msgs records an error")
     rest = code[m.end():]
     if m.group(1) != "example":
@@ -722,12 +724,12 @@ def _analyse(decl, proof_style, rec):
         raise Skip("module", "scalar multiplication in the statement")
     # proof
     rec["proof_kind"] = proof_kind(proof)
-    steps = None
+    steps, open_end = None, False
     if proof_style == "polyrith_test":
         steps = polyrith_test_steps(proof)
         rec["proof_kind"] = "polyrith_test"
     elif proof_style == "lean4":
-        steps, _closing = certificate_steps(split_tactics(proof))
+        steps, _closing, open_end = certificate_steps(split_tactics(proof))
     if steps is not None:
         rec["certificate_text"] = " + ".join(s["term"] for s in steps if s["term"]) if len(steps) > 1 else steps[0]["term"]
         rec["certificate_line"] = steps_source(steps)
@@ -735,7 +737,7 @@ def _analyse(decl, proof_style, rec):
     else:
         rec["certificate_text"] = rec["certificate_line"] = None
         rec["exp"] = 1
-    ctx, hyps, goal = _statement(B, goal_txt, rec)
+    ctx, hyps, goal = _statement(B, goal_txt, rec, [s["term"] for s in steps or [] if s["term"]])
     if steps is None:
         rec["certificate"] = None
         return
@@ -750,8 +752,13 @@ def _analyse(decl, proof_style, rec):
             const_terms = True
         for k, v in h.items():
             total[k] = P_add(total.get(k, {}), v)
+    if open_end:
+        res = residual(goal, hyps, total, rec["exp"])
+        if res:
+            raise Skip("incomplete", f"norm := ring_nf leaves {poly_str(res)} = 0")
     rec["flags"] = sorted(set(rec["flags"]) | ({"constant_term_dropped"} if const_terms else set())
-                          | ({"multi_step"} if len(steps) > 1 else set()))
+                          | ({"multi_step"} if len(steps) > 1 else set())
+                          | ({"closed_by_ring_nf"} if open_end else set()))
     for k, v in total.items():
         for mono, c in v.items():
             if c.denominator != 1:
@@ -759,7 +766,61 @@ def _analyse(decl, proof_style, rec):
     rec["certificate"] = {k: v for k, v in total.items() if v}
 
 
-def _statement(B, goal_txt, rec):
+def residual(goal, hyps, total, exp) -> dict:
+    """(goal.lhs - goal.rhs)^exp - sum_h total[h] * (h.lhs - h.rhs), exactly (Fraction coefficients)."""
+    res = P_pow(P_add(goal["lhs"], goal["rhs"], -1), exp)
+    for h in hyps:
+        if h["name"] in total:
+            res = P_add(res, P_mul(total[h["name"]], P_add(h["lhs"], h["rhs"], -1)), -1)
+    return res
+
+
+def identifiers(ast) -> set:
+    """Every identifier in a term (variables and application heads)."""
+    if ast[0] == "var":
+        return {ast[1]}
+    if ast[0] == "num":
+        return set()
+    if ast[0] == "app":
+        return identifiers(ast[1]).union(*[identifiers(a) for a in ast[2]])
+    return set().union(*[identifiers(x) for x in ast[1:] if isinstance(x, tuple)])
+
+
+def ascriptions(ast) -> list:
+    """Types of every `(e : T)` ascription in a term, outermost first."""
+    if ast[0] in ("var", "num"):
+        return []
+    out = [ast[2]] if ast[0] == "ascr" else []
+    kids = [ast[1]] + list(ast[2]) if ast[0] == "app" else [x for x in ast[1:] if isinstance(x, tuple)]
+    for k in kids:
+        out += ascriptions(k)
+    return out
+
+
+def cast_carrier(hyp_texts, goal_txt):
+    """For declarations whose variables are all ℕ: the ring every equation is elaborated in, when
+    each equation (every hypothesis and the goal) carries an ascription `(e : T)` to the same ring T
+    (ℤ, ℚ, ℝ, ℂ) and none to ℕ. Lean's binop%/binrel% elaborator then casts every ℕ leaf to T
+    (`(r : ℤ) = a + 1` is `↑r = ↑a + 1`), so the equation is a polynomial identity over the cast
+    atoms ↑v and no truncated subtraction occurs. Returns T or None."""
+    seen = set()
+    for st in list(hyp_texts) + [goal_txt]:
+        try:
+            l, r = split_equation(st)
+            tys = ascriptions(parse_term(l)) + ascriptions(parse_term(r))
+        except Skip:
+            return None
+        tys = {CONCRETE.get(t.strip(), t.strip()) for t in tys}
+        if not tys:
+            return None
+        seen |= tys
+    if len(seen) != 1:
+        return None
+    (t,) = seen
+    return t if t in ("ℤ", "ℚ", "ℝ", "ℂ") else None
+
+
+def _statement(B, goal_txt, rec, cert_terms=()):
     """Carrier, polynomial hypotheses and goal. Sets rec fields; returns (ctx, hyps, goal)."""
     for nm, ty, kind in B["others"]:
         if kind == "inequality":
@@ -769,16 +830,29 @@ def _statement(B, goal_txt, rec):
     if len(carriers) > 1:
         raise Skip("mixed_types", ", ".join(sorted(carriers)))
     if not B["hyps"]:
+        # a certificate that names identifiers other than bound variables uses proof terms
+        # (an axiom such as `bad a`); otherwise the goal is a pure ring identity
+        for t in cert_terms:
+            try:
+                extra = identifiers(parse_term(t)) - set(B["vars"])
+            except Skip:
+                continue
+            if extra:
+                raise Skip("proof_term", f"no hypotheses; the certificate applies {', '.join(sorted(extra))}")
         raise Skip("no_hypotheses", "")
     carrier = next(iter(carriers)) if carriers else None
     if carrier is None:
         tv = list(B["tyvars"])
         carrier = tv[0] if tv else None
+    cast_flag = set()
     if carrier == "ℕ":
-        raise Skip("semiring_nat", "")
+        t = cast_carrier([st for _, st in B["hyps"]], goal_txt)
+        if t is None:
+            raise Skip("semiring_nat", "")
+        carrier, cast_flag = t, {"cast_atoms", "nat_variables_cast"}
     if carrier in CONCRETE.values():
         is_field = carrier in FIELDS
-        ring_desc = carrier
+        ring_desc = carrier if not cast_flag else f"{carrier} (ℕ variables cast to {carrier})"
     else:
         classes = B["tyvars"].get(carrier, [])
         if not any(c in RING_CLASSES for c in classes):
@@ -789,7 +863,7 @@ def _statement(B, goal_txt, rec):
     rec["carrier"] = carrier
     rec["ring"] = ring_desc
     rec["is_field"] = is_field
-    ctx = {"vars": B["vars"], "field": is_field, "flags": set()}
+    ctx = {"vars": B["vars"], "field": is_field, "flags": set(cast_flag)}
     hyps = []
     for nm, st in B["hyps"]:
         l, r = split_equation(st)

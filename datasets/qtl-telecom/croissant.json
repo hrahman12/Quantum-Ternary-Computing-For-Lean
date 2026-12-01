@@ -17,6 +17,7 @@
    "@id": "cr:dataType",
    "@type": "@vocab"
   },
+  "equivalentProperty": "cr:equivalentProperty",
   "examples": {
    "@id": "cr:examples",
    "@type": "@json"
@@ -24,6 +25,7 @@
   "extract": "cr:extract",
   "field": "cr:field",
   "fileObject": "cr:fileObject",
+  "fileProperty": "cr:fileProperty",
   "fileSet": "cr:fileSet",
   "format": "cr:format",
   "includes": "cr:includes",
@@ -49,7 +51,12 @@
  "name": "qtl-telecom",
  "description": "Wi-Fi channel-planning instances (template noClashWithin; trit -1/0/+1 = 2.4 GHz channel 1/6/11) built from real UJIIndoorLoc fingerprints: 95 instances in 25 families of 24 to 60 access points, interference edges from co-hearing at >= -75 dBm, with exact reference solutions or proven bounds.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
- "url": "https://github.com/hrahman01/EE143-Silicon-Qubits/tree/main/quantum-lean/datasets/qtl-telecom",
+ "url": "https://github.com/hrahman12/EE143-Silicon-Qubits/tree/main/quantum-lean/datasets/qtl-telecom",
+ "creator": {
+  "@type": "sc:Organization",
+  "name": "Quantum LEAN project",
+  "url": "https://github.com/hrahman12/EE143-Silicon-Qubits"
+ },
  "version": "1.0.0",
  "datePublished": "2026-11-30",
  "citeAs": "@misc{ujiindoorloc_310,\n  author       = {Torres-Sospedra, Joaqu{\\'\\i}n and Montoliu, Ra{\\'u}l and Mart{\\'\\i}nez-Us{\\'o}, Adolfo and Arnau, Tomar J. and Avariento, Joan P.},\n  title        = {{UJIIndoorLoc}},\n  year         = {2014},\n  howpublished = {UCI Machine Learning Repository},\n  note         = {{DOI}: https://doi.org/10.24432/C5MS59}\n}",
@@ -59,12 +66,218 @@
   {"@type": "cr:FileObject", "@id": "waps.csv", "name": "waps.csv", "description": "One record per WAP identifier (520) in UJIIndoorLoc.", "contentUrl": "data/waps.csv", "encodingFormat": "text/csv", "sha256": "3b15e3e6039a82d21ca9eef6b3aebc2b42a2fb8d3183824fe248e35c196dd7a8"},
   {"@type": "cr:FileObject", "@id": "cohearing_pairs.csv", "name": "cohearing_pairs.csv", "description": "One record per WAP pair co-heard at >= -80 dBm in at least one fingerprint.", "contentUrl": "data/cohearing_pairs.csv", "encodingFormat": "text/csv", "sha256": "a3976686c4ee9eb464cdec06fb29015323a37a8849845a1f1fe69f560a5eae58"},
   {"@type": "cr:FileObject", "@id": "fingerprint_counts.csv", "name": "fingerprint_counts.csv", "description": "Fingerprints and heard WAPs per building floor.", "contentUrl": "data/fingerprint_counts.csv", "encodingFormat": "text/csv", "sha256": "50bb2bb140339af52199f441d37a14fbda57953de2fced4dd14f08fe66079d06"},
-  {"@type": "cr:FileObject", "@id": "families.csv", "name": "families.csv", "description": "One record per instance family (scope + N).", "contentUrl": "data/families.csv", "encodingFormat": "text/csv", "sha256": "ff7fca4534cb8f89c2db57204e8e1e5c9094a2d047b87e5bb7b07c1b47a2eb99"},
-  {"@type": "cr:FileObject", "@id": "instances_index.csv", "name": "instances_index.csv", "description": "One record per instance file.", "contentUrl": "data/instances_index.csv", "encodingFormat": "text/csv", "sha256": "e0fd32019e00b18e4344aac8e1aeb46809ed849a8850c855341aa4eb0083ac7b"},
-  {"@type": "cr:FileObject", "@id": "stats.json", "name": "stats.json", "description": "Every summary number quoted by the dataset card.", "contentUrl": "stats.json", "encodingFormat": "application/json", "sha256": "9c2f0fcd2ce0eba81ccaf26612b26aca2cf1c257be90d6454515f1a7e552394b"},
-  {"@type": "cr:FileSet", "@id": "instance-files", "name": "instance-files", "description": "qtl.instance/v1 JSON files (template noClashWithin), one per instance.", "encodingFormat": "application/json", "includes": "instances/*.json"}
+  {"@type": "cr:FileObject", "@id": "families.csv", "name": "families.csv", "description": "One record per instance family (scope + N).", "contentUrl": "data/families.csv", "encodingFormat": "text/csv", "sha256": "8ab8b123582b9a85c0e255e7440d2054cc55e094d992351af6fbb36d24b93329"},
+  {"@type": "cr:FileObject", "@id": "instances_index.csv", "name": "instances_index.csv", "description": "One record per instance file, with its edges and witness (the Hugging Face 'instances' config).", "contentUrl": "data/instances_index.csv", "encodingFormat": "text/csv", "sha256": "74530f560676ec0c9095b7459dc013d7471d7b8af2a9f6b12c5144c1791c8d07"},
+  {"@type": "cr:FileObject", "@id": "stats.json", "name": "stats.json", "description": "Every summary number quoted by the dataset card.", "contentUrl": "stats.json", "encodingFormat": "application/json", "sha256": "e0f5cf9aab716aa71e3800c6ec897843fd7126cb38072170150135407a71dbf4"},
+  {"@type": "cr:FileSet", "@id": "instance-files", "name": "instance-files", "description": "qtl.instance/v1 JSON files (template noClashWithin), one per instance. Besides the fields of the record set 'instances', each file holds data.edges ([i, j, w] lists), nodes (one object per access point), graph facts, provenance and, in reference, the witness (feasible rungs) or the proof (infeasible rungs), baselines and the CP-SAT crosscheck.", "encodingFormat": "application/json", "includes": "instances/*.json"}
  ],
  "recordSet": [
+  {
+   "@type": "cr:RecordSet",
+   "@id": "instances",
+   "name": "instances",
+   "description": "One record per instance file (the scalar fields; see the FileSet description for the rest).",
+   "key": {
+    "@id": "instances/id"
+   },
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "instances/id",
+     "name": "id",
+     "description": "instance id, telecom/<family>-<rung>",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "instance-files"
+      },
+      "extract": {
+       "jsonPath": "$.id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "instances/family",
+     "name": "family",
+     "description": "family id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "instance-files"
+      },
+      "extract": {
+       "jsonPath": "$.provenance.family"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "instances/rung",
+     "name": "rung",
+     "description": "loose / near / opt / best / infeasible",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "instance-files"
+      },
+      "extract": {
+       "jsonPath": "$.provenance.rung"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "instances/building",
+     "name": "building",
+     "description": "BUILDINGID",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileSet": {
+       "@id": "instance-files"
+      },
+      "extract": {
+       "jsonPath": "$.provenance.scope.building"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "instances/n",
+     "name": "n",
+     "description": "access points = trits",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileSet": {
+       "@id": "instance-files"
+      },
+      "extract": {
+       "jsonPath": "$.data.n"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "instances/budget",
+     "name": "budget",
+     "description": "budget B (same units as the edge weights)",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileSet": {
+       "@id": "instance-files"
+      },
+      "extract": {
+       "jsonPath": "$.data.budget"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "instances/feasible",
+     "name": "feasible",
+     "description": "a plan with weight <= B exists (witness given)",
+     "dataType": "sc:Boolean",
+     "source": {
+      "fileSet": {
+       "@id": "instance-files"
+      },
+      "extract": {
+       "jsonPath": "$.reference.feasible"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "instances/status",
+     "name": "status",
+     "description": "OPTIMAL, FEASIBLE or INFEASIBLE",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "instance-files"
+      },
+      "extract": {
+       "jsonPath": "$.reference.status"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "instances/optimal",
+     "name": "optimal",
+     "description": "the family minimum is proven",
+     "dataType": "sc:Boolean",
+     "source": {
+      "fileSet": {
+       "@id": "instance-files"
+      },
+      "extract": {
+       "jsonPath": "$.reference.optimal"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "instances/value",
+     "name": "value",
+     "description": "family minimum (or best known) same-channel weight",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileSet": {
+       "@id": "instance-files"
+      },
+      "extract": {
+       "jsonPath": "$.reference.value"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "instances/lower_bound",
+     "name": "lower_bound",
+     "description": "proven lower bound",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileSet": {
+       "@id": "instance-files"
+      },
+      "extract": {
+       "jsonPath": "$.reference.lower_bound"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "instances/method",
+     "name": "method",
+     "description": "reference solver",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "instance-files"
+      },
+      "extract": {
+       "jsonPath": "$.reference.method"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "instances/title",
+     "name": "title",
+     "description": "one-line description",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "instance-files"
+      },
+      "extract": {
+       "jsonPath": "$.title"
+      }
+     }
+    }
+   ]
+  },
   {
    "@type": "cr:RecordSet",
    "@id": "waps",
@@ -917,7 +1130,7 @@
    "@type": "cr:RecordSet",
    "@id": "instances_index",
    "name": "instances_index",
-   "description": "One record per instance file.",
+   "description": "One record per instance file, with its edges and witness (the Hugging Face 'instances' config).",
    "key": {
     "@id": "instances_index/id"
    },
@@ -1159,6 +1372,51 @@
       },
       "extract": {
        "column": "method"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "instances_index/waps",
+     "name": "waps",
+     "description": "the N WAPs in node order, space separated",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "instances_index.csv"
+      },
+      "extract": {
+       "column": "waps"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "instances_index/edge_list",
+     "name": "edge_list",
+     "description": "data.edges as a JSON array of [i, j, w]",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "instances_index.csv"
+      },
+      "extract": {
+       "column": "edge_list"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "instances_index/witness",
+     "name": "witness",
+     "description": "reference.witness as a JSON array of trits (empty on infeasible rungs)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "instances_index.csv"
+      },
+      "extract": {
+       "column": "witness"
       }
      }
     }

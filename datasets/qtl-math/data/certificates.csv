@@ -45,6 +45,9 @@ math/lct-l358-mathlib,mathlib,0,h,y * z ^ 2,-1
 math/lct-l358-mathlib,mathlib,1,h2,1,1
 math/lct-l358-mathlib,mathlib,1,h2,z,2
 math/lct-l358-mathlib,mathlib,1,h2,z ^ 2,1
+math/lct-l483-mathlib,mathlib,0,h₁,1,1
+math/lct-l483-mathlib,mathlib,0,h₁,b,1
+math/lct-l483-mathlib,mathlib,1,h₂,r,1
 math/lcdoc-l238-mathlib,mathlib,0,h₁,w,1
 math/lcdoc-l238-mathlib,mathlib,1,h₂,y,1
 math/lcdoc-l245-mathlib,mathlib,0,h,a,1

@@ -50,8 +50,7 @@
   "alternateName": "QTL Energy: three-phase balancing instances from real metered electricity",
   "citeAs": "Miller, C. et al. The Building Data Genome Project 2, energy meter data from the ASHRAE Great Energy Predictor III competition. Scientific Data 7, 368 (2020). doi:10.1038/s41597-020-00712-x; Trindade, A. ElectricityLoadDiagrams20112014. UCI Machine Learning Repository (2015). doi:10.24432/C58C86",
   "conformsTo": "http://mlcommons.org/croissant/1.0",
-  "datePublished": "2026-11-30",
-  "description": "Exact three-phase load-balancing decision instances (Quantum Ternary Computing for Lean, template balancedWithin, trit -1/0/+1 = phase A/B/C) built from real metered electricity: UCI ElectricityLoadDiagrams20112014 (Portuguese clients, 15-min kW) and the Building Data Genome Project 2 (hourly kWh). Each family has a tolerance ladder from loose to the CP-SAT-proven optimum plus one proven-infeasible rung.",
+  "description": "Exact three-phase load-balancing decision instances (Quantum Ternary Computing for Lean, template balancedWithin, trit -1/0/+1 = phase A/B/C) built from real metered electricity: UCI ElectricityLoadDiagrams20112014 (370 clients, 15-min kW, time labels in Portuguese time) and the Building Data Genome Project 2 (hourly kWh). Each family has a tolerance ladder from loose to the CP-SAT-proven optimum, plus a proven-infeasible rung (optimum - 1) wherever the optimum is at least 1. The package is the directory quantum-lean/datasets/qtl-energy of the repository at url.",
   "distribution": [
     {
       "@id": "bdg2-electricity",
@@ -62,6 +61,16 @@
       "encodingFormat": "text/csv",
       "name": "bdg2-electricity",
       "sha256": "039d909d8981e2d69eaeb366144e6ab7e84fa5e7e216aee42bddd95384a66418"
+    },
+    {
+      "@id": "bdg2-electricity-cleaned",
+      "@type": "cr:FileObject",
+      "contentSize": "174977911 B",
+      "contentUrl": "https://media.githubusercontent.com/media/buds-lab/building-data-genome-project-2/master/data/meters/cleaned/electricity_cleaned.csv",
+      "description": "Building Data Genome Project 2, cleaned hourly electricity readings (repository README: 'cleaned meter data based on several filtering steps'), same 17,544 timestamps as the raw file. Used only to cross-check the raw readings of the selected Panther buildings (stats.json bdg2.cleaned_check); no instance value comes from it. Git LFS object served by media.githubusercontent.com; its sha256 equals the ETag the server returned.",
+      "encodingFormat": "text/csv",
+      "name": "bdg2-electricity-cleaned",
+      "sha256": "b6ffc9b4dfcefe5c753594730a08ae822b0d50fec6815abb8f185591e6c630a3"
     },
     {
       "@id": "bdg2-metadata",
@@ -96,12 +105,12 @@
     {
       "@id": "uci-system-hourly",
       "@type": "cr:FileObject",
-      "contentSize": "227778 B",
+      "contentSize": "236589 B",
       "contentUrl": "data/uci_2014_system_hourly.csv",
-      "description": "Hourly summed demand of the complete UCI clients in 2014 (used to find the system peak hour).",
+      "description": "Hourly summed demand of the complete UCI clients in 2014 (used to find the system peak hour). Two rows are daylight-saving artifacts, flagged in dst_note.",
       "encodingFormat": "text/csv",
       "name": "data/uci_2014_system_hourly.csv",
-      "sha256": "77d2eaef8b757f00cc3f8c8bb53bf053e06029741d06d32c23b30382e5b9daf1"
+      "sha256": "e6a88d00f635f9c1e33c9aaa651dada1c1fc4a6a3b29f239bad973423639a4e4"
     },
     {
       "@id": "uci-peakday-hourly",
@@ -131,7 +140,7 @@
       "description": "Daily completeness and summed consumption of the Panther lodging group, 2016-2017.",
       "encodingFormat": "text/csv",
       "name": "data/bdg2_panther_lodging_days.csv",
-      "sha256": "32afb39b041570f876f3c4682def0fb20981f0aea526e1826d2d5e25c89b18d0"
+      "sha256": "2bdfa397c143e9d7c471438b5406100beb42e0f3c157f371da0f4c039cbcf611"
     },
     {
       "@id": "bdg2-peakday-hourly",
@@ -141,7 +150,7 @@
       "description": "Hourly consumption of each Panther lodging building on the selected day.",
       "encodingFormat": "text/csv",
       "name": "data/bdg2_panther_peakday_hourly.csv",
-      "sha256": "1f0664c22d6843000d7ecf6f959fd95bc1807089ae9627b91a6fbe8ac55053e9"
+      "sha256": "affb65678c5242487867b22017296450351ba74dab28a341120becd2220fae47"
     },
     {
       "@id": "instances-index",
@@ -151,17 +160,17 @@
       "description": "One row per qtl.instance/v1 file with its tolerance, reference result and sha256.",
       "encodingFormat": "text/csv",
       "name": "data/instances_index.csv",
-      "sha256": "f5d285bac5f659be7a1904220b09b55c10c9c44d0170f6558548b778219a36ef"
+      "sha256": "50e30d9d1ae34c7169311f4ef773f5fbeaec571a059587eb3725e1d3b31a21e0"
     },
     {
       "@id": "stats",
       "@type": "cr:FileObject",
-      "contentSize": "21818 B",
+      "contentSize": "24102 B",
       "contentUrl": "stats.json",
       "description": "Every summary number quoted by the dataset card.",
       "encodingFormat": "application/json",
       "name": "stats.json",
-      "sha256": "14b48d353dddf55ccafc6a11e412d736c3384a07488d17f6e2ca4f90f2d9f388"
+      "sha256": "3842f9293a2094e3354c135b36103a4c50c61ed95db542dbc5cffd9aeeac826e"
     },
     {
       "@id": "instance-files",
@@ -172,7 +181,7 @@
       "name": "instances"
     }
   ],
-  "isBasedOn": ["https://media.githubusercontent.com/media/buds-lab/building-data-genome-project-2/master/data/meters/raw/electricity.csv", "https://media.githubusercontent.com/media/buds-lab/building-data-genome-project-2/master/data/metadata/metadata.csv", "https://archive.ics.uci.edu/static/public/321/electricityloaddiagrams20112014.zip"],
+  "isBasedOn": ["https://media.githubusercontent.com/media/buds-lab/building-data-genome-project-2/master/data/meters/raw/electricity.csv", "https://media.githubusercontent.com/media/buds-lab/building-data-genome-project-2/master/data/meters/cleaned/electricity_cleaned.csv", "https://media.githubusercontent.com/media/buds-lab/building-data-genome-project-2/master/data/metadata/metadata.csv", "https://archive.ics.uci.edu/static/public/321/electricityloaddiagrams20112014.zip"],
   "keywords": ["three-phase balancing", "phase assignment", "electricity load", "smart meter", "constraint satisfaction", "CP-SAT", "ternary", "Lean"],
   "license": ["https://creativecommons.org/licenses/by-sa/4.0/", "https://creativecommons.org/licenses/by/4.0/"],
   "name": "qtl-energy",
@@ -293,13 +302,13 @@
     {
       "@id": "uci-system-hourly-records",
       "@type": "cr:RecordSet",
-      "description": "Hourly summed demand of the complete UCI clients in 2014 (used to find the system peak hour).",
+      "description": "Hourly summed demand of the complete UCI clients in 2014 (used to find the system peak hour). Two rows are daylight-saving artifacts, flagged in dst_note.",
       "field": [
         {
           "@id": "uci-system-hourly-records/hour_start",
           "@type": "cr:Field",
           "dataType": "sc:Text",
-          "description": "hour start label (yyyy-mm-ddThh:mm), Portuguese local time as in the source",
+          "description": "hour start label (yyyy-mm-ddThh:mm); the source labels are in Portuguese time",
           "name": "hour_start",
           "source": {
             "extract": {
@@ -319,6 +328,21 @@
           "source": {
             "extract": {
               "column": "demand_W"
+            },
+            "fileObject": {
+              "@id": "uci-system-hourly"
+            }
+          }
+        },
+        {
+          "@id": "uci-system-hourly-records/dst_note",
+          "@type": "cr:Field",
+          "dataType": "sc:Text",
+          "description": "empty, or dst_march_hour_absent (2014-03-30 01:00: this local hour does not exist) or dst_october_two_hours (2014-10-26 01:00: the source sums two hours)",
+          "name": "dst_note",
+          "source": {
+            "extract": {
+              "column": "dst_note"
             },
             "fileObject": {
               "@id": "uci-system-hourly"
@@ -1682,6 +1706,6 @@
       "name": "instances"
     }
   ],
-  "url": "https://github.com/hrahman12/EE143-Silicon-Qubits/tree/main/quantum-lean/datasets/qtl-energy",
+  "url": "https://github.com/hrahman12/EE143-Silicon-Qubits",
   "version": "1.0.0"
 }

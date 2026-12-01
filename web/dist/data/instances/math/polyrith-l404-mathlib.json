@@ -1,0 +1,150 @@
+{
+ "data": {
+  "digits": 1,
+  "exp": 1,
+  "field": "Q",
+  "goal": {
+   "lhs": [
+    [
+     1,
+     1,
+     {
+      "x": 1
+     }
+    ]
+   ],
+   "rhs": [
+    [
+     -3,
+     1,
+     {}
+    ]
+   ]
+  },
+  "hyps": [
+   {
+    "lhs": [
+     [
+      2,
+      1,
+      {
+       "x": 1
+      }
+     ],
+     [
+      3,
+      1,
+      {}
+     ]
+    ],
+    "name": "h1",
+    "rhs": [
+     [
+      1,
+      1,
+      {
+       "x": 1
+      }
+     ]
+    ]
+   }
+  ],
+  "multipliers": [
+   {},
+   {
+    "x": 1
+   }
+  ],
+  "ring": "ℤ",
+  "vars": [
+   "x"
+  ]
+ },
+ "domain": "math",
+ "id": "math/polyrith-l404-mathlib",
+ "provenance": {
+  "certificate_source": "polyrith-recorded",
+  "commit": "37df177aaa770670452312393d4e84aaad56e7b6",
+  "copyright": "Copyright (c) 2022 Dhruv Bhatia. All rights reserved.",
+  "dataset": "qtl-math",
+  "digits_rule": "fewest digits that hold the source certificate",
+  "duplicates": [
+   {
+    "commit": "37df177aaa770670452312393d4e84aaad56e7b6",
+    "file": "MathlibTest/polyrith.lean",
+    "goal": "c = -3",
+    "lines": [
+     414,
+     422
+    ],
+    "mathlib_certificate": "linear_combination h1",
+    "ring": "ℚ",
+    "source_id": "polyrith"
+   }
+  ],
+  "family": "polyrith-l404",
+  "file": "MathlibTest/polyrith.lean",
+  "flags": [],
+  "goal_text": "x = -3",
+  "hyps_text": [
+   "2 * x + 3 = x"
+  ],
+  "lean_source": "example {x : ℤ} (h1 : 2 * x + 3 = x) : x = -3 := by\n  test_polyrith\n  \"{\\\"data\\\":[\\\"(poly.const 1/1)\\\"],\\\"success\\\":true}\"\n  [\"ff\",\n  \"int\",\n  \"1\",\n  \"[(((2 * var0) + 3) - var0)]\",\n  \"(var0 - -3)\"]\n  \"linear_combination h1\"",
+  "licence": "Apache-2.0",
+  "licence_file": "LICENSE-mathlib.txt",
+  "lines": [
+   404,
+   412
+  ],
+  "mathlib_certificate": "linear_combination h1",
+  "multiplier_rule": "all monomials of degree <= 1 in the goal's and certificate's variables (x), graded order; capped at 64 trits by keeping the certificate's monomials and the first decoys",
+  "note": "Expected polyrith output (`expected_out` of a Lean 3 `test_polyrith` call, computed by polyrith from a recorded Sage reply) in the archived, commented-out polyrith test at Mathlib tag v4.23.0; lean_source is that test block with the leading `--` comment markers removed.",
+  "ring": "ℤ",
+  "rung": "mathlib",
+  "source": "Mathlib4",
+  "source_id": "polyrith",
+  "url": "https://github.com/leanprover-community/mathlib4/blob/37df177aaa770670452312393d4e84aaad56e7b6/MathlibTest/polyrith.lean#L404-L412"
+ },
+ "reference": {
+  "coefficients": [
+   [
+    1,
+    0
+   ]
+  ],
+  "deterministic_time": 0.0,
+  "digits_bound": 1,
+  "energy": 0,
+  "feasible": true,
+  "lean_certificate": "linear_combination h1",
+  "lower_bound": 0,
+  "max_coef": 1,
+  "method": "cp-sat",
+  "min_digits": 1,
+  "min_max_coef": 1,
+  "n_certificates": 1,
+  "n_certificates_capped": false,
+  "notes": "value = number of non-zero residual monomials of the witness (0: exact certificate). The witness is polyrith's certificate; CP-SAT proved that the smallest possible max |coefficient| with these multipliers is 1 (1 digit), and counted 1 certificate(s) within |c| <= 1.",
+  "optimal": true,
+  "seconds": 0.0,
+  "solver": "OR-Tools CP-SAT 9.15.6755 (num_workers=1, random_seed=0, max_deterministic_time=30 per call)",
+  "status": "OPTIMAL",
+  "value": 0,
+  "witness": [
+   1,
+   0
+  ],
+  "witness_source": "polyrith-recorded"
+ },
+ "schema": "qtl.instance/v1",
+ "template": "lincomb",
+ "title": "x = -3 from h1 over ℤ (polyrith.lean:404); mathlib: 1 digit, 2 trits",
+ "trit_meaning": {
+  "-1": "balanced-ternary digit -1",
+  "0": "balanced-ternary digit 0",
+  "1": "balanced-ternary digit +1"
+ },
+ "units": {
+  "coefficients": "integers, one balanced-ternary number of `digits` trits per (hypothesis, multiplier), least significant digit first"
+ }
+}

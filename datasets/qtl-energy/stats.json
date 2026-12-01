@@ -1,14 +1,36 @@
 {
   "bdg2": {
+    "cleaned_check": {
+      "day_cells": 576,
+      "day_identical": 562,
+      "day_kept": 576,
+      "day_max_abs_diff_kWh": "1e-14",
+      "day_same_W": 576,
+      "period_added": 0,
+      "period_changed_W": 0,
+      "period_dropped": 80678,
+      "period_dropped_pct": 19.17,
+      "period_raw_readings": 420787
+    },
     "first_all_complete_day": "2016-05-21",
+    "first_timestamp": "2016-01-01 00:00",
+    "group_sub_uses": "Residence Hall",
+    "last_timestamp": "2017-12-31 23:00",
     "n_all_complete_days": 584,
+    "n_buildings_metadata": 1636,
     "n_group_buildings": 27,
     "n_group_metadata": 44,
+    "n_lodging_metadata": 168,
     "n_meter_columns": 1578,
     "n_rows_hourly": 17544,
+    "n_selected": 24,
+    "n_sites_metadata": 19,
     "peak_day": "2017-01-09",
-    "peak_day_group_Wh": 63793907,
+    "peak_day_group_Wh": 63793905,
     "peak_day_weekday": "Monday",
+    "readme_n_buildings": 1636,
+    "readme_n_meters": 3053,
+    "readme_n_sites": 19,
     "site": "Panther",
     "sites_with_24_lodging": "Cockatoo (28), Panther (27)",
     "timezone": "US/Eastern",
@@ -33,11 +55,11 @@
       "family": "bdg2-panther-24x24h",
       "greedy_W": 85874,
       "greedy_pct_of_mean_phase": 10.521,
-      "hourly_totals_W": [2669974, 2500264, 2433170, 2385778, 2373920, 2384731, 2405257, 2474845, 2527749, 2532418, 2424489, 2366574, 2307597, 2283982, 2280508, 2323369, 2303587, 2374410, 2519915, 2602342, 2625874, 2605235, 2554643, 2508306],
+      "hourly_totals_W": [2669974, 2500264, 2433170, 2385778, 2373920, 2384731, 2405257, 2474845, 2527749, 2532418, 2424489, 2366574, 2307597, 2283982, 2280508, 2323369, 2303587, 2374410, 2519915, 2602342, 2625874, 2605234, 2554643, 2508305],
       "kind": "dayahead",
       "lower_bound_W": 27674,
       "max_load_W": 269572,
-      "mean_phase_load_W": 816235.236,
+      "mean_phase_load_W": 816235.208,
       "min_load_W": 32306,
       "n_trits": 24,
       "optimal": true,
@@ -53,7 +75,7 @@
         "opt": 27674
       },
       "source": "BDG2",
-      "total_W_sum": 58768937
+      "total_W_sum": 58768935
     },
     "uci-24x24h": {
       "T": 24,
@@ -561,7 +583,7 @@
       "optimum_W": 27674,
       "round_robin_W": 168722,
       "rung": "loose",
-      "seconds": 188.28,
+      "seconds": 144.58,
       "source": "BDG2",
       "status": "OPTIMAL",
       "tol_W": 81624
@@ -580,7 +602,7 @@
       "optimum_W": 27674,
       "round_robin_W": 168722,
       "rung": "medium",
-      "seconds": 188.28,
+      "seconds": 144.58,
       "source": "BDG2",
       "status": "OPTIMAL",
       "tol_W": 54649
@@ -599,7 +621,7 @@
       "optimum_W": 27674,
       "round_robin_W": 168722,
       "rung": "opt",
-      "seconds": 188.28,
+      "seconds": 144.58,
       "source": "BDG2",
       "status": "OPTIMAL",
       "tol_W": 27674
@@ -618,7 +640,7 @@
       "optimum_W": 27674,
       "round_robin_W": 168722,
       "rung": "infeasible",
-      "seconds": 14.27,
+      "seconds": 8.98,
       "source": "BDG2",
       "status": "INFEASIBLE",
       "tol_W": 27673
@@ -645,6 +667,16 @@
       "role": "data",
       "sha256": "039d909d8981e2d69eaeb366144e6ab7e84fa5e7e216aee42bddd95384a66418",
       "url": "https://media.githubusercontent.com/media/buds-lab/building-data-genome-project-2/master/data/meters/raw/electricity.csv"
+    },
+    {
+      "bytes": 174977911,
+      "file": "raw/bdg2_electricity_cleaned.csv",
+      "id": "bdg2-electricity-cleaned",
+      "licence": "CC-BY-SA-4.0",
+      "notes": "Building Data Genome Project 2, cleaned hourly electricity readings (repository README: 'cleaned meter data based on several filtering steps'), same 17,544 timestamps as the raw file. Used only to cross-check the raw readings of the selected Panther buildings (stats.json bdg2.cleaned_check); no instance value comes from it. Git LFS object served by media.githubusercontent.com; its sha256 equals the ETag the server returned.",
+      "role": "data",
+      "sha256": "b6ffc9b4dfcefe5c753594730a08ae822b0d50fec6815abb8f185591e6c630a3",
+      "url": "https://media.githubusercontent.com/media/buds-lab/building-data-genome-project-2/master/data/meters/cleaned/electricity_cleaned.csv"
     },
     {
       "bytes": 272024,
@@ -708,9 +740,36 @@
     }
   ],
   "uci": {
+    "dayahead_n": 24,
     "design_load_max_W": 8960526,
     "design_load_median_W": 167928.0,
     "design_load_min_W": 5370,
+    "dst_constant_clients_median_0045_kW": 77.684,
+    "dst_constant_median_kW": 1.0822,
+    "dst_label_zero_counts": {
+      "h0045": 4,
+      "h0100": 253,
+      "h0115": 252,
+      "h0130": 252,
+      "h0145": 252,
+      "h0200": 8
+    },
+    "dst_rows": {
+      "march": {
+        "demand_W": 221791,
+        "hour_start": "2014-03-30T01:00",
+        "next_hour_W": 34571773,
+        "note": "dst_march_hour_absent",
+        "previous_hour_W": 40907912
+      },
+      "october": {
+        "demand_W": 76040919,
+        "hour_start": "2014-10-26T01:00",
+        "next_hour_W": 37587009,
+        "note": "dst_october_two_hours",
+        "previous_hour_W": 44474488
+      }
+    },
     "first_label": "2011-01-01 00:15:00",
     "first_nonzero_year_counts": {
       "2011": 160,
@@ -721,6 +780,8 @@
     "last_label": "2015-01-01 00:00:00",
     "n_clients": 370,
     "n_complete_2014": 208,
+    "n_complete_dst_constant": 104,
+    "n_complete_dst_other": 0,
     "n_complete_with_dst_zeros": 104,
     "n_rows_15min": 140256,
     "n_small_pool": 104,

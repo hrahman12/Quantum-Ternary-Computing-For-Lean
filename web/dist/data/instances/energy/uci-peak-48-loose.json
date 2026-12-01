@@ -1,0 +1,107 @@
+{
+  "data": {
+    "loads": [
+      [38229],
+      [60061],
+      [85484],
+      [70248],
+      [66960],
+      [37037],
+      [90472],
+      [51249],
+      [49040],
+      [127176],
+      [113068],
+      [43463],
+      [17399],
+      [47261],
+      [95024],
+      [142333],
+      [34743],
+      [72199],
+      [60030],
+      [82369],
+      [40054],
+      [55959],
+      [157727],
+      [72300],
+      [158613],
+      [85303],
+      [63712],
+      [60269],
+      [59172],
+      [131222],
+      [150608],
+      [101844],
+      [126958],
+      [143379],
+      [119221],
+      [111683],
+      [162836],
+      [156154],
+      [122284],
+      [102370],
+      [82880],
+      [135116],
+      [130131],
+      [159654],
+      [163096],
+      [103970],
+      [159836],
+      [134972]
+    ],
+    "tol": 154506
+  },
+  "domain": "energy",
+  "id": "energy/uci-peak-48-loose",
+  "provenance": {
+    "dataset": "qtl-energy",
+    "day": "2014-06-13",
+    "family": "uci-peak-48",
+    "files": ["data/uci_2014_clients.csv", "data/uci_peakday_hourly.csv"],
+    "licence": "CC-BY-4.0",
+    "rows": ["MT_002", "MT_005", "MT_010", "MT_015", "MT_020", "MT_024", "MT_028", "MT_030", "MT_033", "MT_037", "MT_041", "MT_044", "MT_048", "MT_052", "MT_054", "MT_058", "MT_060", "MT_062", "MT_071", "MT_073", "MT_077", "MT_082", "MT_085", "MT_092", "MT_097", "MT_125", "MT_129", "MT_135", "MT_140", "MT_142", "MT_156", "MT_159", "MT_167", "MT_170", "MT_176", "MT_183", "MT_230", "MT_234", "MT_249", "MT_251", "MT_270", "MT_278", "MT_285", "MT_293", "MT_302", "MT_305", "MT_311", "MT_319"],
+    "rung": "loose",
+    "selection": "UCI clients complete in 2014 (no zero or missing 15-min reading except the 4 DST labels 2014-03-30 01:00-01:45); design load = maximum hourly demand on the system-peak day 2014-06-13; small pool = design load <= median (104 clients); N=48 clients at positions floor(i*104/48), i=0..47, of the pool sorted by id",
+    "source": "UCI ElectricityLoadDiagrams20112014",
+    "times": ["2014-06-13 (daily maximum of hourly demand)"],
+    "tolerance_rule": "10% of mean phase load"
+  },
+  "reference": {
+    "baselines": {
+      "greedy": {
+        "metric": 17483,
+        "rule": "largest daily energy first, each to the phase minimising the worst hourly imbalance",
+        "witness": [0, 0, 0, 0, 1, -1, -1, 0, -1, 1, 1, 1, 1, 1, -1, 0, 0, -1, -1, 1, -1, 0, -1, -1, 0, 1, -1, 1, 1, -1, -1, 1, 0, 0, 1, -1, 0, 1, -1, 0, 0, -1, 0, 1, -1, 0, 1, 1]
+      },
+      "round_robin": {
+        "metric": 130378,
+        "rule": "load i (in row order) on phase i mod 3 (A, B, C, A, ...)",
+        "witness": [-1, 0, 1, -1, 0, 1, -1, 0, 1, -1, 0, 1, -1, 0, 1, -1, 0, 1, -1, 0, 1, -1, 0, 1, -1, 0, 1, -1, 0, 1, -1, 0, 1, -1, 0, 1, -1, 0, 1, -1, 0, 1, -1, 0, 1, -1, 0, 1]
+      }
+    },
+    "deterministic_time": 31.12,
+    "feasible": true,
+    "lower_bound": 0,
+    "method": "cp-sat",
+    "notes": "value = min over phase plans of max_t (max - min phase load) in W, proven by CP-SAT (1 calls: minimisation then feasibility probes); the witness attains it, so it meets tol = 154506 W.",
+    "optimal": true,
+    "seconds": 13.72,
+    "solver": "OR-Tools CP-SAT 9.15.6755 (num_workers=4, interleave_search=true, random_seed=0, max_deterministic_time=60 per call)",
+    "status": "OPTIMAL",
+    "value": 0,
+    "witness": [-1, -1, 0, 1, 0, -1, 1, -1, -1, -1, -1, -1, 0, 0, 0, 0, 0, 1, -1, 0, 0, 0, -1, 0, 1, 0, -1, 1, -1, -1, 1, 0, 1, -1, -1, 0, 1, -1, 1, 1, 0, -1, 1, 0, 1, 0, 0, 1]
+  },
+  "schema": "qtl.instance/v1",
+  "template": "balancedWithin",
+  "title": "48 real electricity clients (UCI ElectricityLoadDiagrams20112014), each at its peak hourly demand on 2014-06-13, three phases; loose: tolerance 154506 W (10% of mean phase load)",
+  "trit_meaning": {
+    "-1": "phase A",
+    "0": "phase B",
+    "1": "phase C"
+  },
+  "units": {
+    "loads": "W",
+    "tol": "W"
+  }
+}

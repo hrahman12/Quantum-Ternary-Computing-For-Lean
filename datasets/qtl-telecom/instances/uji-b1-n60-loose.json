@@ -935,6 +935,7 @@
    "fingerprints": 5245
   },
   "selection": "the 60 WAPs strongly heard (RSSI >= -75 dBm) in the most fingerprints of building 1 (ties: lower WAP number); node i = rank i",
+  "rows": ["WAP113", "WAP114", "WAP140", "WAP141", "WAP115", "WAP116", "WAP123", "WAP124", "WAP284", "WAP107", "WAP103", "WAP104", "WAP108", "WAP179", "WAP178", "WAP295", "WAP351", "WAP119", "WAP101", "WAP340", "WAP176", "WAP278", "WAP102", "WAP177", "WAP105", "WAP274", "WAP181", "WAP120", "WAP180", "WAP261", "WAP405", "WAP334", "WAP106", "WAP329", "WAP396", "WAP189", "WAP188", "WAP258", "WAP316", "WAP313", "WAP172", "WAP288", "WAP259", "WAP369", "WAP386", "WAP260", "WAP173", "WAP372", "WAP262", "WAP390", "WAP344", "WAP111", "WAP315", "WAP263", "WAP314", "WAP090", "WAP112", "WAP371", "WAP317", "WAP282"],
   "edges_rule": "edge when both APs are heard at >= -75 dBm in at least 5 of all 20411 fingerprints (both splits, all buildings, exact duplicate training rows removed); w = min(5, 1 + floor(log2(c / 5)))",
   "files": ["data/waps.csv", "data/cohearing_pairs.csv", "data/families.csv"]
  },
@@ -946,7 +947,7 @@
   "value": 928,
   "lower_bound": 511,
   "witness": [-1, -1, 0, 0, 1, 1, 1, 0, -1, 1, -1, -1, 1, 0, 0, -1, -1, 1, 0, -1, 0, -1, 0, 0, 0, -1, 0, -1, -1, 1, -1, -1, 0, 1, -1, -1, -1, 0, 1, 0, 1, 0, -1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 1, -1, 1, 0, 0, 1],
-  "seconds": 64.471961,
+  "seconds": 81.627366,
   "objective": "minimise the total weight of interference edges whose two APs share a channel",
   "baselines": {
    "round_robin": {
@@ -965,9 +966,9 @@
    "status": "FEASIBLE",
    "value": 928,
    "bound": 255,
-   "seconds": 12.328415,
-   "note": "deterministic run (num_workers=4, interleave_search, random_seed=0, max_deterministic_time=10), hinted with the witness; its value is never below and its bound never above the reference value"
+   "seconds": 11.342886,
+   "note": "deterministic run (num_workers=4, interleave_search, random_seed=0, max_deterministic_time=10), hinted with the witness, so its value equals the reference by construction and is not independent evidence; only its bound is a check (never above the reference value)"
   },
-  "notes": "Not proven optimal. Best plan from tabu search; lower bound = max(CP-SAT bound, Russian-doll suffix optimum + recursive prefix bound) = 511. seconds = all solver wall time for this family."
+  "notes": "Not proven optimal. Best plan from tabu search; lower bound = max(Russian-doll suffix optimum + recursive prefix bound = 511, CP-SAT bound = 255, block-partition bound = 511) = 511. seconds = all solver wall time for this family."
  }
 }

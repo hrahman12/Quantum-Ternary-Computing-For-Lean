@@ -1,41 +1,42 @@
 id,file,sha256,family,rung,source_id,ring,n_trits,n_hyps,n_multipliers,digits,exp,feasible,status,max_coef,min_max_coef,n_certificates,value,min_energy
-math/lct-l021-mathlib,instances/lct-l021-mathlib.json,56d28d995834b48c92c749ad59db327fa14a87ea0b9fd87dcaf969f02df49fd6,lct-l021,mathlib,lct,ℤ,3,1,3,1,1,1,OPTIMAL,1,1,1,0,0
-math/lct-l027-mathlib,instances/lct-l027-mathlib.json,67d22a9e155b2323293cf872f569256184285852232a568e22cf70164c09f86b,lct-l027,mathlib,lct,ℤ,8,2,2,2,1,1,OPTIMAL,2,2,1,0,0
-math/lct-l030-mathlib,instances/lct-l030-mathlib.json,e8636ee4d75dc7366ab39c7f062f0e528e334cfba6c84fcf03c9c0e8ebf7b984,lct-l030,mathlib,lct,ℤ,12,2,3,2,1,1,OPTIMAL,2,2,1,0,0
-math/lct-l030-infeasible,instances/lct-l030-infeasible.json,c6113c2085575994f1327b6f4be2b933fca13b30b3b059ea7b4acd4c6ba1aea1,lct-l030,infeasible,lct,ℤ,6,2,3,1,1,0,INFEASIBLE,,2,0,2,2
-math/lct-l036-mathlib,instances/lct-l036-mathlib.json,f368666640da5996fe3f14ef139af1d0d3a24c5033b3ab71eba9b9a93fee8b32,lct-l036,mathlib,lct,ℤ,12,2,3,2,1,1,OPTIMAL,2,2,1,0,0
-math/lct-l036-infeasible,instances/lct-l036-infeasible.json,7fbc4ebdcc28b41861f74934d23323ef3f826f6b29baaf89994ff7443bd83d6c,lct-l036,infeasible,lct,ℤ,6,2,3,1,1,0,INFEASIBLE,,2,0,2,26
-math/lct-l042-mathlib,instances/lct-l042-mathlib.json,bb357ed61307b1a825484b696e2cd91ba35522bf915ac060a6aa165673615a70,lct-l042,mathlib,lct,ℤ,8,2,2,2,1,1,OPTIMAL,3,3,1,0,0
-math/lct-l045-mathlib,instances/lct-l045-mathlib.json,39bdfe9a75ab01dadbcdda3f9af5617a950650067efd443bddf7d2baa66c085f,lct-l045,mathlib,lct,ℤ,8,2,2,2,1,1,OPTIMAL,3,3,1,0,0
-math/lct-l051-mathlib,instances/lct-l051-mathlib.json,a58357bf2dab8ec2fd1b3e27556e3e549b9242d5912c4923cf5c4ec1983bc8db,lct-l051,mathlib,lct,ℤ,8,2,2,2,1,1,OPTIMAL,3,3,1,0,0
-math/lct-l070-mathlib,instances/lct-l070-mathlib.json,6966d363ed05dadcfa3ae6b7059b8671366381e5d80adba022ecf27bc3ce4d3a,lct-l070,mathlib,lct,ℝ,24,3,4,2,1,1,OPTIMAL,2,2,16,0,0
-math/lct-l070-infeasible,instances/lct-l070-infeasible.json,a39a06aa8fb95e95f48941e7652ff19417ed2dca24be0eaa080f8646a8b1db4c,lct-l070,infeasible,lct,ℝ,12,3,4,1,1,0,INFEASIBLE,,2,0,2,4
-math/lct-l073-mathlib,instances/lct-l073-mathlib.json,19366543b8d1c27124fba172d47418f702b3cd7d7b73b9f0bfd3e9db26aec094,lct-l073,mathlib,lct,ℝ,12,3,2,2,1,1,OPTIMAL,4,4,1,0,0
-math/lct-l073-infeasible,instances/lct-l073-infeasible.json,218cdedc24613682cc6b7a85d3dd0299c57dca2d6239442ec9090fb5d9f0c910,lct-l073,infeasible,lct,ℝ,6,3,2,1,1,0,INFEASIBLE,,4,0,2,20
-math/lct-l081-mathlib,instances/lct-l081-mathlib.json,1ddb7945ae56e0f0329818736cf809c794794d268f8ae02094303a90bf96fb77,lct-l081,mathlib,lct,ℝ,30,3,5,2,1,1,OPTIMAL,2,2,1,0,0
-math/lct-l081-infeasible,instances/lct-l081-infeasible.json,97572ec88490c653450de5281f1cf1402da034a695c28114cf32e80b35bb59ec,lct-l081,infeasible,lct,ℝ,15,3,5,1,1,0,INFEASIBLE,,2,0,3,2488
-math/lct-l089-mathlib,instances/lct-l089-mathlib.json,85f21e187fe151d19131e2b72da1672fae7d724ae5688a0f6b6d00f5ce35ed21,lct-l089,mathlib,lct,ℚ,40,4,5,2,1,1,OPTIMAL,3,3,333,0,0
-math/lct-l089-infeasible,instances/lct-l089-infeasible.json,d7091bce09e10885e7a2a2fb2deaaf9977fc83aa76c80b2053fecde6c1e902fb,lct-l089,infeasible,lct,ℚ,20,4,5,1,1,0,INFEASIBLE,,3,0,3,20
-math/lct-l093-mathlib,instances/lct-l093-mathlib.json,46c82652bb4b85c23a67ad3ebef053d9c031a1ae71e658d04492fca4c605ca1a,lct-l093,mathlib,lct,ℚ,40,4,5,2,1,1,OPTIMAL,3,2,630,0,0
-math/lct-l093-infeasible,instances/lct-l093-infeasible.json,95bdc7f9469574a6fc700e1d0e9491d5f416bdfa0c5da9bdb6f01fc579fe50b8,lct-l093,infeasible,lct,ℚ,20,4,5,1,1,0,INFEASIBLE,,2,0,2,3
-math/lct-l111-mathlib,instances/lct-l111-mathlib.json,94910474629c0aaa24eb5602096cb2ef2f0b5b9a6ad89dcc17046cf2b62cd6d4,lct-l111,mathlib,lct,ℤ,3,1,3,1,1,1,OPTIMAL,1,1,1,0,0
-math/lct-l113-mathlib,instances/lct-l113-mathlib.json,4a9038adf118037e0eeb2002611988e3f8e59c0617489cd9c024edeefb6c3a22,lct-l113,mathlib,lct,ℤ,4,1,4,1,1,1,OPTIMAL,1,1,1,0,0
-math/lct-l115-mathlib,instances/lct-l115-mathlib.json,85172c192646712614731031593cc2b909336e75847aaa3582a1620645cc1d91,lct-l115,mathlib,lct,ℤ,8,2,4,1,1,1,OPTIMAL,1,1,3,0,0
-math/lct-l118-mathlib,instances/lct-l118-mathlib.json,299e87009b63e95eb8750a6d0ac2e0a7f09a3d6b80d11c4b655fc6419462dc28,lct-l118,mathlib,lct,ℚ,24,2,6,2,1,1,OPTIMAL,2,2,1,0,0
-math/lct-l118-infeasible,instances/lct-l118-infeasible.json,3ea8d2249b6f82315897a56fa79e87db5fc9014bbe8f4fe71aa748c107814c27,lct-l118,infeasible,lct,ℚ,12,2,6,1,1,0,INFEASIBLE,,2,0,2,20
-math/lct-l122-mathlib,instances/lct-l122-mathlib.json,d77b8f4a2bca80c9cea43a534739dd989e56164b395b75ef2e2659632f5d7203,lct-l122,mathlib,lct,α with [CommRing],12,2,6,1,1,1,OPTIMAL,1,1,1,0,0
-math/lct-l125-mathlib,instances/lct-l125-mathlib.json,69645ec89d6b2c569bdb819572a4b132f52454c796811530401fa844cbdb3f6b,lct-l125,mathlib,lct,ℚ,10,1,5,2,1,1,OPTIMAL,2,2,1,0,0
-math/lct-l128-mathlib,instances/lct-l128-mathlib.json,41f93fd7ec6f255186b23169271d5df6b253b61082b466001165c28dd9a833b5,lct-l128,mathlib,lct,ℤ,6,1,6,1,1,1,OPTIMAL,1,1,1,0,0
-math/lct-l248-mathlib,instances/lct-l248-mathlib.json,bb549e53c7cd1492f3a59ed764a5c8bda7be32e3b40b5d52589339412044f93f,lct-l248,mathlib,lct,ℤ,8,2,2,2,1,1,OPTIMAL,2,2,1,0,0
-math/lct-l255-mathlib,instances/lct-l255-mathlib.json,0d823a61218db8eec6a0ba690e036683164e7b5cc290151557d0ab7578486c3b,lct-l255,mathlib,lct,ℤ,6,2,3,1,1,1,OPTIMAL,0,0,1,0,0
-math/lct-l358-mathlib,instances/lct-l358-mathlib.json,19c8f8cfda462c94cbfe9ec6be09fb3d3ecc173441bdeda03ace9c056c174122,lct-l358,mathlib,lct,ℚ,64,2,16,2,2,1,OPTIMAL,2,2,1000+,0,0
-math/lct-l358-infeasible,instances/lct-l358-infeasible.json,c5566544b250768d6bf509b15f1e8a6f23e8a9e5d9bab0158f5ae037efa83715,lct-l358,infeasible,lct,ℚ,32,2,16,1,2,0,INFEASIBLE,,2,0,1,1
-math/lcdoc-l238-mathlib,instances/lcdoc-l238-mathlib.json,f97f36aa64c40171f67417500ab90bbf13c9e20f6c022109aec8c646087f68c9,lcdoc-l238,mathlib,lcdoc,ℤ,10,2,5,1,1,1,OPTIMAL,1,1,1,0,0
-math/lcdoc-l245-mathlib,instances/lcdoc-l245-mathlib.json,1d2b5d3894de0de333277f4d1fc40d7639bfee52f610d61c843771c73c1571b9,lcdoc-l245,mathlib,lcdoc,R with [CommRing],3,1,3,1,1,1,OPTIMAL,1,1,1,0,0
-math/polyrith-l199-mathlib,instances/polyrith-l199-mathlib.json,2241d4d714c08198abefb4736ee0012c0e7b4f1f7fb0714355ab9a55d569d6c4,polyrith-l199,mathlib,polyrith,ℤ,3,1,3,1,1,1,OPTIMAL,1,1,1,0,0
-math/polyrith-l384-mathlib,instances/polyrith-l384-mathlib.json,67a5e95447dcb4a9a8a2f0e3ec71e2f6df9b7da814c365e71d4613f268846a90,polyrith-l384,mathlib,polyrith,ℤ,2,1,2,1,1,1,OPTIMAL,1,1,1,0,0
-math/polyrith-l404-mathlib,instances/polyrith-l404-mathlib.json,48f828e9867d3f711c2e31616746b96a97a09ac87375e98741938f36573beadc,polyrith-l404,mathlib,polyrith,ℤ,2,1,2,1,1,1,OPTIMAL,1,1,1,0,0
-math/polyrith-l424-mathlib,instances/polyrith-l424-mathlib.json,2444e321449cb1e1a4bee6928c27ea4708df38e6aa7c343d1baa3fc6b9f36b8c,polyrith-l424,mathlib,polyrith,ℤ,2,2,1,1,1,1,OPTIMAL,1,1,1,0,0
-math/polyrith-l434-mathlib,instances/polyrith-l434-mathlib.json,c59bbef2e4943cb625a4c0d42057f87fd5a57d35f2b536d3b1016e381c45dda5,polyrith-l434,mathlib,polyrith,R with [CommRing],2,1,2,1,1,1,OPTIMAL,1,1,1,0,0
-math/polyrith-l444-mathlib,instances/polyrith-l444-mathlib.json,8702499caef3aec50580840333066de2358c674038e4098ad3f55b12bca93f83,polyrith-l444,mathlib,polyrith,R with [CommRing],1,1,1,1,1,1,OPTIMAL,1,1,1,0,0
-math/timeout-l086-opt,instances/timeout-l086-opt.json,5e96a249f65fc55f89204d75aa7e2e34746dc1b6777bc45bcd05aa5954b71baf,timeout-l086,opt,timeout,ℤ,60,10,6,1,1,1,OPTIMAL,1,1,1,0,0
+math/lct-l021-mathlib,instances/lct-l021-mathlib.json,0c8515096f5b478249a6efce623fceff6363d4f33e22bb6e00283d01c62df629,lct-l021,mathlib,lct,ℤ,3,1,3,1,1,1,OPTIMAL,1,1,1,0,0
+math/lct-l027-mathlib,instances/lct-l027-mathlib.json,6cf3bf2bf73d26074e0efde83fd5654161190302b61f08f4806377378b03609d,lct-l027,mathlib,lct,ℤ,8,2,2,2,1,1,OPTIMAL,2,2,1,0,0
+math/lct-l030-mathlib,instances/lct-l030-mathlib.json,7d6596e4dedbee65871f60a19d05356577a7a92468981a0a10087d2e57d890f7,lct-l030,mathlib,lct,ℤ,12,2,3,2,1,1,OPTIMAL,2,2,1,0,0
+math/lct-l030-infeasible,instances/lct-l030-infeasible.json,4ece29a68e9c455a2ef7fd5c29479f43c4a3d6a2f4c694719b411de90f19ece3,lct-l030,infeasible,lct,ℤ,6,2,3,1,1,0,INFEASIBLE,,2,0,2,2
+math/lct-l036-mathlib,instances/lct-l036-mathlib.json,51e7671a8e6204e88a69c17eeada9e6b41162910045ad0b03d06ceb066ba3e54,lct-l036,mathlib,lct,ℤ,12,2,3,2,1,1,OPTIMAL,2,2,1,0,0
+math/lct-l036-infeasible,instances/lct-l036-infeasible.json,c307894dee2f87176cdcfe63ea25c12abaa20ba55c5032efe43319e624ed20c5,lct-l036,infeasible,lct,ℤ,6,2,3,1,1,0,INFEASIBLE,,2,0,2,26
+math/lct-l042-mathlib,instances/lct-l042-mathlib.json,d528f1f6b4acebc4d04b710410142bb15b96534ee17a2a4523451329993a9e15,lct-l042,mathlib,lct,ℤ,8,2,2,2,1,1,OPTIMAL,3,3,1,0,0
+math/lct-l045-mathlib,instances/lct-l045-mathlib.json,84e73b9034107c02c9ce5aab61ec145bea42a9648aaab6a433368be623bc77fb,lct-l045,mathlib,lct,ℤ,8,2,2,2,1,1,OPTIMAL,3,3,1,0,0
+math/lct-l051-mathlib,instances/lct-l051-mathlib.json,ac17d25a789675c05bf032b2979ef89dc04940e377b3ba82b5a0485a391b869c,lct-l051,mathlib,lct,ℤ,8,2,2,2,1,1,OPTIMAL,3,3,1,0,0
+math/lct-l070-mathlib,instances/lct-l070-mathlib.json,ea5cc07b6ea1d8bf017d33881c531396babb4ad4ada788ad95edbc863b063ceb,lct-l070,mathlib,lct,ℝ,24,3,4,2,1,1,OPTIMAL,2,2,16,0,0
+math/lct-l070-infeasible,instances/lct-l070-infeasible.json,d5f06a0bdae29e917349802d8b0afd5139ca3fabb64bad6043a37c66dc7faf5e,lct-l070,infeasible,lct,ℝ,12,3,4,1,1,0,INFEASIBLE,,2,0,2,4
+math/lct-l073-mathlib,instances/lct-l073-mathlib.json,ecb2fedf3554244b846dc5679ffb18c421c2e8aa0471eca3ed7120dbb0c05473,lct-l073,mathlib,lct,ℝ,12,3,2,2,1,1,OPTIMAL,4,4,1,0,0
+math/lct-l073-infeasible,instances/lct-l073-infeasible.json,571845e771c7345a47dd956c189d58021b69e7267e7eb62814c265d2eac0800a,lct-l073,infeasible,lct,ℝ,6,3,2,1,1,0,INFEASIBLE,,4,0,2,20
+math/lct-l081-mathlib,instances/lct-l081-mathlib.json,3715eb492b9276b2918af9fa3c505d70c96170b9c60c18cdd04d23d0e77ce9e9,lct-l081,mathlib,lct,ℝ,30,3,5,2,1,1,OPTIMAL,2,2,1,0,0
+math/lct-l081-infeasible,instances/lct-l081-infeasible.json,219295cdcdb8a5a910854b7c8101a680033c7f03a90caaba3a754b1400488bdb,lct-l081,infeasible,lct,ℝ,15,3,5,1,1,0,INFEASIBLE,,2,0,3,2488
+math/lct-l089-mathlib,instances/lct-l089-mathlib.json,8a79dd194187390cc17cd2c06fd3b056083d17ed648663b4d6a80242bb6a05ea,lct-l089,mathlib,lct,ℚ,40,4,5,2,1,1,OPTIMAL,3,3,333,0,0
+math/lct-l089-infeasible,instances/lct-l089-infeasible.json,c9933e725df53b3a4ff65cdb44468197fa42f970b1a03d22de6563fdf766e526,lct-l089,infeasible,lct,ℚ,20,4,5,1,1,0,INFEASIBLE,,3,0,3,20
+math/lct-l093-mathlib,instances/lct-l093-mathlib.json,9d1ac31b96e1ce0143c46a881fd8a25b38cb0c2e900969e4ac0a5d5394b45546,lct-l093,mathlib,lct,ℚ,40,4,5,2,1,1,OPTIMAL,3,2,630,0,0
+math/lct-l093-infeasible,instances/lct-l093-infeasible.json,91408fee0164fe8da967b30ba849773d56dd73c6391e70f4aa089a63822ebf8f,lct-l093,infeasible,lct,ℚ,20,4,5,1,1,0,INFEASIBLE,,2,0,2,3
+math/lct-l111-mathlib,instances/lct-l111-mathlib.json,1908dcc432d5415a48d5d3e1b7d9785bd5cd8b47703096b5adc385c68370e4f4,lct-l111,mathlib,lct,ℤ,3,1,3,1,1,1,OPTIMAL,1,1,1,0,0
+math/lct-l113-mathlib,instances/lct-l113-mathlib.json,c925374e85f2e0da80f3717f5c2c3005ea5bd1e3ac380eaaa833c0166f1e926a,lct-l113,mathlib,lct,ℤ,4,1,4,1,1,1,OPTIMAL,1,1,1,0,0
+math/lct-l115-mathlib,instances/lct-l115-mathlib.json,85d01bdace942f06ff0b3849a9dcfb11cfa9a04db75e94545b827c1b00fa9ef9,lct-l115,mathlib,lct,ℤ,8,2,4,1,1,1,OPTIMAL,1,1,3,0,0
+math/lct-l118-mathlib,instances/lct-l118-mathlib.json,3eac38216c1f0aba0fd2a628d9e45b41f798a7a7b5eb1c87da65b348421ab236,lct-l118,mathlib,lct,ℚ,24,2,6,2,1,1,OPTIMAL,2,2,1,0,0
+math/lct-l118-infeasible,instances/lct-l118-infeasible.json,414bc946a74f8262416e7cc71b37de9134b653d2573d2208a5df9e5893f2edbb,lct-l118,infeasible,lct,ℚ,12,2,6,1,1,0,INFEASIBLE,,2,0,2,20
+math/lct-l122-mathlib,instances/lct-l122-mathlib.json,a50c69af70e747242b7b12c9f7c7285d266f4a1b7f9b1f9230371f5cf9681832,lct-l122,mathlib,lct,α with [CommRing],12,2,6,1,1,1,OPTIMAL,1,1,1,0,0
+math/lct-l125-mathlib,instances/lct-l125-mathlib.json,07672f071002fbeeebb0ca906d50fda59b4f30c156f888345e7a7c4305c3f211,lct-l125,mathlib,lct,ℚ,10,1,5,2,1,1,OPTIMAL,2,2,1,0,0
+math/lct-l128-mathlib,instances/lct-l128-mathlib.json,5c0d0f0e06b29dbd95026cd9361a56fcfad9e7f687658385564b12ba9d344fdf,lct-l128,mathlib,lct,ℤ,6,1,6,1,1,1,OPTIMAL,1,1,1,0,0
+math/lct-l248-mathlib,instances/lct-l248-mathlib.json,9f45e01b08593863361eaa6729cab844280d6fef7e1a02b3a452243d8597189d,lct-l248,mathlib,lct,ℤ,8,2,2,2,1,1,OPTIMAL,2,2,1,0,0
+math/lct-l255-mathlib,instances/lct-l255-mathlib.json,2a9e6aec17deb1257c170fd53afbc72e6d41bd636cd6c89f3eb46360de3a6d4b,lct-l255,mathlib,lct,ℤ,6,2,3,1,1,1,OPTIMAL,0,0,1,0,0
+math/lct-l358-mathlib,instances/lct-l358-mathlib.json,67f342efcd0906ceb1421870a8f4fb0086f2e5533e795597064d5016044d12b1,lct-l358,mathlib,lct,ℚ,64,2,16,2,2,1,OPTIMAL,2,2,1000+,0,0
+math/lct-l358-infeasible,instances/lct-l358-infeasible.json,065477b71bfc586dd2fc9087b823f7a409ec21742252b3eb1c067d7ce69e8993,lct-l358,infeasible,lct,ℚ,32,2,16,1,2,0,INFEASIBLE,,2,0,1,1
+math/lct-l483-mathlib,instances/lct-l483-mathlib.json,6b9974d77e478e2ad9fe9410b6d9718abe77652d68484fde3b7bc7e8ce9fd585,lct-l483,mathlib,lct,ℤ (ℕ variables cast to ℤ),10,2,5,1,1,1,OPTIMAL,1,1,2,0,0
+math/lcdoc-l238-mathlib,instances/lcdoc-l238-mathlib.json,7b728c95fbaf22857c9b472d6c845920282b437d5c374bf804a249d7adeddb09,lcdoc-l238,mathlib,lcdoc,ℤ,10,2,5,1,1,1,OPTIMAL,1,1,1,0,0
+math/lcdoc-l245-mathlib,instances/lcdoc-l245-mathlib.json,c0599b4f6988e6dedf023d4593824df9d16589802ca48ebc990727f315b335ea,lcdoc-l245,mathlib,lcdoc,R with [CommRing],3,1,3,1,1,1,OPTIMAL,1,1,1,0,0
+math/polyrith-l199-mathlib,instances/polyrith-l199-mathlib.json,2024e388cf97beb32dde46f1c845dc9108017868473c88823be322ad23472fd6,polyrith-l199,mathlib,polyrith,ℤ,3,1,3,1,1,1,OPTIMAL,1,1,1,0,0
+math/polyrith-l384-mathlib,instances/polyrith-l384-mathlib.json,7e7c74fdf7906211eb9c1ec664c1738a2263a3946051f07e09d08a0a80e909d1,polyrith-l384,mathlib,polyrith,ℤ,2,1,2,1,1,1,OPTIMAL,1,1,1,0,0
+math/polyrith-l404-mathlib,instances/polyrith-l404-mathlib.json,d8b41212987c11d5196c0ee49201a2840c90e50e18e1725992bd9419b1cf1467,polyrith-l404,mathlib,polyrith,ℤ,2,1,2,1,1,1,OPTIMAL,1,1,1,0,0
+math/polyrith-l424-mathlib,instances/polyrith-l424-mathlib.json,b8f39c296dc0831cf295e805d0ba017d96be9bd6381ca8e64b387384b2615a85,polyrith-l424,mathlib,polyrith,ℤ,2,2,1,1,1,1,OPTIMAL,1,1,1,0,0
+math/polyrith-l434-mathlib,instances/polyrith-l434-mathlib.json,60bd37f97787ae665c0b94d0177eeab7c5a374cf3aa5637b933c7984157ee1b6,polyrith-l434,mathlib,polyrith,R with [CommRing],2,1,2,1,1,1,OPTIMAL,1,1,1,0,0
+math/polyrith-l444-mathlib,instances/polyrith-l444-mathlib.json,8209466cb15e5849bb4b4f762d2f52e688cae8ef5c18f089f325758320159fe4,polyrith-l444,mathlib,polyrith,R with [CommRing],1,1,1,1,1,1,OPTIMAL,1,1,1,0,0
+math/timeout-l086-opt,instances/timeout-l086-opt.json,f650b0463297d100b41418da0e830b581cb52ec4cc066af3acecdaf66b806ff2,timeout-l086,opt,timeout,ℤ,60,10,6,1,1,1,OPTIMAL,1,1,1,0,0

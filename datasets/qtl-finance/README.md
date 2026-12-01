@@ -52,26 +52,36 @@ equal notional per open position. A book is valid when its net dollar exposure, 
 (and, in one family, every GICS sector's net position) are within tolerance and at least `k`
 positions are open.
 
-- **62 instances** (57 feasible, 5 proven infeasible) on nested universes
+- **65 instances** (60 feasible, 5 proven infeasible) on nested universes
   of N = 16, 24, 32 and 48 stocks (16 to 48 trits).
 - Two families: *dollar + beta neutral* (`db`) and *dollar + beta + sector neutral* (`dbs`). Each
-  `(N, family, k)` group has a tolerance ladder from loose (net beta within ±0.25) down to the
-  proven optimum, plus instances that are provably infeasible.
-- Every reference answer is exact: an exhaustive count of all 3^16 = 43,046,721 books
-  for N = 16, OR-Tools CP-SAT optimality proofs for N >= 24, and an exact meet-in-the-middle
-  search for fully invested books. Every witness is checked by `qflux.core.check`.
+  `(N, family, k)` group has a tolerance ladder from loose (net beta within v* + 0.25) down to the
+  proven optimum v*, plus instances that are provably infeasible.
+- **What the reference solutions are, plainly.** In 19 of the 20 feasible groups the proven
+  minimum beta exposure is v* = 0: an exactly beta-neutral book (in the integer 0.01-beta units)
+  exists, so proving optimality is immediate once such a book is found. The one exception is
+  n16-dbs-k10 (v* = 1): with dollars and every sector neutral, at most 10 of the 16
+  positions can be open, and at that size no exactly beta-neutral book exists. What is not trivial is
+  the exact count of all 3^16 = 43,046,721 books for N = 16, the infeasibility proofs, and
+  the canonical witness (the lexicographically smallest optimal book, which every method must agree
+  on). CP-SAT (OR-Tools) gives the proofs for N >= 24; an exact meet-in-the-middle count covers the
+  fully invested books. Every witness is checked by `qflux.core.check`.
 - For N = 16 the card reports exactly how rare hedged books are. Of the 43,046,721 possible books,
   **5,874** are exactly dollar- and beta-neutral with at least 12 positions open, and
   only **2** (a book and its mirror image) are also sector-neutral with at least 8 open.
-- **Science check.** Did the 2016 hedge hold in 2017? The answer is *partly*. In sample, every
-  reference book has |beta| <= 0.001251. Out of sample, the
-  11 distinct reference books had a mean 2017 |beta| of 0.042
-  (largest 0.079). Random dollar-neutral books with the same number of open
-  positions had a median 2017 |beta| of 0.060 on average. The market itself has beta
-  1.0. Over the exact N = 16 populations, the in-sample-hedged books' median 2017 |beta| is
-  0.46 to 0.50 times that of all dollar-neutral books. The hedge cut
-  out-of-sample beta roughly in half, but it did not make the books market-neutral, and single books
-  can do worse than a random book (8 of 11 beat the random median).
+- **Science check: did the 2016 hedge hold in 2017?** In sample, every reference book has |beta| <=
+  0.0018 (its integer exposure v* plus the rounding residue). Out of sample, the 12 distinct reference books have a mean
+  2017 |beta| of 0.042 (largest 0.079). Each 2017 beta is estimated from 251 daily returns with an
+  OLS standard error of 0.022 to 0.063, and **9 of the 12 are within 1.96 standard errors of
+  zero**: most books are statistically consistent with zero 2017 beta. The other 3 are
+  significantly negative. Even a truly neutral book would show a mean |beta| of about
+  0.027 from estimation noise alone. Random dollar-neutral books with the same number of open positions
+  have a median 2017 |beta| of 0.062 on average; 8 of the 12 books are below the random
+  median, 2 are at it (within two binomial standard errors of the 1,000-draw estimate) and
+  2 are above. Over the exact N = 16 populations, 70 % to 80 % of the in-sample-hedged
+  books are consistent with zero 2017 beta, against 45 % of all dollar-neutral books: the
+  hedge removed much of the 2017 market exposure, but not all of it (details below). The market
+  itself has beta 1.0.
 
 ## Sources and licences
 
@@ -96,11 +106,13 @@ is not affiliated with or endorsed by S&P Dow Jones Indices.
 ## Collection
 
 No new measurements were made. The price file holds daily open, high, low, close and volume for
-505 tickers from 2013-02-08 to 2018-02-07. Under the usual attribution these are S&P 500 stocks; the file
-itself does not say how the list of tickers was chosen, where the prices come from, or whether
-closes are adjusted for dividends. The constituents file is a scrape of Wikipedia's constituents
-table (sector = GICS sector). A GitHub Action in its repository checks Wikipedia daily and commits
-changes. We use the version at the pinned commit, retrieved on 2026-11-30.
+505 tickers from 2013-02-08 to 2018-02-07. Under the usual attribution these are S&P 500 stocks. The
+file does not say how the list of tickers was chosen, where the prices come from, or whether closes
+are adjusted for dividends, but its contents show that the list is a single late snapshot: all
+505 tickers trade up to the last date (0 end early), and 6 tickers first trade in 2017
+(HLT 2017-01-04, DXC 2017-04-03, BHGE 2017-07-03, BHF 2017-07-17, DWDP 2017-09-01, APTV 2017-12-05). See *Known limitations*. The constituents file is a scrape of Wikipedia's
+constituents table (sector = GICS sector). A GitHub Action in its repository checks Wikipedia daily
+and commits changes. We use the version at the pinned commit, retrieved on 2026-11-30.
 
 ## Processing
 
@@ -113,7 +125,9 @@ unless `--retime` is given.
 2. **Bad prints.** A close that jumps more than 25 % from the previous close and returns to within
    5 % of it the next day is treated as missing. The rule flags 4 closes in the whole file
    (`data/flagged_prices.csv`). 9 rows have a close outside the day's low-high range; they are
-   counted but kept.
+   counted but kept. Large moves that do not revert are kept as returns (26 returns above
+   20 % in absolute value in 2016 and 25 in 2017 among the complete names, 1 of them in the
+   selected names); some of them are unadjusted corporate actions (see *Known limitations*).
 3. **Returns.** Daily simple returns close-to-close on the file's trading calendar. Formation window:
    252 returns dated in 2016 (first base close 2015-12-31). Out-of-sample window: 251
    returns dated in 2017 (base close 2016-12-30). A name enters a window only if all its closes in it are present
@@ -124,45 +138,82 @@ unless `--retime` is given.
    instance coefficient is `floor(100 * beta_2016 + 0.5)`. Across the 490 names complete in both years, the
    correlation of 2016 and 2017 betas is 0.729.
 5. **Universe.** Names are ranked by 2016 average daily dollar volume (close x volume). We keep a
-   ticker only if it appears in `constituents.csv`, and keep one ticker per SEC CIK (the more liquid
-   share class). Universe N is the first N names, so the universes are nested. Of the 493 names, 348
-   have a sector row and 345 are eligible after the CIK rule. Skipped above the N = 48 cutoff:
-   FB (ticker not in current constituents.csv); GOOG (same CIK as GOOGL (second share class)); AGN (ticker not in current constituents.csv); PCLN (ticker not in current constituents.csv); CELG (ticker not in current constituents.csv). All selected names are also complete in 2017; the build asserts this, it is not a selection rule.
+   ticker only if it appears in `constituents.csv` and its row passes the **constituent check**: a
+   row is flagged when its `Founded` year is later than the year of the ticker's first close, or its
+   `Date added` is later than the price file's last date. Such a row may describe a different,
+   later company that reuses the ticker, or a company that left the index and re-joined it; the rule
+   cannot tell which, so flagged names are not eligible (8 rows: EQT: Date added 2022-10-03 is after the price file's last date 2018-02-07; FOX: Founded 2019 but prices from 2013-06-19; Date added 2019-03-19 is after the price file's last date 2018-02-07; FOXA: Founded 2019 but prices from 2013-06-19; Date added 2019-03-19 is after the price file's last date 2018-02-07; ILMN: Date added 2026-09-21 is after the price file's last date 2018-02-07; IR: Date added 2020-03-03 is after the price file's last date 2018-02-07; PCG: Date added 2022-10-03 is after the price file's last date 2018-02-07; TPR: Founded 2017 but prices from 2013-02-08; TROW: Date added 2019-07-29 is after the price file's last date 2018-02-07). None of
+   them ranks inside the universes. We keep one ticker per SEC CIK (the more liquid share class).
+   Universe N is the first N names, so the universes are nested. Of the 493 names, 348 have
+   a sector row and 338 are eligible after the constituent check and the CIK rule. Skipped above the
+   N = 48 cutoff: FB (ticker not in current constituents.csv); GOOG (same CIK as GOOGL (second share class)); AGN (ticker not in current constituents.csv); PCLN (ticker not in current constituents.csv); CELG (ticker not in current constituents.csv). All selected names are also complete in 2017; the build asserts this, it
+   is not a selection rule.
 6. **Instances** (`hedgedWithin`, one JSON file each, ids `finance/sp500-n<N>-<family>-k<k>-tol<tol>`):
    - factor `dollars` = all 1s, tol 0 (#long = #short);
    - factor `beta` = the coefficients above. Its tol is in units of 0.01 beta times one position's
      notional;
    - family `dbs` adds one factor per GICS sector present (1 for names in that sector), tol 0;
-   - `k` in {N/2, 3N/4}, and also k = N (fully invested) for `db`;
-   - **ladder:** tol = v* + {25, 5, 0}, where v* is the proven minimum of |Σ beta_coef·s| subject to
+   - `k` in {N/2, 3N/4}, and also k = N (fully invested) for `db`. For `dbs`, also the sector-parity
+     bound k_par (below) when the beta constraint binds there;
+   - **ladder:** tol = v* + { 25, 5, 0 }, where v* is the proven minimum of abs(Σ beta_coef·s) subject to
      the other constraints;
-   - **infeasible instances:** a whole group whose non-beta constraints already admit no book (marked
-     at the loosest rung), and the *capacity boundary* of the sector family. CP-SAT finds the largest
-     k with an exactly neutral book (k_max = 8, 18, 28, 42 for N = 16, 24, 32, 48). The
-     instance asks for k_max + 1, which is proven INFEASIBLE.
+   - **sector-parity bound.** Dollar neutrality makes the number of open positions even, and every
+     sector (tol 0) must be half long and half short, so a sector of n names can hold at most
+     n - (n mod 2) open positions. Summed over sectors this gives k_par = 10, 18, 28, 42 for N = 16, 24, 32, 48,
+     whatever the beta tolerance. With beta also exactly neutral (tol 0), CP-SAT finds at most
+     8, 18, 28, 42 open positions. So the beta constraint lowers the capacity only for N = 16; for
+     N = 24, 32, 48 the capacity is the parity bound itself:
+
+| N | parity bound (most open positions with dollars and every sector neutral) | most open with beta also exactly neutral (tol 0) | min abs beta exposure at the parity bound | beta binds |
+|---|---|---|---|---|
+| 16 | 10 | 8 | 1 | yes |
+| 24 | 18 | 18 | 0 | no |
+| 32 | 28 | 28 | 0 | no |
+| 48 | 42 | 42 | 0 | no |
+
+   - **infeasible instances, two kinds.** (a) *The beta constraint binds* (tol = v* - 1, possible only
+     where v* > 0): `sp500-n16-dbs-k10-tol0`. On the 16-name universe, dollar and sector parity allow
+     10 open positions, but the best such book has abs(beta exposure) = 1, so tol 0 is infeasible.
+     This is the capacity boundary of the sector family, and the only boundary where beta matters. (b) *The
+     non-beta constraints admit no book* (k above the parity bound), proven INFEASIBLE by CP-SAT and
+     marked at the loosest rung (tol 25) because no beta tolerance can help: `sp500-n16-dbs-k12-tol25`, `sp500-n24-dbs-k19-tol25`, `sp500-n32-dbs-k29-tol25`, `sp500-n48-dbs-k43-tol25`.
+     For N >= 24 these sit at k_par + 1, the parity boundary.
    - BEG penalty weights for the compiler (the checker ignores them): λ = 100 for the 0/1
      factors, λ = 1 for beta, μ = 100.
 7. **Reference solver.**
    - **N = 16:** every one of the 3^16 books, by meet in the middle with numpy (5,196,627
      dollar-neutral books, 12.1 %). This gives the exact count of books satisfying
      each instance and its v*. CP-SAT is run as well and must agree.
-   - **N >= 24:** OR-Tools CP-SAT minimises |beta exposure| and proves optimality (time limit 60 s
-     per solve; no solve hit it). A redundant constraint (open count = 2 × #long) lets it prove
-     parity infeasibility.
-   - **Fully invested books (k = N):** an exact meet-in-the-middle search over all 2^N sign vectors.
+   - **N >= 24:** OR-Tools CP-SAT minimises abs(beta exposure) and proves optimality or infeasibility
+     (time limit 60 s per solve; every solve returned a proof inside it, otherwise the
+     build stops). Because v* = 0 in every feasible N >= 24 group, the optimality proof is immediate
+     once a zero-exposure book is found. A redundant constraint (open count even) lets CP-SAT prove parity infeasibility.
+   - **Fully invested books (k = N):** an exact meet-in-the-middle search over all 2^N sign vectors
+     gives v* and the number of optimal books (`optimal_books`). CP-SAT is run as well and must find
+     the same v* and the same canonical witness.
    - **Witness:** the *lexicographically smallest* optimal book (-1 < 0 < +1, in `data.tickers`
-     order). It is found trit by trit with CP-SAT feasibility proofs, or read from the enumeration,
-     so it does not depend on solver luck. The build asserts that `qflux.core.check` accepts every
-     witness.
+     order). It is found trit by trit with CP-SAT feasibility proofs, and cross-checked against the
+     enumeration (N = 16) or the meet-in-the-middle search (k = N), so it does not depend on solver
+     luck. The build asserts that `qflux.core.check` accepts every witness.
 8. **Out-of-sample test.** For each reference book with weights w = s / Σ|s|:
    - in-sample beta Σ w_i β_i,2016;
-   - out-of-sample beta Σ w_i β_i,2017 (by linearity, the OLS beta of the book's 2017 returns);
+   - out-of-sample beta Σ w_i β_i,2017 (by linearity, the OLS beta of the book's 2017 returns) and
+     its OLS standard error (independent, homoskedastic days; 251 returns, n - 2 degrees of
+     freedom) and t statistic. abs(t) < 1.96 counts as "consistent with zero beta". For a book
+     whose true beta is 0, abs(beta_hat) has mean sqrt(2/π)·SE and median 0.674·SE (the *noise-only*
+     level);
    - its 2017 correlation with the market, from the 2017 covariance matrix.
 
    These are compared with 1,000 random dollar-neutral books with the same number of open positions
-   (numpy `default_rng([20161231, N, open])`) and with the market. For N = 16 they are
+   (numpy `default_rng([20161231, N, open])`) and with the market. "% random with smaller abs beta"
+   is an estimate from 1,000 draws with binomial standard error sqrt(p(1-p)/1000); a book is
+   *at* the random median when it is within 2 standard errors of 50 %. For N = 16 the books are
    also compared with the exact populations: all books satisfying the tight instance versus all
    dollar-neutral books with at least k open.
+9. **Corporate-action sensitivity.** 6 large non-reverting one-day drops whose dates coincide with
+   publicly reported spin-offs are kept as returns (the source does not adjust for them). The build
+   re-estimates the market and the betas with these returns treated as missing and records the
+   change (`stats.json` → `corporate_action_sensitivity`; see *Known limitations*).
 
 ## Schema
 
@@ -176,12 +227,20 @@ unless `--retime` is given.
 | `data.tickers` | ticker of each trit position |
 | `assets[]` | ticker, security, sector, `beta_2016`, `beta_2017` (floats), `adv_2016_usd` |
 | `trit_meaning` | -1 short, 0 flat, +1 long |
-| `reference` | `method` (exhaustive / cp-sat / meet-in-the-middle), `feasible`, `status` (OPTIMAL / INFEASIBLE), `optimal`, `value` = v*, `lower_bound`, `witness` (or null), `seconds`, `objective`, `witness_rule`, `count` (N = 16: number of the 3^16 books satisfying this instance), `optimal_books` (k = N groups), `notes` |
+| `reference` | `method` (exhaustive / cp-sat / meet-in-the-middle), `feasible`, `status` (OPTIMAL / INFEASIBLE; INFEASIBLE is a solver proof, and for N = 16 also an exhaustive count of 0), `optimal`, `value` = v*, `lower_bound`, `witness` (or null), `seconds`, `objective`, `witness_rule`, `count` (N = 16: number of the 3^16 books satisfying this instance), `optimal_books` (k = N groups), `parity_bound` (k above the parity bound), `notes` |
 | `provenance` | dataset, source files, selection rule, rows, family |
 
+`optimal` is true when `value` is a proven optimum of the objective (minimum abs(beta exposure) subject to the
+other constraints), as in the sibling QTL datasets. That holds for every feasible instance and for the
+infeasible tol = v* - 1 instance (`value` = `lower_bound` = v* > tol). When the non-beta constraints
+admit no book, the objective has no feasible point: `value` and `lower_bound` are null and `optimal` is
+false, while `status` INFEASIBLE still records the proof.
+
 **`data/universe_2016.csv`**: one row per name with complete 2016 closes (493 rows).
-Columns: `ticker`, `in_constituents` (0/1), `gics_sector`, `security`, `cik`, `adv_2016_usd` (USD/day),
-`adv_rank_2016`, `selection_rank` (empty if excluded), `beta_2016`, `alpha_2016_daily`, `r2_2016`,
+Columns: `ticker`, `in_constituents` (0/1), `gics_sector`, `security`, `cik`, `constituent_check`
+(empty, or why the constituents row may describe a different company; see Processing step 5),
+`adv_2016_usd` (USD/day), `adv_rank_2016`, `selection_rank` (empty if excluded), `beta_2016`,
+`alpha_2016_daily`, `r2_2016`,
 `beta_coef_x100` (int), `complete_2017` (0/1) and `beta_2017` (empty if incomplete).
 
 **`data/returns_2016_2017.csv`**: one row per trading day of 2016 and 2017. Columns: `date`,
@@ -194,7 +253,7 @@ number of the 3^16 books on the N = 16 universe meeting the family's constraints
 **`data/flagged_prices.csv`**: `ticker`, `date`, `close`, `prev_close`, `next_close`, `rule`.
 
 **`stats.json`**: every number in this card. **`croissant.json`**: MLCommons Croissant 1.0
-metadata. It loads with `mlcroissant` (all five record sets were read in testing).
+metadata. It loads with `mlcroissant` 1.1.1, and all five record sets were read in testing.
 
 ## Universes
 
@@ -209,99 +268,105 @@ The tickers for N = 16 are AAPL, AMZN, MSFT, BAC, GOOGL, NFLX, WFC, JPM, GE, XOM
 
 ## Instances
 
-`count` is exact for N = 16. `value` is the proven minimum abs(net beta exposure) in 0.01-beta units.
-`seconds` is the wall time on the build machine. For N = 16 it is the shared enumeration time.
+`count` is exact for N = 16. `value` is the proven minimum abs(net beta exposure) in 0.01-beta units
+(v* = 0 in every feasible group except n16-dbs-k10 (v* = 1)). `seconds` is the wall time on the build machine.
+For N = 16 it is the shared enumeration time.
 
 | id | N | family | k | tol | feasible | reference optimum (min abs beta exposure) | method | books (of 3^16) | witness open | seconds |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `sp500-n16-db-k8-tol25` | 16 | db | 8 | 25 | yes | 0 | exhaustive | 773,960 | 12 | 2.543 |
-| `sp500-n16-db-k8-tol5` | 16 | db | 8 | 5 | yes | 0 | exhaustive | 167,846 | 12 | 2.543 |
-| `sp500-n16-db-k8-tol0` | 16 | db | 8 | 0 | yes | 0 | exhaustive | 15,320 | 12 | 2.543 |
-| `sp500-n16-db-k12-tol25` | 16 | db | 12 | 25 | yes | 0 | exhaustive | 299,098 | 12 | 2.543 |
-| `sp500-n16-db-k12-tol5` | 16 | db | 12 | 5 | yes | 0 | exhaustive | 64,888 | 12 | 2.543 |
-| `sp500-n16-db-k12-tol0` | 16 | db | 12 | 0 | yes | 0 | exhaustive | 5,874 | 12 | 2.543 |
-| `sp500-n16-db-k16-tol25` | 16 | db | 16 | 25 | yes | 0 | exhaustive | 1,590 | 16 | 2.543 |
-| `sp500-n16-db-k16-tol5` | 16 | db | 16 | 5 | yes | 0 | exhaustive | 302 | 16 | 2.543 |
-| `sp500-n16-db-k16-tol0` | 16 | db | 16 | 0 | yes | 0 | exhaustive | 60 | 16 | 2.543 |
-| `sp500-n16-dbs-k8-tol25` | 16 | dbs | 8 | 25 | yes | 0 | exhaustive | 452 | 8 | 2.543 |
-| `sp500-n16-dbs-k8-tol5` | 16 | dbs | 8 | 5 | yes | 0 | exhaustive | 98 | 8 | 2.543 |
-| `sp500-n16-dbs-k8-tol0` | 16 | dbs | 8 | 0 | yes | 0 | exhaustive | 2 | 8 | 2.543 |
-| `sp500-n16-dbs-k12-tol25` | 16 | dbs | 12 | 25 | **no** (INFEASIBLE) | n/a | exhaustive | 0 |  | 2.543 |
-| `sp500-n16-dbs-k9-tol0` | 16 | dbs | 9 | 0 | **no** (INFEASIBLE) | n/a | exhaustive | 0 |  | 2.543 |
-| `sp500-n24-db-k12-tol25` | 24 | db | 12 | 25 | yes | 0 | cp-sat |  | 20 | 0.197 |
-| `sp500-n24-db-k12-tol5` | 24 | db | 12 | 5 | yes | 0 | cp-sat |  | 20 | 0.197 |
-| `sp500-n24-db-k12-tol0` | 24 | db | 12 | 0 | yes | 0 | cp-sat |  | 20 | 0.197 |
-| `sp500-n24-db-k18-tol25` | 24 | db | 18 | 25 | yes | 0 | cp-sat |  | 20 | 0.224 |
-| `sp500-n24-db-k18-tol5` | 24 | db | 18 | 5 | yes | 0 | cp-sat |  | 20 | 0.224 |
-| `sp500-n24-db-k18-tol0` | 24 | db | 18 | 0 | yes | 0 | cp-sat |  | 20 | 0.224 |
+| `sp500-n16-db-k8-tol25` | 16 | db | 8 | 25 | yes | 0 | exhaustive | 773,960 | 12 | 1.381 |
+| `sp500-n16-db-k8-tol5` | 16 | db | 8 | 5 | yes | 0 | exhaustive | 167,846 | 12 | 1.381 |
+| `sp500-n16-db-k8-tol0` | 16 | db | 8 | 0 | yes | 0 | exhaustive | 15,320 | 12 | 1.381 |
+| `sp500-n16-db-k12-tol25` | 16 | db | 12 | 25 | yes | 0 | exhaustive | 299,098 | 12 | 1.381 |
+| `sp500-n16-db-k12-tol5` | 16 | db | 12 | 5 | yes | 0 | exhaustive | 64,888 | 12 | 1.381 |
+| `sp500-n16-db-k12-tol0` | 16 | db | 12 | 0 | yes | 0 | exhaustive | 5,874 | 12 | 1.381 |
+| `sp500-n16-db-k16-tol25` | 16 | db | 16 | 25 | yes | 0 | exhaustive | 1,590 | 16 | 1.381 |
+| `sp500-n16-db-k16-tol5` | 16 | db | 16 | 5 | yes | 0 | exhaustive | 302 | 16 | 1.381 |
+| `sp500-n16-db-k16-tol0` | 16 | db | 16 | 0 | yes | 0 | exhaustive | 60 | 16 | 1.381 |
+| `sp500-n16-dbs-k8-tol25` | 16 | dbs | 8 | 25 | yes | 0 | exhaustive | 452 | 8 | 1.381 |
+| `sp500-n16-dbs-k8-tol5` | 16 | dbs | 8 | 5 | yes | 0 | exhaustive | 98 | 8 | 1.381 |
+| `sp500-n16-dbs-k8-tol0` | 16 | dbs | 8 | 0 | yes | 0 | exhaustive | 2 | 8 | 1.381 |
+| `sp500-n16-dbs-k10-tol26` | 16 | dbs | 10 | 26 | yes | 1 | exhaustive | 110 | 10 | 1.381 |
+| `sp500-n16-dbs-k10-tol6` | 16 | dbs | 10 | 6 | yes | 1 | exhaustive | 28 | 10 | 1.381 |
+| `sp500-n16-dbs-k10-tol1` | 16 | dbs | 10 | 1 | yes | 1 | exhaustive | 2 | 10 | 1.381 |
+| `sp500-n16-dbs-k10-tol0` | 16 | dbs | 10 | 0 | **no** (INFEASIBLE: tol < v*) | 1 | exhaustive | 0 |  | 1.381 |
+| `sp500-n16-dbs-k12-tol25` | 16 | dbs | 12 | 25 | **no** (INFEASIBLE: k > parity bound 10) | n/a | exhaustive | 0 |  | 1.381 |
+| `sp500-n24-db-k12-tol25` | 24 | db | 12 | 25 | yes | 0 | cp-sat |  | 20 | 0.222 |
+| `sp500-n24-db-k12-tol5` | 24 | db | 12 | 5 | yes | 0 | cp-sat |  | 20 | 0.222 |
+| `sp500-n24-db-k12-tol0` | 24 | db | 12 | 0 | yes | 0 | cp-sat |  | 20 | 0.222 |
+| `sp500-n24-db-k18-tol25` | 24 | db | 18 | 25 | yes | 0 | cp-sat |  | 20 | 0.214 |
+| `sp500-n24-db-k18-tol5` | 24 | db | 18 | 5 | yes | 0 | cp-sat |  | 20 | 0.214 |
+| `sp500-n24-db-k18-tol0` | 24 | db | 18 | 0 | yes | 0 | cp-sat |  | 20 | 0.214 |
 | `sp500-n24-db-k24-tol25` | 24 | db | 24 | 25 | yes | 0 | meet-in-the-middle |  | 24 | 0.001 |
 | `sp500-n24-db-k24-tol5` | 24 | db | 24 | 5 | yes | 0 | meet-in-the-middle |  | 24 | 0.001 |
 | `sp500-n24-db-k24-tol0` | 24 | db | 24 | 0 | yes | 0 | meet-in-the-middle |  | 24 | 0.001 |
-| `sp500-n24-dbs-k12-tol25` | 24 | dbs | 12 | 25 | yes | 0 | cp-sat |  | 18 | 0.179 |
-| `sp500-n24-dbs-k12-tol5` | 24 | dbs | 12 | 5 | yes | 0 | cp-sat |  | 18 | 0.179 |
-| `sp500-n24-dbs-k12-tol0` | 24 | dbs | 12 | 0 | yes | 0 | cp-sat |  | 18 | 0.179 |
-| `sp500-n24-dbs-k18-tol25` | 24 | dbs | 18 | 25 | yes | 0 | cp-sat |  | 18 | 0.213 |
-| `sp500-n24-dbs-k18-tol5` | 24 | dbs | 18 | 5 | yes | 0 | cp-sat |  | 18 | 0.213 |
-| `sp500-n24-dbs-k18-tol0` | 24 | dbs | 18 | 0 | yes | 0 | cp-sat |  | 18 | 0.213 |
-| `sp500-n24-dbs-k19-tol0` | 24 | dbs | 19 | 0 | **no** (INFEASIBLE) | n/a | cp-sat |  |  | 0.273 |
-| `sp500-n32-db-k16-tol25` | 32 | db | 16 | 25 | yes | 0 | cp-sat |  | 30 | 0.295 |
-| `sp500-n32-db-k16-tol5` | 32 | db | 16 | 5 | yes | 0 | cp-sat |  | 30 | 0.295 |
-| `sp500-n32-db-k16-tol0` | 32 | db | 16 | 0 | yes | 0 | cp-sat |  | 30 | 0.295 |
-| `sp500-n32-db-k24-tol25` | 32 | db | 24 | 25 | yes | 0 | cp-sat |  | 30 | 0.340 |
-| `sp500-n32-db-k24-tol5` | 32 | db | 24 | 5 | yes | 0 | cp-sat |  | 30 | 0.340 |
-| `sp500-n32-db-k24-tol0` | 32 | db | 24 | 0 | yes | 0 | cp-sat |  | 30 | 0.340 |
-| `sp500-n32-db-k32-tol25` | 32 | db | 32 | 25 | yes | 0 | meet-in-the-middle |  | 32 | 0.014 |
-| `sp500-n32-db-k32-tol5` | 32 | db | 32 | 5 | yes | 0 | meet-in-the-middle |  | 32 | 0.014 |
-| `sp500-n32-db-k32-tol0` | 32 | db | 32 | 0 | yes | 0 | meet-in-the-middle |  | 32 | 0.014 |
-| `sp500-n32-dbs-k16-tol25` | 32 | dbs | 16 | 25 | yes | 0 | cp-sat |  | 28 | 0.384 |
-| `sp500-n32-dbs-k16-tol5` | 32 | dbs | 16 | 5 | yes | 0 | cp-sat |  | 28 | 0.384 |
-| `sp500-n32-dbs-k16-tol0` | 32 | dbs | 16 | 0 | yes | 0 | cp-sat |  | 28 | 0.384 |
-| `sp500-n32-dbs-k24-tol25` | 32 | dbs | 24 | 25 | yes | 0 | cp-sat |  | 28 | 0.641 |
-| `sp500-n32-dbs-k24-tol5` | 32 | dbs | 24 | 5 | yes | 0 | cp-sat |  | 28 | 0.641 |
-| `sp500-n32-dbs-k24-tol0` | 32 | dbs | 24 | 0 | yes | 0 | cp-sat |  | 28 | 0.641 |
-| `sp500-n32-dbs-k29-tol0` | 32 | dbs | 29 | 0 | **no** (INFEASIBLE) | n/a | cp-sat |  |  | 0.142 |
-| `sp500-n48-db-k24-tol25` | 48 | db | 24 | 25 | yes | 0 | cp-sat |  | 48 | 0.538 |
-| `sp500-n48-db-k24-tol5` | 48 | db | 24 | 5 | yes | 0 | cp-sat |  | 48 | 0.538 |
-| `sp500-n48-db-k24-tol0` | 48 | db | 24 | 0 | yes | 0 | cp-sat |  | 48 | 0.538 |
-| `sp500-n48-db-k36-tol25` | 48 | db | 36 | 25 | yes | 0 | cp-sat |  | 48 | 0.537 |
-| `sp500-n48-db-k36-tol5` | 48 | db | 36 | 5 | yes | 0 | cp-sat |  | 48 | 0.537 |
-| `sp500-n48-db-k36-tol0` | 48 | db | 36 | 0 | yes | 0 | cp-sat |  | 48 | 0.537 |
-| `sp500-n48-db-k48-tol25` | 48 | db | 48 | 25 | yes | 0 | meet-in-the-middle |  | 48 | 5.859 |
-| `sp500-n48-db-k48-tol5` | 48 | db | 48 | 5 | yes | 0 | meet-in-the-middle |  | 48 | 5.859 |
-| `sp500-n48-db-k48-tol0` | 48 | db | 48 | 0 | yes | 0 | meet-in-the-middle |  | 48 | 5.859 |
-| `sp500-n48-dbs-k24-tol25` | 48 | dbs | 24 | 25 | yes | 0 | cp-sat |  | 38 | 0.812 |
-| `sp500-n48-dbs-k24-tol5` | 48 | dbs | 24 | 5 | yes | 0 | cp-sat |  | 38 | 0.812 |
-| `sp500-n48-dbs-k24-tol0` | 48 | dbs | 24 | 0 | yes | 0 | cp-sat |  | 38 | 0.812 |
-| `sp500-n48-dbs-k36-tol25` | 48 | dbs | 36 | 25 | yes | 0 | cp-sat |  | 38 | 0.891 |
-| `sp500-n48-dbs-k36-tol5` | 48 | dbs | 36 | 5 | yes | 0 | cp-sat |  | 38 | 0.891 |
-| `sp500-n48-dbs-k36-tol0` | 48 | dbs | 36 | 0 | yes | 0 | cp-sat |  | 38 | 0.891 |
-| `sp500-n48-dbs-k43-tol0` | 48 | dbs | 43 | 0 | **no** (INFEASIBLE) | n/a | cp-sat |  |  | 3.845 |
+| `sp500-n24-dbs-k12-tol25` | 24 | dbs | 12 | 25 | yes | 0 | cp-sat |  | 18 | 0.168 |
+| `sp500-n24-dbs-k12-tol5` | 24 | dbs | 12 | 5 | yes | 0 | cp-sat |  | 18 | 0.168 |
+| `sp500-n24-dbs-k12-tol0` | 24 | dbs | 12 | 0 | yes | 0 | cp-sat |  | 18 | 0.168 |
+| `sp500-n24-dbs-k18-tol25` | 24 | dbs | 18 | 25 | yes | 0 | cp-sat |  | 18 | 0.170 |
+| `sp500-n24-dbs-k18-tol5` | 24 | dbs | 18 | 5 | yes | 0 | cp-sat |  | 18 | 0.170 |
+| `sp500-n24-dbs-k18-tol0` | 24 | dbs | 18 | 0 | yes | 0 | cp-sat |  | 18 | 0.170 |
+| `sp500-n24-dbs-k19-tol25` | 24 | dbs | 19 | 25 | **no** (INFEASIBLE: k > parity bound 18) | n/a | cp-sat |  |  | 0.032 |
+| `sp500-n32-db-k16-tol25` | 32 | db | 16 | 25 | yes | 0 | cp-sat |  | 30 | 0.276 |
+| `sp500-n32-db-k16-tol5` | 32 | db | 16 | 5 | yes | 0 | cp-sat |  | 30 | 0.276 |
+| `sp500-n32-db-k16-tol0` | 32 | db | 16 | 0 | yes | 0 | cp-sat |  | 30 | 0.276 |
+| `sp500-n32-db-k24-tol25` | 32 | db | 24 | 25 | yes | 0 | cp-sat |  | 30 | 0.297 |
+| `sp500-n32-db-k24-tol5` | 32 | db | 24 | 5 | yes | 0 | cp-sat |  | 30 | 0.297 |
+| `sp500-n32-db-k24-tol0` | 32 | db | 24 | 0 | yes | 0 | cp-sat |  | 30 | 0.297 |
+| `sp500-n32-db-k32-tol25` | 32 | db | 32 | 25 | yes | 0 | meet-in-the-middle |  | 32 | 0.011 |
+| `sp500-n32-db-k32-tol5` | 32 | db | 32 | 5 | yes | 0 | meet-in-the-middle |  | 32 | 0.011 |
+| `sp500-n32-db-k32-tol0` | 32 | db | 32 | 0 | yes | 0 | meet-in-the-middle |  | 32 | 0.011 |
+| `sp500-n32-dbs-k16-tol25` | 32 | dbs | 16 | 25 | yes | 0 | cp-sat |  | 28 | 0.259 |
+| `sp500-n32-dbs-k16-tol5` | 32 | dbs | 16 | 5 | yes | 0 | cp-sat |  | 28 | 0.259 |
+| `sp500-n32-dbs-k16-tol0` | 32 | dbs | 16 | 0 | yes | 0 | cp-sat |  | 28 | 0.259 |
+| `sp500-n32-dbs-k24-tol25` | 32 | dbs | 24 | 25 | yes | 0 | cp-sat |  | 28 | 0.261 |
+| `sp500-n32-dbs-k24-tol5` | 32 | dbs | 24 | 5 | yes | 0 | cp-sat |  | 28 | 0.261 |
+| `sp500-n32-dbs-k24-tol0` | 32 | dbs | 24 | 0 | yes | 0 | cp-sat |  | 28 | 0.261 |
+| `sp500-n32-dbs-k29-tol25` | 32 | dbs | 29 | 25 | **no** (INFEASIBLE: k > parity bound 28) | n/a | cp-sat |  |  | 0.019 |
+| `sp500-n48-db-k24-tol25` | 48 | db | 24 | 25 | yes | 0 | cp-sat |  | 48 | 0.430 |
+| `sp500-n48-db-k24-tol5` | 48 | db | 24 | 5 | yes | 0 | cp-sat |  | 48 | 0.430 |
+| `sp500-n48-db-k24-tol0` | 48 | db | 24 | 0 | yes | 0 | cp-sat |  | 48 | 0.430 |
+| `sp500-n48-db-k36-tol25` | 48 | db | 36 | 25 | yes | 0 | cp-sat |  | 48 | 0.440 |
+| `sp500-n48-db-k36-tol5` | 48 | db | 36 | 5 | yes | 0 | cp-sat |  | 48 | 0.440 |
+| `sp500-n48-db-k36-tol0` | 48 | db | 36 | 0 | yes | 0 | cp-sat |  | 48 | 0.440 |
+| `sp500-n48-db-k48-tol25` | 48 | db | 48 | 25 | yes | 0 | meet-in-the-middle |  | 48 | 4.944 |
+| `sp500-n48-db-k48-tol5` | 48 | db | 48 | 5 | yes | 0 | meet-in-the-middle |  | 48 | 4.944 |
+| `sp500-n48-db-k48-tol0` | 48 | db | 48 | 0 | yes | 0 | meet-in-the-middle |  | 48 | 4.944 |
+| `sp500-n48-dbs-k24-tol25` | 48 | dbs | 24 | 25 | yes | 0 | cp-sat |  | 38 | 0.588 |
+| `sp500-n48-dbs-k24-tol5` | 48 | dbs | 24 | 5 | yes | 0 | cp-sat |  | 38 | 0.588 |
+| `sp500-n48-dbs-k24-tol0` | 48 | dbs | 24 | 0 | yes | 0 | cp-sat |  | 38 | 0.588 |
+| `sp500-n48-dbs-k36-tol25` | 48 | dbs | 36 | 25 | yes | 0 | cp-sat |  | 38 | 0.605 |
+| `sp500-n48-dbs-k36-tol5` | 48 | dbs | 36 | 5 | yes | 0 | cp-sat |  | 38 | 0.605 |
+| `sp500-n48-dbs-k36-tol0` | 48 | dbs | 36 | 0 | yes | 0 | cp-sat |  | 38 | 0.605 |
+| `sp500-n48-dbs-k43-tol25` | 48 | dbs | 43 | 25 | **no** (INFEASIBLE: k > parity bound 42) | n/a | cp-sat |  |  | 1.063 |
 
 ### Out-of-sample (2017) behaviour of the reference books
 
-The in-sample betas are tiny because they are rounded integer exposures.
+The in-sample betas are tiny because they are rounded integer exposures. SE is the OLS standard
+error of the 2017 beta and t = beta / SE.
 
-| group | open | beta 2016 (in sample) | beta 2017 | corr 2017 | random median abs beta 2017 | random median abs corr 2017 | % random with smaller abs beta 2017 |
-|---|---|---|---|---|---|---|---|
-| n16-db-k8 | 12 | +0.0009 | -0.0409 | -0.041 | 0.0835 | 0.134 | 26.4 |
-| n16-db-k12 | 12 | +0.0009 | -0.0409 | -0.041 | 0.0835 | 0.134 | 26.4 |
-| n16-db-k16 | 16 | +0.0011 | -0.0794 | -0.163 | 0.0747 | 0.142 | 52.5 |
-| n16-dbs-k8 | 8 | -0.0013 | +0.0248 | +0.038 | 0.1022 | 0.137 | 11.9 |
-| n24-db-k12 | 20 | +0.0001 | -0.0783 | -0.143 | 0.0601 | 0.128 | 61.8 |
-| n24-db-k18 | 20 | +0.0001 | -0.0783 | -0.143 | 0.0601 | 0.128 | 61.8 |
-| n24-db-k24 | 24 | -0.0003 | -0.0229 | -0.040 | 0.0533 | 0.129 | 22.6 |
-| n24-dbs-k12 | 18 | -0.0004 | -0.0596 | -0.100 | 0.0596 | 0.126 | 49.9 |
-| n24-dbs-k18 | 18 | -0.0004 | -0.0596 | -0.100 | 0.0596 | 0.126 | 49.9 |
-| n32-db-k16 | 30 | -0.0003 | -0.0225 | -0.054 | 0.0505 | 0.120 | 24.4 |
-| n32-db-k24 | 30 | -0.0003 | -0.0225 | -0.054 | 0.0505 | 0.120 | 24.4 |
-| n32-db-k32 | 32 | -0.0001 | -0.0683 | -0.146 | 0.0514 | 0.119 | 64.2 |
-| n32-dbs-k16 | 28 | +0.0001 | -0.0442 | -0.098 | 0.0521 | 0.116 | 44.0 |
-| n32-dbs-k24 | 28 | +0.0001 | -0.0442 | -0.098 | 0.0521 | 0.116 | 44.0 |
-| n48-db-k24 | 48 | -0.0003 | +0.0057 | +0.017 | 0.0344 | 0.095 | 9.1 |
-| n48-db-k36 | 48 | -0.0003 | +0.0057 | +0.017 | 0.0344 | 0.095 | 9.1 |
-| n48-db-k48 | 48 | -0.0003 | +0.0057 | +0.017 | 0.0344 | 0.095 | 9.1 |
-| n48-dbs-k24 | 38 | -0.0001 | -0.0156 | -0.043 | 0.0364 | 0.090 | 22.7 |
-| n48-dbs-k36 | 38 | -0.0001 | -0.0156 | -0.043 | 0.0364 | 0.090 | 22.7 |
+| group | open | beta 2016 (in sample) | beta 2017 | SE | t | corr 2017 | random median abs beta 2017 | % random with smaller abs beta 2017 (+- SE) | vs random median |
+|---|---|---|---|---|---|---|---|---|---|
+| n16-db-k8 | 12 | +0.0009 | -0.0409 | 0.0627 | -0.65 | -0.041 | 0.0835 | 26.4 +- 1.4 | below |
+| n16-db-k12 | 12 | +0.0009 | -0.0409 | 0.0627 | -0.65 | -0.041 | 0.0835 | 26.4 +- 1.4 | below |
+| n16-db-k16 | 16 | +0.0011 | -0.0794 | 0.0304 | -2.61 | -0.163 | 0.0747 | 52.5 +- 1.6 | at |
+| n16-dbs-k8 | 8 | -0.0013 | +0.0248 | 0.0412 | +0.60 | +0.038 | 0.1022 | 11.9 +- 1.0 | below |
+| n16-dbs-k10 | 10 | -0.0018 | +0.0429 | 0.0411 | +1.04 | +0.066 | 0.0912 | 24.6 +- 1.4 | below |
+| n24-db-k12 | 20 | +0.0001 | -0.0783 | 0.0342 | -2.29 | -0.143 | 0.0601 | 61.8 +- 1.5 | above |
+| n24-db-k18 | 20 | +0.0001 | -0.0783 | 0.0342 | -2.29 | -0.143 | 0.0601 | 61.8 +- 1.5 | above |
+| n24-db-k24 | 24 | -0.0003 | -0.0229 | 0.0363 | -0.63 | -0.040 | 0.0533 | 22.6 +- 1.3 | below |
+| n24-dbs-k12 | 18 | -0.0004 | -0.0596 | 0.0376 | -1.59 | -0.100 | 0.0596 | 49.9 +- 1.6 | at |
+| n24-dbs-k18 | 18 | -0.0004 | -0.0596 | 0.0376 | -1.59 | -0.100 | 0.0596 | 49.9 +- 1.6 | at |
+| n32-db-k16 | 30 | -0.0003 | -0.0225 | 0.0265 | -0.85 | -0.054 | 0.0505 | 24.4 +- 1.4 | below |
+| n32-db-k24 | 30 | -0.0003 | -0.0225 | 0.0265 | -0.85 | -0.054 | 0.0505 | 24.4 +- 1.4 | below |
+| n32-db-k32 | 32 | -0.0001 | -0.0683 | 0.0293 | -2.33 | -0.146 | 0.0514 | 64.2 +- 1.5 | above |
+| n32-dbs-k16 | 28 | +0.0001 | -0.0442 | 0.0285 | -1.55 | -0.098 | 0.0521 | 44.0 +- 1.6 | below |
+| n32-dbs-k24 | 28 | +0.0001 | -0.0442 | 0.0285 | -1.55 | -0.098 | 0.0521 | 44.0 +- 1.6 | below |
+| n48-db-k24 | 48 | -0.0003 | +0.0057 | 0.0216 | +0.26 | +0.017 | 0.0344 | 9.1 +- 0.9 | below |
+| n48-db-k36 | 48 | -0.0003 | +0.0057 | 0.0216 | +0.26 | +0.017 | 0.0344 | 9.1 +- 0.9 | below |
+| n48-db-k48 | 48 | -0.0003 | +0.0057 | 0.0216 | +0.26 | +0.017 | 0.0344 | 9.1 +- 0.9 | below |
+| n48-dbs-k24 | 38 | -0.0001 | -0.0156 | 0.0229 | -0.68 | -0.043 | 0.0364 | 22.7 +- 1.3 | below |
+| n48-dbs-k36 | 38 | -0.0001 | -0.0156 | 0.0229 | -0.68 | -0.043 | 0.0364 | 22.7 +- 1.3 | below |
 
 For comparison:
 - the market has beta 1.0 and correlation 1.0 with itself;
@@ -312,37 +377,76 @@ For comparison:
 instance. "Population" means every dollar-neutral book with at least k open (and sector-neutral for
 `dbs`).
 
-| group | in-sample hedged books (exact) | their median abs beta 2017 | population books | population median abs beta 2017 | hedged median abs corr 2017 | population median abs corr 2017 |
-|---|---|---|---|---|---|---|
-| n16-db-k8 (tol 0) | 15,320 | 0.0423 | 5,025,306 | 0.0898 | 0.066 | 0.137 |
-| n16-db-k12 (tol 0) | 5,874 | 0.0377 | 2,106,390 | 0.0828 | 0.064 | 0.136 |
-| n16-db-k16 (tol 0) | 60 | 0.0364 | 12,870 | 0.0724 | 0.071 | 0.136 |
-| n16-dbs-k8 (tol 0) | 2 | 0.0248 | 1,656 | 0.0519 | 0.038 | 0.077 |
+| group | in-sample hedged books (exact) | their median abs beta 2017 | noise-only median | share with abs(t) < 1.96 | population books | population median abs beta 2017 | population share with abs(t) < 1.96 | hedged / population median |
+|---|---|---|---|---|---|---|---|---|
+| n16-db-k8 (tol 0) | 15,320 | 0.0423 | 0.0268 | 0.80 | 5,025,306 | 0.0898 | 0.45 | 0.47 |
+| n16-db-k12 (tol 0) | 5,874 | 0.0377 | 0.0246 | 0.80 | 2,106,390 | 0.0828 | 0.45 | 0.46 |
+| n16-db-k16 (tol 0) | 60 | 0.0364 | 0.0204 | 0.70 | 12,870 | 0.0724 | 0.45 | 0.50 |
+| n16-dbs-k8 (tol 0) | 2 | 0.0248 | 0.0278 | 1.00 | 1,656 | 0.0519 | 0.70 | 0.48 |
+| n16-dbs-k10 (tol 1) | 2 | 0.0429 | 0.0277 | 1.00 | 432 | 0.0475 | 0.71 | 0.90 |
 
-**Reading.** In-sample neutrality did **not** carry over exactly. Every reference book's 2017
-|beta| is at least 16 times its 2016 |beta|. The hedge still helped: in every exact N = 16
-comparison, the hedged books' median 2017 |beta| is lower than the population's, at
-0.46 to 0.50 of it. On average the reference books also beat random dollar-neutral books
-(0.042 against 0.060), but not one by one
-(8 of 11 are below the random median). Betas are estimated with noise and drift from year to year; the cross-sectional correlation of
-2016 and 2017 betas is 0.73. This is one formation year and one test year. It is not
-evidence about other periods.
+**Reading.** The in-sample neutrality is exact only up to the integer exposure v* and rounding, and 2017 betas are
+estimates with standard errors of 0.022 to 0.063. Judged against that noise, 9 of the
+12 reference books are statistically consistent with zero 2017 beta (abs(t) < 1.96); 3 are not:
+n16-db-k16 (t = -2.61), n24-db-k12 (t = -2.29), n32-db-k32 (t = -2.33). For comparison, on average 51 % of the random dollar-neutral books pass the same
+test, and a set of truly neutral books would pass about 95 % of the time. The reference books' mean
+2017 abs(beta), 0.042, is above the 0.027 expected from noise alone and below the random books' average
+median of 0.062; both figures include estimation noise. One by one, 8 books are below the random
+median, 2 above it, and 2 cannot be placed with 1,000 draws: n16-db-k16 (52.5 +- 1.6), n24-dbs-k12 (49.9 +- 1.6).
+
+The exact N = 16 populations make the same point without sampling noise in the comparison set. In
+the groups whose hedged set has many books (n16-db-k8, n16-db-k12, n16-db-k16), 70 % to 80 % of the hedged
+books are consistent with zero 2017 beta, against 45 % of the population. Their median 2017
+abs(beta) is 0.46 to 0.50 of the population's, and still 1.5 to 1.8 times the noise-only median. So the 2016 hedge removed much of the 2017 market exposure,
+but not all of it. In the sector-neutral groups the hedged set is a single book and its mirror image
+(ratio to the population median: n16-dbs-k8 (0.48), n16-dbs-k10 (0.90)), one observation each. Betas also drift from year
+to year: the cross-sectional correlation of 2016 and 2017 betas is 0.73. This is one formation year
+and one test year. It is not evidence about other periods.
 
 ## Known limitations and biases
 
-- **Survivorship and ticker changes.** Sectors come from a *current* constituents list, so names
-  that left the index or changed ticker after 2016 cannot be placed. 145 of the 493 names with
+- **Survivor-only price file.** All 505 tickers trade up to the file's last date, 2018-02-07
+  (0 end early), and 6 first trade in 2017 (HLT 2017-01-04, DXC 2017-04-03, BHGE 2017-07-03, BHF 2017-07-17, DWDP 2017-09-01, APTV 2017-12-05). The ticker list is
+  consistent with one snapshot of index members around early 2018, and since no series ends early,
+  names that were in the index in 2016 but left it before 2018 (acquired, delisted or dropped) are
+  missing. They are missing from the 2016
+  equal-weighted market proxy that every beta is measured against, and from every universe.
+- **Current constituents list.** Sectors come from a *current* (2026) constituents list, so names
+  that left the index or changed ticker after early 2018 cannot be placed. 145 of the 493 names with
   complete 2016 data have no sector row; liquid names skipped for this reason include FB, AGN, PCLN, CELG.
-  The universes therefore lean towards companies that are still in the index.
+  The universes therefore lean further towards companies that are still in the index.
+- **Reused tickers.** The reverse case also occurs: a ticker now used by a different, later company
+  gets that company's security name, CIK and sector from `constituents.csv`. FOX and FOXA are
+  certain cases (FOX: Founded 2019 but prices from 2013-06-19; Date added 2019-03-19 is after the price file's last date 2018-02-07; FOXA: Founded 2019 but prices from 2013-06-19; Date added 2019-03-19 is after the price file's last date 2018-02-07). IR is another: its price history is continuous from the
+  file's first date, and by public reporting (not the source files) it belongs to the former
+  Ingersoll-Rand plc, today's TT, which has its own row and CIK. The IR row describes the company that
+  took the ticker (Date added 2020-03-03 is after the price file's last date 2018-02-07). The constituent check (Processing step 5) flags 8 rows
+  and keeps them out of the universes; none would have ranked inside them. It cannot tell reuse from
+  a company that left and re-joined the index, and it cannot catch a reused ticker whose row has
+  neither tell-tale.
+- **Corporate actions.** The prices look split-adjusted (Xerox's 1-for-4 reverse split in June 2017 shows
+  no jump), but spin-offs are not adjusted. 6 large
+  one-day drops that do not revert (so the bad-print rule keeps them) fall on dates of publicly
+  reported spin-offs or separations: ARNC 2016-11-01 (-34.1 %), YUM 2016-11-01 (-29.7 %), CAG 2016-11-10 (-28.3 %), XRX 2017-01-03 (-21.1 %), HPE 2017-04-03 (-25.9 %), HPE 2017-09-01 (-20.8 %). This list comes from a review of the large
+  moves, not from the source files, which record no corporate actions. None of these names is in a
+  universe, but they feed the equal-weighted market (the largest effect is 0.00126 on one day in
+  2016). Treating them as missing changes 5 of the 48 integer 2016 coefficients by one unit
+  (JPM 128 -> 129, C 172 -> 173, T 39 -> 38, BRK.B 76 -> 77, BIIB 113 -> 114; largest beta change 0.0029), the 2017 betas of
+  the selected names by at most 0.0058, and the reference books' 2017 betas by at most
+  0.0006. The instances follow the documented rules, but their exact coefficients depend on these
+  events. The other 45 returns above 20 % in absolute value in 2016-2017 were not checked one by one
+  against corporate-action records.
 - **Anachronistic sectors.** Sector labels are today's GICS classification, not 2016's. For example,
   the Communication Services sector was created in 2018.
 - **Price data quality.** Closes may not be adjusted for dividends (the source does not say).
   4 spike-and-revert bad prints were removed by rule (FLR, LNT, MRO, NWL).
 - **Model choices.** The market is equal-weighted, not the cap-weighted index. Betas are plain daily
-  OLS (no adjustment for asynchronous trading). Positions are equal-notional. There are no
-  transaction costs or borrow constraints.
+  OLS (no adjustment for asynchronous trading), and their standard errors assume independent,
+  homoskedastic days. Positions are equal-notional. There are no transaction costs or borrow
+  constraints.
 - **Rounding.** Coefficients are round(100·beta), so "tol 0" means an exact *integer* exposure. The
-  true in-sample beta of the book can differ by up to 0.005 per open position.
+  true in-sample beta of the book can differ by up to 0.005 per open position. At this resolution an
+  exactly neutral book exists in almost every group, which makes the optimisation itself easy.
 - **Penalty weights.** λ and μ are heuristic choices for the BEG energy. They do not change which
   books are valid.
 

@@ -80,7 +80,8 @@ def check_poly(p):
 # --------------------------------------------------------------------------- layout
 def test_package_layout():
     for rel in ["README.md", "card_template.md", "croissant.json", "provenance.json", "build.py", "extract.py",
-                "stats.json", "data/declarations.csv", "data/certificates.csv", "data/instances_index.csv"]:
+                "stats.json", "data/declarations.csv", "data/certificates.csv", "data/instances_index.csv",
+                "data/source_certificates.jsonl", "LICENSE-mathlib.txt"]:
         assert os.path.isfile(os.path.join(DS, rel)), rel
     assert 15 <= len(INST_FILES) <= 64
     total = sum(os.path.getsize(p) for p in glob.glob(os.path.join(DS, "data", "*")))
@@ -112,6 +113,8 @@ def test_instance_schema_and_witness(path):
     assert 1 <= n <= 64 and n == len(d["hyps"]) * len(d["multipliers"]) * d["digits"]
     prov, ref = inst["provenance"], inst["reference"]
     assert prov["dataset"] == "qtl-math" and prov["rung"] in RUNGS and prov["licence"] == "Apache-2.0"
+    assert prov["licence_file"] == "LICENSE-mathlib.txt" and os.path.isfile(os.path.join(DS, prov["licence_file"]))
+    assert prov["copyright"] is None or prov["copyright"].startswith("Copyright (c) ")
     assert prov["certificate_source"] in CERT_SOURCES
     assert prov["lean_source"].lstrip().startswith(("example", "theorem"))
     assert prov["goal_text"] in " ".join(prov["lean_source"].split())
@@ -184,6 +187,167 @@ def test_witness_is_the_source_certificate():
             assert got == total.get(hyp["name"], {}), (inst["id"], hyp["name"])
         n += 1
     assert n == jload("stats.json")["counts"]["rungs"]["mathlib"]
+
+
+def read_jsonl(rel):
+    with open(os.path.join(DS, rel), encoding="utf-8") as f:
+        return [json.loads(ln) for ln in f if ln.strip()]
+
+
+def _canon_problem(d):
+    """(exp, goal, multiset of hyps) as lhs - rhs, variables renamed in declaration order."""
+    ren = {v: f"v{i}" for i, v in enumerate(d["vars"])}
+
+    def diff(lhs, rhs):
+        acc = defaultdict(Fraction)
+        for sign, side in ((1, lhs), (-1, rhs)):
+            for num, den, mono in side:
+                acc[tuple(sorted((ren[v], e) for v, e in mono.items()))] += sign * Fraction(num, den)
+        return tuple(sorted((m, str(c)) for m, c in acc.items() if c))
+
+    return (d["exp"], diff(d["goal"]["lhs"], d["goal"]["rhs"]),
+            tuple(sorted(diff(h["lhs"], h["rhs"]) for h in d["hyps"])))
+
+
+def test_every_source_certificate_passes_check_lincomb():
+    """Every declaration with a source certificate (family representatives AND duplicates) has its
+    own certificate encoded against its own hypotheses and goal; core.check_lincomb accepts each,
+    the decoded coefficients are what the source text says, and each duplicate states the same
+    problem as its family (same polynomials up to renaming variables in declaration order)."""
+    recs = read_jsonl("data/source_certificates.jsonl")
+    stats = jload("stats.json")
+    sc = stats["source_certificates"]
+    assert len(recs) == sc["checked"] == sc["valid"] == stats["counts"]["with_certificate"]
+    assert dict(Counter(r["status"] for r in recs)) == sc["by_status"]
+    assert sc["by_status"]["duplicate"] == stats["counts"]["duplicates"]
+    by_decl = {}
+    for r in recs:
+        d = r["data"]
+        res = core.check_lincomb({"data": d}, r["witness"])
+        assert res["valid"] and res["metric"] == 0 and res["coefficients"] == r["coefficients"], r["declaration"]
+        assert r["check"] == {"checker": "qflux.core.check_lincomb", "valid": True, "metric": 0}
+        assert len(r["witness"]) == len(d["hyps"]) * len(d["multipliers"]) * d["digits"]
+        assert r["certificate_source"] in ("mathlib", "polyrith-recorded")
+        total, exp = _render_lincomb_text(r["mathlib_certificate"], d)
+        assert exp == d["exp"]
+        for hyp, row in zip(d["hyps"], r["coefficients"]):
+            got = {tuple(sorted(m.items())): Fraction(c) for m, c in zip(d["multipliers"], row) if c}
+            assert got == total.get(hyp["name"], {}), (r["declaration"], hyp["name"])
+        by_decl[r["declaration"]] = r
+    # one record per instance/duplicate row of declarations.csv that carries a certificate
+    rows = read_csv("data/declarations.csv")
+    want = {f"{x['source_id']}-l{int(x['line_start']):03d}": x for x in rows
+            if x["status"] in ("instance", "duplicate") and x["certificate"]}
+    assert set(by_decl) == set(want)
+    for k, x in want.items():
+        r = by_decl[k]
+        assert r["status"] == x["status"] and r["mathlib_certificate"] == x["certificate"]
+        assert r["family"] == (x["family"] if x["status"] == "instance" else x["duplicate_of"])
+    # duplicates restate their family's problem; family representatives match the instances
+    fam_inst = {i["provenance"]["family"]: i for i in instances().values()}
+    for r in recs:
+        if r["status"] == "duplicate":
+            rep_rec = by_decl[r["family"]]
+            assert _canon_problem(r["data"]) == _canon_problem(rep_rec["data"]), r["declaration"]
+        else:
+            inst = fam_inst[r["family"]]
+            for k in ("vars", "hyps", "goal", "exp", "ring", "field"):
+                assert inst["data"][k] == r["data"][k], (r["declaration"], k)
+    n_poly = sum(1 for r in recs if r["certificate_source"] == "polyrith-recorded")
+    assert n_poly == sum(sc["by_certificate_source_and_status"]["polyrith-recorded"].values())
+
+
+# --------------------------------------------------------------------------- extractor rules
+def _analyse_snippet(src):
+    X = load_build().X
+    decls = X.find_declarations(src)
+    assert len(decls) == 1
+    return X.analyse(decls[0])
+
+
+def test_extractor_negative_tests_single_line_error_docstring():
+    rec = _analyse_snippet("/-- error: 'linear_combination' supports only linear operations -/\n#guard_msgs in\n"
+                           "example {x y : ℤ} (h : x = y) : x ^ 2 = y ^ 2 := by linear_combination h * h\n")
+    assert rec["status"] == "skip" and rec["reason"] == "expected_failure"
+    rec = _analyse_snippet("/--\nerror: unsolved goals\n-/\n#guard_msgs in\n"
+                           "example {x y : ℤ} (h : x = y) : x = y := by linear_combination h\n")
+    assert rec["reason"] == "expected_failure"
+    # a warning is not a negative test
+    rec = _analyse_snippet("/--\nwarning: this constant has no effect\n-/\n#guard_msgs in\n"
+                           "example {x y : ℤ} (h : x = y) : x = y := by linear_combination h + 3\n")
+    assert rec["status"] == "ok" and rec["certificate"] == {"h": {(): Fraction(1)}}
+
+
+def test_extractor_final_ring_nf_step_is_decided_exactly():
+    closing = ("example (a b c d : ℚ) (h1 : a = 4) (h2 : 3 = b) (h3 : c * 3 = d) (h4 : -d = a) :\n"
+               "    6 - 3 * c + 3 * a + 3 * d = 2 * b - d + 12 - 3 * a := by\n"
+               "  linear_combination (norm := ring_nf) 2 * h2\n  linear_combination (norm := ring_nf) -h3\n"
+               "  linear_combination (norm := ring_nf) 3 * h1\n  linear_combination (norm := ring_nf) -3 * h4\n")
+    rec = _analyse_snippet(closing)
+    assert rec["status"] == "ok" and "closed_by_ring_nf" in rec["flags"]
+    assert {k: v[()] for k, v in rec["certificate"].items()} == {"h1": 3, "h2": 2, "h3": -1, "h4": -3}
+    open_goal = ("example (x y : ℤ) (h1 : x * y + 2 * x = 1) (h2 : x = y) :\n    x * y = -2 * y + 1 := by\n"
+                 "  linear_combination (norm := ring_nf) -2 * h2\n")
+    rec = _analyse_snippet(open_goal)
+    assert rec["status"] == "skip" and rec["reason"] == "incomplete"
+    rational = ("example (a b : ℝ) (ha : 2 * a = 4) (hab : 2 * b = a - b) : b = 2 / 3 := by\n"
+                "  linear_combination (norm := ring_nf) 1 / 6 * ha + 1 / 3 * hab\n")
+    assert _analyse_snippet(rational)["reason"] == "rational_certificate"
+
+
+def test_extractor_carrier_from_ascriptions():
+    cast = ("example {r s a b : ℕ} (h₁ : (r : ℤ) = a + 1) (h₂ : (s : ℤ) = b + 1) :\n"
+            "    r * s = (a + 1 : ℤ) * (b + 1) := by\n  linear_combination (↑b + 1) * h₁ + ↑r * h₂\n")
+    rec = _analyse_snippet(cast)
+    assert rec["status"] == "ok" and rec["carrier"] == "ℤ" and not rec["is_field"]
+    assert {"cast_atoms", "nat_variables_cast"} <= set(rec["flags"])
+    nat = "example (a b : ℕ) (h1 : a = b + 2) (h2 : b = 1) : a = 3 := by\n  linear_combination h1 + h2\n"
+    assert _analyse_snippet(nat)["reason"] == "semiring_nat"
+    # one equation without an ascription stays in ℕ
+    mixed = ("example {r a : ℕ} (h₁ : (r : ℤ) = a + 1) (h₂ : r = a) :\n    (r : ℤ) = a + 1 := by\n"
+             "  linear_combination h₁\n")
+    assert _analyse_snippet(mixed)["reason"] == "semiring_nat"
+    # an ascription to ℕ inside an equation (truncated subtraction) is rejected
+    trunc = ("example {r a : ℕ} (h₁ : (r : ℤ) = ((a - 1 : ℕ) : ℤ)) : (r : ℤ) = ((a - 1 : ℕ) : ℤ) := by\n"
+             "  linear_combination h₁\n")
+    assert _analyse_snippet(trunc)["reason"] == "semiring_nat"
+
+
+def test_extractor_no_hypotheses_vs_proof_term():
+    axiom = "example (a b : ℚ) : a + b ^ 3 = 0 := by linear_combination bad a + b * bad (b * b)\n"
+    assert _analyse_snippet(axiom)["reason"] == "proof_term"
+    ident = "example (x : ℤ) : x ^ 2 = x ^ 2 := by linear_combination x ^ 2\n"
+    assert _analyse_snippet(ident)["reason"] == "no_hypotheses"
+    assert _analyse_snippet("example (x : ℤ) : x ^ 2 = x ^ 2 := by linear_combination\n")["reason"] == "no_hypotheses"
+
+
+def test_labels_of_reviewed_declarations():
+    """Labels checked by hand against the Lean source (see the card): these pin the extractor rules."""
+    rows = {(r["source_id"], int(r["line_start"])): r for r in read_csv("data/declarations.csv")}
+    expect = {
+        ("lct", 235): ("skipped", "rational_certificate", ""),
+        ("lct", 277): ("duplicate", "", "lct-l093"),
+        ("lct", 483): ("instance", "", ""),
+        ("lcdoc", 253): ("skipped", "incomplete", ""),
+        ("lct", 350): ("skipped", "expected_failure", ""),
+        ("lct", 354): ("skipped", "expected_failure", ""),
+        ("lct", 445): ("skipped", "expected_failure", ""),
+        ("lct", 454): ("skipped", "expected_failure", ""),
+        ("timeout", 56): ("skipped", "expected_failure", ""),
+        ("lct", 107): ("skipped", "proof_term", ""),
+        ("polyrith", 305): ("skipped", "proof_term", ""),
+        ("lct", 258): ("skipped", "no_hypotheses", ""),
+        ("lct", 346): ("skipped", "no_hypotheses", ""),
+    }
+    for k, (st, reason, dup) in expect.items():
+        r = rows[k]
+        assert (r["status"], r["reason"], r["duplicate_of"]) == (st, reason, dup), k
+    assert rows[("lct", 483)]["family"] == "lct-l483"
+    # skip-reason meanings match the rows they describe
+    stats = jload("stats.json")
+    assert set(stats["skip_reasons"]["no_certificate"]["by_source"]) == {"grobner"}
+    assert "nlinarith" not in stats["skip_reasons"]["no_certificate"]["meaning"]
+    assert stats["skip_reasons"]["incomplete"]["count"] == 1
 
 
 def test_ladders():
@@ -303,6 +467,14 @@ def test_provenance_hashes():
         assert s["url"] == f"https://raw.githubusercontent.com/leanprover-community/mathlib4/{s['commit']}/{s['repository_path']}"
         ids.add(s["id"])
     assert {"lct", "lcdoc", "polyrith", "grobner", "timeout", "license", "citation"} <= ids
+    lic = next(s for s in prov["sources"] if s["id"] == "license")
+    copy = os.path.join(DS, "LICENSE-mathlib.txt")
+    assert sha256(copy) == lic["sha256"] and os.path.getsize(copy) == lic["bytes"]
+    with open(copy, encoding="utf-8") as f:
+        assert "Apache License" in f.read(200)
+    for s in prov["sources"]:
+        assert s["licence_evidence"].startswith("LICENSE-mathlib.txt ") and lic["sha256"] in s["licence_evidence"]
+        assert "copyright" in s and (s["copyright"] is None or s["copyright"].startswith("Copyright (c) "))
     present = [s for s in prov["sources"] if os.path.exists(os.path.join(DS, s["file"]))]
     if not present:
         pytest.skip("raw/ not downloaded (run build.py)")
@@ -439,7 +611,7 @@ def test_croissant():
     assert len(all_ids) == len(set(all_ids)), "duplicate @id"
     prov = {s["url"]: s for s in jload("provenance.json")["sources"]}
     dist_ids = {d["@id"] for d in cro["distribution"]}
-    headers, n_local = {}, 0
+    headers, jsonl, n_local = {}, {}, 0
     for d in cro["distribution"]:
         if d["@type"] == "cr:FileSet":
             assert glob.glob(os.path.join(DS, d["includes"]))
@@ -455,15 +627,27 @@ def test_croissant():
             p = os.path.join(DS, d["contentUrl"])
             assert sha256(p) == d["sha256"], d["contentUrl"]
             assert d["contentSize"] == f"{os.path.getsize(p)} B"
-            with open(p, newline="") as f:
-                headers[d["@id"]] = next(csv.reader(f))
-    assert n_local == 3
+            if d["encodingFormat"] == "text/csv":
+                with open(p, newline="") as f:
+                    headers[d["@id"]] = next(csv.reader(f))
+            elif d["encodingFormat"] == "application/jsonlines":
+                jsonl[d["@id"]] = read_jsonl(d["contentUrl"])
+            else:
+                assert d["encodingFormat"] == "text/plain" and d["contentUrl"] == "LICENSE-mathlib.txt"
+    assert n_local == 5 and len(headers) == 3 and len(jsonl) == 1
     for rs in cro["recordSet"]:
         assert rs["@type"] == "cr:RecordSet"
         for fld in rs["field"]:
             assert fld["@type"] == "cr:Field" and fld["dataType"].startswith("sc:")
             src = fld["source"]
-            if "fileObject" in src:
+            if "fileObject" in src and fid_is_jsonl(src, jsonl):
+                fid = src["fileObject"]["@id"]
+                path = src["extract"]["jsonPath"][2:].split(".")
+                for rec in jsonl[fid]:  # the json path resolves in every record
+                    v = rec
+                    for k in path:
+                        v = v[k]
+            elif "fileObject" in src:
                 fid = src["fileObject"]["@id"]
                 assert fid in dist_ids and src["extract"]["column"] in headers[fid]
             else:
@@ -474,6 +658,19 @@ def test_croissant():
                     v = inst
                     for k in path:
                         v = v[k]
+
+
+def fid_is_jsonl(src, jsonl):
+    return src["fileObject"]["@id"] in jsonl
+
+
+def test_croissant_url_and_cite_as():
+    cro = jload("croissant.json")
+    build = load_build()
+    assert cro["url"] == build.DATASET_URL and "/tree/main/" not in cro["url"]
+    assert cro["url"].startswith("https://github.com/hrahman12/EE143-Silicon-Qubits/tree/claude/")
+    assert cro["citeAs"].startswith("@misc{qtl_math,") and cro["url"] in cro["citeAs"]
+    assert "@inproceedings{mathlib2020" in cro["citeAs"] and "10.1145/3372885.3373824" in cro["citeAs"]
 
 
 def test_card_and_rendering_reproducible():
@@ -491,6 +688,13 @@ def test_card_and_rendering_reproducible():
     for p in INST_FILES:
         assert f"`{core.load(p)['id']}`" in card
     assert "@inproceedings{mathlib2020" in card and "10.1145/3372885.3373824" in card
+    # licence and copyright notices travel with the quoted text
+    assert "LICENSE-mathlib.txt" in card
+    for s in jload("provenance.json")["sources"]:
+        if s.get("copyright"):
+            assert f'"{s["copyright"]}"' in card, s["id"]
+    assert "v4.24.0-rc1" in card and "SageMathCell web service" not in card
+    assert "re-checks every one exactly" not in card
     # the BibTeX block is copied verbatim from Mathlib's CITATION.md (when raw/ is present)
     prov = {s["id"]: s for s in jload("provenance.json")["sources"]}
     cit = os.path.join(DS, prov["citation"]["file"])

@@ -66,6 +66,7 @@
  "provenance": {
   "certificate_source": "mathlib",
   "commit": "5780ca6d312a579165324de76d459a0a57651f4f",
+  "copyright": "Copyright (c) 2022 Abby J. Goldberg. All rights reserved.",
   "dataset": "qtl-math",
   "digits_rule": "fewest digits that hold the source certificate",
   "duplicates": [],
@@ -78,6 +79,7 @@
   ],
   "lean_source": "example {R : Type*} [CommRing R] {a b : R} (h : a = b) : a ^ 2 = b ^ 2 := by\n  linear_combination (a + b) * h",
   "licence": "Apache-2.0",
+  "licence_file": "LICENSE-mathlib.txt",
   "lines": [
    245,
    246

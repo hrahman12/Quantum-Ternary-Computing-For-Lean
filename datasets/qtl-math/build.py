@@ -9,13 +9,16 @@
 
 Inputs (raw/, git-ignored): Lean source files of Mathlib4 at pinned commits, fetched from
 raw.githubusercontent.com and checked against the sha256 in SOURCES (also written to
-provenance.json). Outputs: data/*.csv, instances/*.json (schema qtl.instance/v1), stats.json,
-provenance.json, croissant.json, README.md (rendered from card_template.md).
+provenance.json). Outputs: data/*.csv, data/source_certificates.jsonl, instances/*.json (schema
+qtl.instance/v1), stats.json, provenance.json, croissant.json, LICENSE-mathlib.txt (a byte copy of
+Mathlib's LICENSE) and README.md (rendered from card_template.md).
 
 Determinism: the extractor is pure Python, polynomials are exact (Fraction), CP-SAT runs with
 one worker, random_seed=0 and a deterministic time limit, JSON keys are sorted. The only
-machine-dependent number is wall-clock time: `reference.seconds` keeps the committed value when
-a re-run reproduces the same solver result (pass --fresh-timing to overwrite it).
+machine-dependent number is wall-clock time (SPEC section 3 asks for `reference.seconds`):
+it is carried over from the committed instance file when a re-run reproduces the same solver
+result, so a re-run over the committed package is byte-identical. A build from an empty package
+(or with --fresh-timing) differs only in `seconds` and in the files that quote it or hash it.
 """
 from __future__ import annotations
 
@@ -45,12 +48,18 @@ DATA = HERE / "data"
 INST = HERE / "instances"
 DATASET = "qtl-math"
 RETRIEVED = "2026-11-30"
-DATASET_URL = "https://github.com/hrahman12/EE143-Silicon-Qubits/tree/main/quantum-lean/datasets/qtl-math"
+REPO_URL = "https://github.com/hrahman12/EE143-Silicon-Qubits"
+REPO_BRANCH = "claude/cool-ramanujan-0gube4"  # the branch this package is developed on (no `main` branch exists)
+DATASET_URL = f"{REPO_URL}/tree/{REPO_BRANCH}/quantum-lean/datasets/qtl-math"
+LICENSE_COPY = "LICENSE-mathlib.txt"  # committed byte copy of Mathlib's LICENSE (Apache-2.0 section 4(a))
 
 MATHLIB_REPO = "leanprover-community/mathlib4"
 HEAD = "5780ca6d312a579165324de76d459a0a57651f4f"  # master, 2026-11-30T17:39:57Z (#46780)
 HEAD_DATE = "2026-11-30T17:39:57+00:00"
-V4230 = "37df177aaa770670452312393d4e84aaad56e7b6"  # tag v4.23.0, last release with MathlibTest/polyrith.lean
+V4230 = "37df177aaa770670452312393d4e84aaad56e7b6"  # tag v4.23.0, last stable release with MathlibTest/polyrith.lean
+TAG_NOTE = ("v4.23.0 is the last stable release that contains MathlibTest/polyrith.lean; the pre-release v4.24.0-rc1 "
+            "has a byte-identical copy. On 2026-11-30 the file returned HTTP 404 from raw.githubusercontent.com at "
+            "v4.24.0-rc2, v4.24.0, v4.25.0, v4.26.0, v4.27.0, v4.28.0, v4.29.0 and master.")
 
 
 def raw_url(commit, path):
@@ -76,7 +85,7 @@ SOURCES = [
     {"id": "polyrith", "role": "data", "commit": V4230, "path": "MathlibTest/polyrith.lean",
      "sha256": "", "bytes": 26853, "mode": "polyrith_test",
      "stop_marker": "We comment the following tests",
-     "notes": "Archived test file of the polyrith tactic at tag v4.23.0 (the last release that has it; it is absent from v4.24.0 on). In Mathlib 4 the file is entirely commented out (a Lean 3 port). Its `test_polyrith` blocks record, for each goal, the Sage reply and polyrith's final output string 'linear_combination ...'; those recorded outputs are the certificates used here. Only the part before the line 'We comment the following tests ...' holds recorded outputs; the rest repeats the goals with bare `polyrith` calls and is not scanned."},
+     "notes": "Archived test file of the polyrith tactic at tag v4.23.0. " + TAG_NOTE + " In Mathlib 4 the file is entirely commented out (a Lean 3 port). Its `test_polyrith` blocks record, for each goal, a Sage reply (`sage_out`) and the final output string 'linear_combination ...' that polyrith's post-processing of that reply was expected to produce (`expected_out`); those expected outputs are the certificates used here. Only the part before the line 'We comment the following tests ...' holds recorded outputs; the rest repeats the goals with bare `polyrith` calls and is not scanned."},
     {"id": "grobner", "role": "data", "commit": HEAD, "path": "MathlibTest/Tactic/Grind/Grobner.lean",
      "sha256": "", "bytes": 4425, "mode": "lean4",
      "notes": "Current home of the polyrith goal shapes: 'This test file is adapted from the test file for polyrith, but uses the grobner tactic instead.' Scanned for completeness; grobner gives no certificate, so no example becomes an instance."},
@@ -88,11 +97,13 @@ SOURCES = [
      "notes": "Documents that polyrith 'relied on an external Sage server which has been shut down' and now throws an error; its docstring describes the 'Try this: linear_combination ...' suggestion format."},
     {"id": "license", "role": "evidence", "commit": HEAD, "path": "LICENSE",
      "sha256": "", "bytes": 11357,
-     "notes": "Apache License, Version 2.0, January 2004 (Mathlib's licence; source files say 'Released under Apache 2.0 license as described in the file LICENSE')."},
+     "notes": "Apache License, Version 2.0, January 2004 (Mathlib's licence; source files say 'Released under Apache 2.0 license as described in the file LICENSE'). build.py copies it byte for byte to LICENSE-mathlib.txt, which is committed with the package. Mathlib has no NOTICE file at this commit (HTTP 404 on 2026-11-30)."},
     {"id": "citation", "role": "evidence", "commit": HEAD, "path": "CITATION.md",
      "sha256": "", "bytes": 677,
      "notes": "Mathlib's own citation request and BibTeX entry (quoted verbatim in the card)."},
 ]
+
+SRC = {s["id"]: s for s in SOURCES}
 
 # --- instance construction rules (quoted in the card) ----------------------------------------
 MAX_TRITS = 64
@@ -159,7 +170,16 @@ def download(verbose=True) -> dict:
             raise SystemExit(f"size mismatch for {s['id']}: {len(body)} != {s['bytes']}")
         s["sha256"] = got
         out[s["id"]] = body.decode("utf-8")
+        s["copyright"] = copyright_line(out[s["id"]])
     return out
+
+
+def copyright_line(text: str):
+    """The `Copyright (c) ...` line of a Mathlib file header (first 10 lines), or None."""
+    for ln in text.split("\n")[:10]:
+        if ln.startswith("Copyright (c)"):
+            return ln.strip()
+    return None
 
 
 # =========================================================================== scan
@@ -409,10 +429,14 @@ def reshape(flat, H, M):
 
 # =========================================================================== instances
 def lean_certificate(data, coeffs) -> str:
-    """Render integer coefficients as a linear_combination call (what Lean would run)."""
+    """Render integer coefficients as a linear_combination call (what Lean would run). When the
+    variables are ℕ cast into the equation's ring (data.ring says so), they are written `↑v`, as
+    the Mathlib source does (`(↑b + 1) * h₁ + ↑r * h₂`)."""
+    cast = "ℕ variables cast to" in data.get("ring", "")
     parts = []
     for hyp, row in zip(data["hyps"], coeffs):
-        p = {mtuple(mono): Fraction(cc) for mono, cc in zip(data["multipliers"], row) if cc}
+        p = {tuple((("↑" + v) if cast else v, e) for v, e in mtuple(mono)): Fraction(cc)
+             for mono, cc in zip(data["multipliers"], row) if cc}
         if not p:
             continue
         if len(p) == 1:  # one term: no parentheses (c * m * h, m * h, -h, ...)
@@ -581,6 +605,8 @@ def build_family(r, prev: dict):
             "ring": r["ring"], "flags": r["flags"],
             "duplicates": r.get("dups", []),
             "licence": "Apache-2.0",
+            "licence_file": LICENSE_COPY,
+            "copyright": SRC[src].get("copyright"),
             "multiplier_rule": (f"all monomials of degree <= {deg} in the goal's and certificate's variables "
                                 f"({', '.join(gvars) if gvars else 'none'}), graded order; capped at {MAX_TRITS} trits "
                                 f"by keeping the certificate's monomials and the first decoys"),
@@ -589,8 +615,9 @@ def build_family(r, prev: dict):
                             "infeasible": "one digit fewer than the proven minimum"}[rung],
         }
         if src == "polyrith":
-            prov["note"] = ("Recorded polyrith output from the archived (commented-out) Lean 3 port of the polyrith "
-                            "test at Mathlib tag v4.23.0; lean_source is the uncommented test block.")
+            prov["note"] = ("Expected polyrith output (`expected_out` of a Lean 3 `test_polyrith` call, computed by "
+                            "polyrith from a recorded Sage reply) in the archived, commented-out polyrith test at Mathlib "
+                            "tag v4.23.0; lean_source is that test block with the leading `--` comment markers removed.")
         if src == "timeout":
             prov["note"] = ("The source proves this theorem with nlinarith (under check_timeouts) and gives no "
                             "certificate; the reference certificate is CP-SAT's.")
@@ -604,6 +631,40 @@ def build_family(r, prev: dict):
         keep_timing(inst, prev)
         out.append(inst)
     return out
+
+
+def source_certificate_record(r) -> dict:
+    """Encode ONE declaration's own certificate against its OWN hypotheses and goal (its own variable
+    and hypothesis names) and require `core.check_lincomb` to accept it. Used for every declaration
+    with a source certificate: family representatives and duplicates alike. Multipliers are exactly
+    the monomials the certificate uses (graded order; the constant monomial when it uses none), and
+    digits the fewest that hold its largest coefficient."""
+    needed = sorted({mono for p in r["certificate"].values() for mono in p}, key=lambda t: mono_key(dict(t), r["vars"]))
+    mults = [dict(t) for t in needed] or [{}]
+    maxabs = max([abs(int(v)) for p in r["certificate"].values() for v in p.values()] + [0])
+    D = digits_for(maxabs)
+    data = family_data(r, mults, D)
+    coeffs = cert_matrix(r, mults)
+    w = encode(coeffs, D)
+    chk = core.check_lincomb({"data": data}, w)
+    who = f"{r['source_id']}:{r['line_start']}"
+    assert chk["valid"] and chk["metric"] == 0 and chk["coefficients"] == coeffs, \
+        f"{who}: source certificate fails core.check_lincomb ({chk})"
+    status = {"ok": "instance", "duplicate": "duplicate"}[r["status"]]
+    return {
+        "declaration": f"{r['source_id']}-l{r['line_start']:03d}", "source_id": r["source_id"], "file": r["file"],
+        "commit": r["commit"], "lines": [r["line_start"], r["line_end"]],
+        "url": blob_url(r["commit"], r["file"], r["line_start"], r["line_end"]),
+        "status": status, "family": r["family"] if status == "instance" else r["duplicate_of"],
+        "certificate_source": CERT_SOURCE[r["source_id"]], "mathlib_certificate": r["certificate_line"],
+        "goal_text": r["goal_text"], "hyps_text": [h["text"] for h in r["hyps"]], "flags": r["flags"],
+        "data": data, "witness": w, "coefficients": coeffs,
+        "check": {"checker": "qflux.core.check_lincomb", "valid": chk["valid"], "metric": chk["metric"]},
+    }
+
+
+def jsonl_bytes(rows) -> bytes:
+    return "".join(json.dumps(x, sort_keys=True, ensure_ascii=False) + "\n" for x in rows).encode()
 
 
 def keep_timing(inst, prev):
@@ -664,7 +725,7 @@ def index_rows(insts, files):
     return rows
 
 
-def make_stats(recs, insts):
+def make_stats(recs, insts, src_certs):
     from collections import Counter, OrderedDict
 
     per = OrderedDict()
@@ -731,7 +792,19 @@ def make_stats(recs, insts):
                 1 for i in insts if i["reference"]["feasible"] and i["reference"]["n_certificates"] == 1
                 and i["provenance"]["rung"] == ("opt" if i["provenance"]["certificate_source"] == "cp-sat" else "mathlib")),
         },
-        "skip_reasons": {k: {"count": reasons[k], "meaning": X.REASONS[k]} for k in sorted(reasons)},
+        "source_certificates": {
+            "file": "data/source_certificates.jsonl", "checker": "qflux.core.check_lincomb",
+            "checked": len(src_certs), "valid": sum(1 for x in src_certs if x["check"]["valid"]),
+            "by_status": dict(sorted(Counter(x["status"] for x in src_certs).items())),
+            "by_certificate_source": dict(sorted(Counter(x["certificate_source"] for x in src_certs).items())),
+            "by_certificate_source_and_status": {
+                k: dict(sorted(Counter(x["status"] for x in src_certs if x["certificate_source"] == k).items()))
+                for k in sorted({x["certificate_source"] for x in src_certs})},
+        },
+        "skip_reasons": {k: {"count": reasons[k], "meaning": X.REASONS[k],
+                             "by_source": dict(Counter(r["source_id"] for r in recs
+                                                       if r["status"] == "skip" and r["reason"] == k))}
+                         for k in sorted(reasons)},
         "trits": {"min": min(trits), "max": max(trits), "median": statistics.median(trits), "total": sum(trits)},
         "families": fams,
         "instances": rows,
@@ -749,7 +822,9 @@ def provenance_obj():
             "url": raw_url(s["commit"], s["path"]), "repository_path": s["path"], "commit": s["commit"],
             "sha256": s["sha256"], "bytes": s["bytes"], "retrieved": RETRIEVED,
             "licence": "Apache-2.0" if s["id"] != "license" else "n/a (licence text)",
-            "licence_evidence": "raw/" + HEAD[:12] + "/LICENSE (Apache License, Version 2.0)",
+            "licence_evidence": (f"{LICENSE_COPY} (committed byte copy of Mathlib's LICENSE at {HEAD[:12]}, "
+                                 f"Apache License, Version 2.0, sha256 {SRC['license']['sha256']})"),
+            "copyright": s.get("copyright"),
             "notes": s["notes"],
         })
     return {
@@ -758,9 +833,9 @@ def provenance_obj():
                   f"at two pinned commits: master {HEAD} ({HEAD_DATE}, obtained on {RETRIEVED} with "
                   "'git clone --depth 1 --filter=blob:none --sparse' and a sparse checkout of MathlibTest and "
                   "Mathlib/Tactic/{Polyrith,LinearCombination}*), and tag v4.23.0 = "
-                  f"{V4230} (the last release containing MathlibTest/polyrith.lean; the file is absent from "
-                  "v4.24.0 to v4.28.0 and at master). build.py fetches each file from raw.githubusercontent.com at "
-                  "its pinned commit into raw/<commit[:12]>/<path> (git-ignored) and stops on any sha256 or size mismatch."),
+                  f"{V4230}. " + TAG_NOTE + " build.py fetches each file from raw.githubusercontent.com at "
+                  "its pinned commit into raw/<commit[:12]>/<path> (git-ignored) and stops on any sha256 or size mismatch. "
+                  f"Mathlib's LICENSE is copied byte for byte to {LICENSE_COPY}, which is committed with the package."),
         "sources": srcs,
     }
 
@@ -826,6 +901,15 @@ FIELD_DOCS = {
         "min_energy": ("sc:Integer", "Minimum compiled BEG energy (0 when feasible)."),
     },
 }
+SRC_CERT_FIELDS = [
+    ("declaration", "sc:Text", "$.declaration", "Declaration id: <source>-l<line>."),
+    ("status", "sc:Text", "$.status", "instance (family representative) or duplicate."),
+    ("family", "sc:Text", "$.family", "Family this declaration belongs to."),
+    ("certificate_source", "sc:Text", "$.certificate_source", "mathlib or polyrith-recorded."),
+    ("mathlib_certificate", "sc:Text", "$.mathlib_certificate", "The source's linear_combination call(s)."),
+    ("digits", "sc:Integer", "$.data.digits", "Balanced-ternary digits per coefficient."),
+    ("valid", "sc:Boolean", "$.check.valid", "qflux.core.check_lincomb accepted the encoded certificate."),
+]
 INST_FIELDS = [
     ("id", "sc:Text", "$.id"), ("title", "sc:Text", "$.title"), ("exp", "sc:Integer", "$.data.exp"),
     ("digits", "sc:Integer", "$.data.digits"), ("ring", "sc:Text", "$.data.ring"),
@@ -849,6 +933,16 @@ def croissant_obj(stats, files):
         dist.append({"@type": "cr:FileObject", "@id": "file-" + fid, "name": rel, "description": desc, "contentUrl": rel,
                      "contentSize": f"{len(files[rel])} B", "encodingFormat": "text/csv",
                      "sha256": sha256_bytes(files[rel])})
+    rel = "data/source_certificates.jsonl"
+    dist.append({"@type": "cr:FileObject", "@id": "file-source-certificates", "name": rel,
+                 "description": ("Every source certificate (family representatives and duplicates), encoded against its "
+                                 "own declaration's hypotheses and goal, with the core.check_lincomb result."),
+                 "contentUrl": rel, "contentSize": f"{len(files[rel])} B", "encodingFormat": "application/jsonlines",
+                 "sha256": sha256_bytes(files[rel])})
+    dist.append({"@type": "cr:FileObject", "@id": "file-license-mathlib", "name": LICENSE_COPY,
+                 "description": "Byte copy of Mathlib's LICENSE (Apache License, Version 2.0) at the pinned commit.",
+                 "contentUrl": LICENSE_COPY, "contentSize": f"{len(files[LICENSE_COPY])} B",
+                 "encodingFormat": "text/plain", "sha256": sha256_bytes(files[LICENSE_COPY])})
     dist.append({"@type": "cr:FileSet", "@id": "instance-files", "name": "instances",
                  "description": "qtl.instance/v1 JSON files (template lincomb).", "encodingFormat": "application/json",
                  "includes": "instances/*.json"})
@@ -861,6 +955,12 @@ def croissant_obj(stats, files):
             flds.append({"@type": "cr:Field", "@id": f"{fid}/{col}", "name": col, "description": d, "dataType": dt,
                          "source": {"fileObject": {"@id": "file-" + fid}, "extract": {"column": col}}})
         rsets.append({"@type": "cr:RecordSet", "@id": fid, "name": fid, "description": desc, "field": flds})
+    rsets.append({"@type": "cr:RecordSet", "@id": "source-certificates", "name": "source-certificates",
+                  "description": "One record per declaration with a source certificate (data/source_certificates.jsonl).",
+                  "field": [{"@type": "cr:Field", "@id": f"source-certificates/{n}", "name": n, "description": d,
+                             "dataType": dt, "source": {"fileObject": {"@id": "file-source-certificates"},
+                                                        "extract": {"jsonPath": jp}}}
+                            for n, dt, jp, d in SRC_CERT_FIELDS]})
     rsets.append({"@type": "cr:RecordSet", "@id": "instances", "name": "instances",
                   "description": "One record per instance file.",
                   "field": [{"@type": "cr:Field", "@id": f"instances/{n}", "name": n, "dataType": dt,
@@ -879,8 +979,7 @@ def croissant_obj(stats, files):
         "license": "https://www.apache.org/licenses/LICENSE-2.0",
         "url": DATASET_URL, "version": "1.0.0", "datePublished": RETRIEVED,
         "creator": {"@type": "sc:Organization", "name": "Quantum LEAN project"},
-        "citeAs": ("The mathlib Community. The Lean Mathematical Library. Proceedings of the 9th ACM SIGPLAN "
-                   "International Conference on Certified Programs and Proofs (CPP 2020). doi:10.1145/3372885.3373824"),
+        "citeAs": cite_as(),
         "isBasedOn": [raw_url(s["commit"], s["path"]) for s in SOURCES if s["role"] == "data"],
         "keywords": ["lean4", "mathlib", "linear_combination", "polyrith", "polynomial identity", "certificate",
                      "ternary", "cp-sat", "quantum-lean"],
@@ -888,9 +987,30 @@ def croissant_obj(stats, files):
     }
 
 
+def mathlib_bibtex() -> str:
+    """The BibTeX entry of Mathlib's CITATION.md at HEAD, verbatim (from raw/ or, without raw/, the card)."""
+    path = raw_file(SRC["citation"])
+    text = path.read_text() if path.exists() else (HERE / "README.md").read_text()
+    return re.search(r"```bibtex\n(.*?)```", text, re.S).group(1).rstrip("\n")
+
+
+def cite_as() -> str:
+    """BibTeX: this package (@misc), then the original source exactly as Mathlib asks to be cited."""
+    pkg = ("@misc{qtl_math,\n"
+           "  title  = {{QTL Math}: linear-combination certificate instances from {Mathlib}'s own tests},\n"
+           "  author = {{Quantum LEAN project}},\n"
+           f"  year   = {{{RETRIEVED[:4]}}},\n"
+           f"  url    = {{{DATASET_URL}}},\n"
+           f"  note   = {{Dataset package built {RETRIEVED} from leanprover-community/mathlib4 at commits {HEAD[:12]} "
+           f"and {V4230[:12]} (tag v4.23.0), Apache-2.0}}\n"
+           "}")
+    return pkg + "\n\n" + mathlib_bibtex()
+
+
 def render_card(stats, prov):
     tpl = (HERE / "card_template.md").read_text()
     c = stats["counts"]
+    sc = stats["source_certificates"]
     sub = {
         "N_DECL": c["declarations"], "N_CERT": c["with_certificate"], "N_FAM": c["families"],
         "N_DUP": c["duplicates"], "N_SKIP": c["skipped"], "N_INST": c["instances"], "N_FEAS": c["feasible"],
@@ -908,6 +1028,13 @@ def render_card(stats, prov):
         "N_SRC_FAM": c["families_by_certificate_source"].get("mathlib", 0)
         + c["families_by_certificate_source"].get("polyrith-recorded", 0),
         "MAX_SECONDS": max(r["seconds"] for r in stats["instances"]),
+        "N_CHECKED": sc["checked"], "N_CHECKED_DUP": sc["by_status"].get("duplicate", 0),
+        "N_CHECKED_FAM": sc["by_status"].get("instance", 0),
+        "N_POLY_CERT": sum(sc["by_certificate_source_and_status"].get("polyrith-recorded", {}).values()),
+        "N_POLY_DUP": sc["by_certificate_source_and_status"].get("polyrith-recorded", {}).get("duplicate", 0),
+        "REPO_BRANCH": REPO_BRANCH, "LICENSE_COPY": LICENSE_COPY,
+        "LICENSE_SHA": next(x["sha256"] for x in prov["sources"] if x["id"] == "license"),
+        "COPYRIGHT_LINES": copyright_lines(prov), "TAG_NOTE": TAG_NOTE,
         "SOURCES_TABLE": sources_table(stats, prov), "SKIP_TABLE": skip_table(stats),
         "INSTANCES_TABLE": instances_table(stats),
     }
@@ -936,10 +1063,23 @@ def sources_table(stats, prov):
 
 
 def skip_table(stats):
-    lines = ["| reason | declarations | meaning |", "|---|---|---|"]
+    order = [x["id"] for x in SOURCES if x["role"] == "data"]
+    lines = ["| reason | declarations | by source | meaning |", "|---|---|---|---|"]
     for k, v in stats["skip_reasons"].items():
-        lines.append(f"| `{k}` | {v['count']} | {v['meaning']} |")
+        by = ", ".join(f"`{s}` {v['by_source'][s]}" for s in order if s in v["by_source"])
+        lines.append(f"| `{k}` | {v['count']} | {by} | {v['meaning']} |")
     return "\n".join(lines)
+
+
+def copyright_lines(prov):
+    """Markdown list of the copyright notices in the source file headers, quoted verbatim."""
+    out = []
+    for x in prov["sources"]:
+        note = f"\"{x['copyright']}\"" if x.get("copyright") else "no copyright header (covered by the repository LICENSE)"
+        if x["id"] in ("license", "citation"):
+            continue
+        out.append(f"- `{x['repository_path']}` (`{x['commit'][:12]}`): {note}")
+    return "\n".join(out)
 
 
 def md_escape(s):
@@ -990,14 +1130,20 @@ def build(fresh_timing=False, verbose=True) -> dict:
             r["status"], r["reason"], r["reason_detail"] = "skip", e.code, e.detail
         if verbose:
             print(f"  {r['family']}: {r['status']}")
+    # every source certificate (families and duplicates), each against its own declaration
+    src_certs = [source_certificate_record(r) for r in recs
+                 if r["status"] in ("ok", "duplicate") and r.get("certificate") is not None]
     files = {}
     for inst in insts:
         files[f"instances/{inst['id'].split('/', 1)[1]}.json"] = jdump(inst)
+    files["data/source_certificates.jsonl"] = jsonl_bytes(src_certs)
+    files[LICENSE_COPY] = raw_file(SRC["license"]).read_bytes()
     files["data/declarations.csv"] = csv_bytes(DECL_HEADER, decl_rows(recs))
     files["data/certificates.csv"] = csv_bytes(["id", "witness_source", "hyp_index", "hyp", "multiplier", "coefficient"],
                                                cert_rows(insts))
     files["data/instances_index.csv"] = csv_bytes(INDEX_HEADER, index_rows(insts, files))
-    stats = make_stats(recs, insts)
+    stats = make_stats(recs, insts, src_certs)
+    assert stats["counts"]["with_certificate"] == len(src_certs) == stats["source_certificates"]["valid"]
     files["stats.json"] = jdump(stats)
     prov = provenance_obj()
     files["provenance.json"] = jdump(prov)
@@ -1012,7 +1158,9 @@ def render_only() -> dict:
     prov = json.loads((HERE / "provenance.json").read_text())
     for s in SOURCES:
         s["sha256"] = next(p["sha256"] for p in prov["sources"] if p["id"] == s["id"])
-    files = {rel: (HERE / rel).read_bytes() for _, rel, _ in CSV_FILES}
+        s["copyright"] = next(p.get("copyright") for p in prov["sources"] if p["id"] == s["id"])
+    files = {rel: (HERE / rel).read_bytes()
+             for rel in [x[1] for x in CSV_FILES] + ["data/source_certificates.jsonl", LICENSE_COPY]}
     return {"README.md": render_card(stats, prov), "croissant.json": jdump(croissant_obj(stats, files))}
 
 

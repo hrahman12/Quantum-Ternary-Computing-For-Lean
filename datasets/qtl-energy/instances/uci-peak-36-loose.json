@@ -82,7 +82,7 @@
   },
   "schema": "qtl.instance/v1",
   "template": "balancedWithin",
-  "title": "36 real electricity clients (UCI, Portugal), each at its peak hourly demand on 2014-06-13, three phases; loose: tolerance 104594 W (10% of mean phase load)",
+  "title": "36 real electricity clients (UCI ElectricityLoadDiagrams20112014), each at its peak hourly demand on 2014-06-13, three phases; loose: tolerance 104594 W (10% of mean phase load)",
   "trit_meaning": {
     "-1": "phase A",
     "0": "phase B",

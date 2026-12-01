@@ -1,0 +1,6 @@
+{
+  "name": "quantum-lean-web",
+  "private": true,
+  "type": "module",
+  "description": "Quantum LEAN browser app: static, client-side only. Build with python3 build.py."
+}

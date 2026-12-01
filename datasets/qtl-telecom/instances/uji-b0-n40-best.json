@@ -515,6 +515,7 @@
    "fingerprints": 5782
   },
   "selection": "the 40 WAPs strongly heard (RSSI >= -75 dBm) in the most fingerprints of building 0 (ties: lower WAP number); node i = rank i",
+  "rows": ["WAP161", "WAP162", "WAP156", "WAP051", "WAP155", "WAP052", "WAP013", "WAP014", "WAP035", "WAP036", "WAP042", "WAP041", "WAP033", "WAP034", "WAP029", "WAP039", "WAP040", "WAP030", "WAP142", "WAP143", "WAP043", "WAP048", "WAP047", "WAP044", "WAP224", "WAP225", "WAP253", "WAP081", "WAP080", "WAP076", "WAP075", "WAP154", "WAP452", "WAP053", "WAP054", "WAP027", "WAP028", "WAP032", "WAP031", "WAP023"],
   "edges_rule": "edge when both APs are heard at >= -75 dBm in at least 5 of all 20411 fingerprints (both splits, all buildings, exact duplicate training rows removed); w = min(5, 1 + floor(log2(c / 5)))",
   "files": ["data/waps.csv", "data/cohearing_pairs.csv", "data/families.csv"]
  },
@@ -524,9 +525,9 @@
   "status": "FEASIBLE",
   "optimal": false,
   "value": 453,
-  "lower_bound": 342,
+  "lower_bound": 439,
   "witness": [-1, -1, -1, 0, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, -1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 1, 1, 0],
-  "seconds": 45.501598,
+  "seconds": 93.387158,
   "objective": "minimise the total weight of interference edges whose two APs share a channel",
   "baselines": {
    "round_robin": {
@@ -545,9 +546,9 @@
    "status": "FEASIBLE",
    "value": 453,
    "bound": 195,
-   "seconds": 7.920793,
-   "note": "deterministic run (num_workers=4, interleave_search, random_seed=0, max_deterministic_time=10), hinted with the witness; its value is never below and its bound never above the reference value"
+   "seconds": 7.25189,
+   "note": "deterministic run (num_workers=4, interleave_search, random_seed=0, max_deterministic_time=10), hinted with the witness, so its value equals the reference by construction and is not independent evidence; only its bound is a check (never above the reference value)"
   },
-  "notes": "Not proven optimal. Best plan from tabu search; lower bound = max(CP-SAT bound, Russian-doll suffix optimum + recursive prefix bound) = 342. seconds = all solver wall time for this family."
+  "notes": "Not proven optimal. Best plan from tabu search; lower bound = max(Russian-doll suffix optimum + recursive prefix bound = 342, CP-SAT bound = 195, block-partition bound = 439) = 439. seconds = all solver wall time for this family."
  }
 }

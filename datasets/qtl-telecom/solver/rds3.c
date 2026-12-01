@@ -24,12 +24,14 @@
  *
  * Input (stdin, whitespace separated): n node_budget order_mode (0, 1 or 2, see main), then the
  * n*n weight matrix (row major, symmetric, zero diagonal).
- * Output (stdout), three lines:
+ * Output (stdout), four lines:
  *   status value lower_bound nodes solved_from     status is OPTIMAL or FEASIBLE (budget exhausted);
  *                                                  solved_from = first order position whose suffix
  *                                                  optimum was proven (0 when OPTIMAL)
  *   n colours in the ORIGINAL vertex order
  *   the static order p[0..n-1] (original vertex indices)
+ *   opt[solved_from] .. opt[n-1]: the proven optimum of every suffix p[k..n-1], k >= solved_from
+ *   (empty when no suffix was finished; empty in mode 3)
  * When FEASIBLE, lower_bound = proven optimum of the suffix p[solved_from..n-1] (a valid bound for
  * the whole graph, because the other edges have non-negative weight).
  */
@@ -224,5 +226,7 @@ int main(void) {
     printf("%s %lld %lld %lld %d\n", status, value, lb, nodes, solved_from);
     for (int i = 0; i < n; i++) printf("%d%c", out[i], i + 1 < n ? ' ' : '\n');
     for (int i = 0; i < n; i++) printf("%d%c", p[i], i + 1 < n ? ' ' : '\n');
+    for (int k = solved_from; k < n; k++) printf("%lld%s", opt[k], k + 1 < n ? " " : "");
+    printf("\n");
     return 0;
 }

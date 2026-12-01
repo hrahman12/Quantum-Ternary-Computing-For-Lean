@@ -23,17 +23,26 @@ Pipeline (every step deterministic):
      strongly heard in the most fingerprints of that scope (ties: lower WAP number); the edges are
      the global interference edges among them.
   5. Reference solver: exact Russian-doll branch and bound (solver/rds3.c, compiled here with the
-     system C compiler; three static vertex orders tried in turn with a fixed node budget), a fixed-
-     seed tabu search for upper bounds, and OR-Tools CP-SAT (deterministic: interleave_search,
-     random_seed 0, deterministic time limit) as an independent cross-check and bound.
-  6. Budget ladder per family: loose (round-robin plan), near (optimum + 10 %, rounded up), opt
-     (the proven minimum, or best known when not proven) and, when the minimum is proven, infeasible
-     (minimum - 1; no witness).
+     system C compiler; three static vertex orders tried in turn with a fixed node budget). When no
+     order finishes: a fixed-seed tabu search for upper bounds, and a lower bound that is the largest
+     of (a) the Russian-doll suffix optimum plus a recursive bound on the prefix, (b) the CP-SAT
+     bound and (c) a block-partition bound (the vertex order cut into contiguous blocks, each block
+     solved exactly; edges inside different blocks are disjoint, so the sum of the block optima is
+     at most the optimum). OR-Tools CP-SAT (deterministic: interleave_search, random_seed 0,
+     deterministic time limit) runs on every family HINTED with the best plan known, so its value is
+     not independent evidence; only its bound (asserted never above the reference value) is.
+  6. Budget ladder per family: loose (round-robin plan), near (minimum, or best known, + 10 %,
+     rounded up), opt (the proven minimum, or best known when not proven) and, when the minimum is
+     proven, infeasible (minimum - 1; no witness).
 
-Re-running reproduces every committed file byte for byte. The only machine-dependent quantity is
-wall-clock time (reference.seconds and the *_seconds fields of stats.json); it is kept from the
-committed files whenever the solver results (status, value, bound, witness, node counts) are
-reproduced. Pass --retime to store the new measurements instead.
+Re-running reproduces every committed file byte for byte ON THE SAME SOFTWARE STACK: the versions
+recorded in stats.json "software" (python, numpy, pandas, networkx, ortools) and any C compiler
+(rds3.c uses no floating point and no clocks). Other versions change stats.json "software" and,
+through it, croissant.json and README.md; a different networkx may return a different (equally
+maximum) clique and a different ortools a different CP-SAT bound. Wall-clock time
+(reference.seconds and the *seconds fields of stats.json) is machine-dependent; it is carried over
+from the committed files whenever the solver results (status, value, bound, witness, node counts)
+are reproduced. Pass --retime to store the new measurements instead.
 """
 from __future__ import annotations
 
@@ -65,7 +74,8 @@ from qflux import core  # noqa: E402
 RAW = HERE / "raw"
 DATASET = "qtl-telecom"
 RETRIEVED = "2026-11-30"
-REPO_URL = "https://github.com/hrahman01/EE143-Silicon-Qubits/tree/main/quantum-lean/datasets/qtl-telecom"
+REPO = "https://github.com/hrahman12/EE143-Silicon-Qubits"   # = `git remote get-url origin` (checked by the test)
+REPO_URL = f"{REPO}/tree/main/quantum-lean/datasets/{DATASET}"
 
 SOURCES = [
     OrderedDict([
@@ -97,7 +107,8 @@ SOURCES = [
         ("sha256", "c0c5115769cc9281993864c39ef5ac5f57d7b2e781d67320234690e940713a36"),
         ("bytes", 64628),
         ("retrieved", RETRIEVED),
-        ("licence", "CC-BY-4.0"),
+        ("licence", "not stated (UCI repository metadata, used here as evidence only; the dataset it "
+                    "describes is CC BY 4.0, see source ujiindoorloc)"),
         ("notes",
          "UCI repository metadata for dataset 310: creators, DOI 10.24432/C5MS59, variable description "
          "(RSSI range and the +100 'not detected' code, floor 0..4, building 0..2), the user/phone "
@@ -122,6 +133,9 @@ RDS_MODE_NAMES = {0: "decreasing weighted degree", 1: "greedy max weight to the 
                   2: "greedy max weight to the suffix"}
 RDS_BUDGET = 600_000_000        # search nodes per order
 LB_BUDGET = 100_000_000         # search nodes per lower-bound sub-call (unproven families)
+BLOCK_MODES = (0, 1, 2)         # orders tried, in turn, on a block of the partition bound
+BLOCK_BUDGET = 600_000_000      # search nodes per order on a block
+PART_MAX_GROW = 12              # at most this many front-block growth steps per family
 TABU_ITERS = 200_000
 CPSAT_WORKERS = 4
 CPSAT_SEED = 0
@@ -287,10 +301,27 @@ class RDS:
         st, val, lb, nodes, sf = out[0].split()
         col = [int(x) for x in out[1].split()]
         order = [int(x) for x in out[2].split()]
+        sopt = [int(x) for x in out[3].split()]
         assert len(col) == n and len(order) == n
         assert clash(Wm, col) == int(val)
+        if mode != 3:
+            assert len(sopt) == n - int(sf) and (not sopt or sopt[0] == int(lb))
         return dict(status=st, value=int(val), lb=int(lb), nodes=int(nodes), solved_from=int(sf),
-                    colours=col, order=order, seconds=secs, mode=mode)
+                    colours=col, order=order, suffix_opt=sopt, seconds=secs, mode=mode)
+
+    def solve_block(self, Wm, idx) -> dict:
+        """Exact optimum of the sub-graph on vertices idx (block orders BLOCK_MODES in turn, BLOCK_BUDGET
+        nodes each); when none finishes, a valid lower bound (suffix optimum + recursive prefix bound)."""
+        sub = [[Wm[a][b] for b in idx] for a in idx]
+        nodes, lbs = 0, []
+        for mode in BLOCK_MODES:
+            r = self.run(sub, BLOCK_BUDGET, mode)
+            nodes += r["nodes"]
+            if r["status"] == "OPTIMAL":
+                return dict(value=r["value"], exact=True, how=f"rds3 order '{RDS_MODE_NAMES[mode]}' on the block",
+                            nodes=nodes)
+            lbs.append(r["lb"] + self.prefix_lb(sub, r["order"], r["solved_from"], mode))
+        return dict(value=max(lbs), exact=False, how="rds3 bound (block not finished)", nodes=nodes)
 
     def prefix_lb(self, Wm, order, k: int, mode: int, depth: int = 0) -> int:
         """Valid lower bound on the optimum of the sub-graph on vertices order[:k] (recursive)."""
@@ -385,6 +416,69 @@ def check_bruteforce(rds: RDS, Wm, k: int = 12) -> None:
         assert r["status"] == "OPTIMAL" and r["value"] == best, (mode, r["value"], best)
 
 
+def proven_suffixes(att) -> dict:
+    """{j: proven optimum of the last j vertices of att's order} from one Russian-doll run."""
+    n, sf = len(att["order"]), att["solved_from"]
+    out = {0: 0}
+    for k, v in zip(range(sf, n), att["suffix_opt"]):
+        out[n - k] = v
+    return out
+
+
+def partition_bound(rds: RDS, Wm, att_front, att_back) -> dict:
+    """Block-partition lower bound on the order p grown from the front (att_front = the mode-1 run).
+
+    For any split of the vertices into blocks, edges inside different blocks are disjoint and all
+    weights are non-negative, so OPT >= sum of the block optima. The blocks are contiguous in p:
+      * every 2-block split p[:k] | p[k:] whose two optima the Russian-doll runs already proved (the
+        mode-1 run proves the suffixes of p; the mode-2 run, whose order is p reversed, proves the
+        prefixes of p);
+      * when those proven prefixes and suffixes do not meet: 3 blocks, the middle one solved here;
+      * growing the dense front block past what the runs proved: k = max(F + 1, n - Bk), k + 1, ...,
+        each p[:k] solved here (BLOCK_MODES, BLOCK_BUDGET nodes each) and paired with the proven
+        suffix p[k:]; growth stops at the first block that is not finished, after PART_MAX_GROW
+        steps, or at k = n - 1.
+    Returns the best candidate (ties: the first found, in the order above)."""
+    n = len(Wm)
+    p = att_front["order"]
+    assert att_back["order"] == p[::-1], "mode 2 order must be the mode 1 order reversed"
+    pre, suf = proven_suffixes(att_back), proven_suffixes(att_front)
+    F, Bk = max(pre), max(suf)
+    cands, tried = [], 0
+
+    def add(blocks, vals, hows, exact):
+        cands.append(dict(value=sum(vals), blocks=[[s, e] for s, e in blocks], block_values=vals,
+                          block_how=hows, exact_blocks=exact))
+
+    for k in range(1, n):
+        if k in pre and (n - k) in suf:
+            add([(0, k), (k, n)], [pre[k], suf[n - k]],
+                ["proven by the Russian-doll run on p reversed", "proven by the Russian-doll run on p"], True)
+    if F + Bk < n:
+        mid = rds.solve_block(Wm, p[F:n - Bk])
+        tried += 1
+        add([(0, F), (F, n - Bk), (n - Bk, n)], [pre[F], mid["value"], suf[Bk]],
+            ["proven by the Russian-doll run on p reversed", mid["how"], "proven by the Russian-doll run on p"],
+            mid["exact"])
+    k, steps = max(F + 1, n - Bk), 0
+    while k < n and steps < PART_MAX_GROW:
+        r = rds.solve_block(Wm, p[:k])
+        tried += 1
+        steps += 1
+        if not r["exact"]:
+            break
+        add([(0, k), (k, n)], [r["value"], suf[n - k]], [r["how"], "proven by the Russian-doll run on p"], True)
+        k += 1
+    best = max(cands, key=lambda c: c["value"]) if cands else dict(value=0, blocks=[], block_values=[],
+                                                                    block_how=[], exact_blocks=True)
+    return OrderedDict([("value", best["value"]), ("order", p),
+                        ("blocks", [p[s:e] for s, e in best["blocks"]]),
+                        ("block_ranges", best["blocks"]), ("block_values", best["block_values"]),
+                        ("block_how", best["block_how"]), ("all_blocks_exact", best["exact_blocks"]),
+                        ("proven_prefix_max", F), ("proven_suffix_max", Bk),
+                        ("candidates", len(cands)), ("blocks_solved", tried)])
+
+
 def solve_family(rds: RDS, n: int, edges, Wm) -> dict:
     t0 = time.perf_counter()
     attempts, proven = [], None
@@ -404,7 +498,9 @@ def solve_family(rds: RDS, n: int, edges, Wm) -> dict:
         assert cs["bound"] <= proven["value"], "CP-SAT bound above the 'proven' optimum: solver bug"
         out.update(optimal=True, value=proven["value"], lower_bound=proven["value"], witness=wit,
                    method="russian-doll", how=f"Russian-doll search, order '{RDS_MODE_NAMES[proven['mode']]}'",
-                   cpsat=cs, tabu=None, seconds=rds_seconds)
+                   proof_how=(f"Russian-doll branch and bound (solver/rds3.c, order "
+                              f"'{RDS_MODE_NAMES[proven['mode']]}', {proven['nodes']} search nodes)"),
+                   cpsat=cs, tabu=None, lb_detail=None, seconds=rds_seconds)
         return out
     # not proven: best upper bound from RDS incumbents, tabu search and CP-SAT; best lower bound
     tb = rds.run(Wm, TABU_ITERS, 3)
@@ -418,10 +514,16 @@ def solve_family(rds: RDS, n: int, edges, Wm) -> dict:
     lbs = []
     for a in attempts:
         lbs.append(a["lb"] + rds.prefix_lb(Wm, a["order"], a["solved_from"], a["mode"]))
-    lb = max(max(lbs), cs["bound"])
+    by_mode = {a["mode"]: a for a in attempts}
+    part = partition_bound(rds, Wm, by_mode[1], by_mode[2])
+    lb = max(max(lbs), cs["bound"], part["value"])
     assert lb <= best[0]
+    lb_detail = OrderedDict([("rds_suffix_prefix", max(lbs)), ("rds_suffix_prefix_per_order", lbs),
+                             ("cpsat", cs["bound"]), ("partition", part["value"]), ("partition_detail", part)])
     out.update(optimal=lb == best[0], value=best[0], lower_bound=lb, witness=canonical(best[2]),
-               method="russian-doll+tabu+cp-sat", how=best[1], cpsat=cs, tabu=tb, lbs=lbs,
+               method="russian-doll+tabu+cp-sat", how=best[1], cpsat=cs, tabu=tb, lbs=lbs, lb_detail=lb_detail,
+               proof_how=(f"the lower bound {lb} (largest of the Russian-doll suffix + prefix bound, the CP-SAT "
+                          f"bound and the block-partition bound) equals the best plan's weight"),
                cpsat_hint_is_witness=best is not cands[-1],
                seconds=time.perf_counter() - t0)
     return out
@@ -598,8 +700,10 @@ def build(args) -> dict:
             cs_sig = [cs["status"], cs["value"], cs["bound"]]
             secs = res["seconds"]
             cs_secs = cs["seconds"]
+            lbj = json.loads(json.dumps(res["lb_detail"])) if res["lb_detail"] is not None else None
             if pf and not args.retime and pf.get("rds_attempts_signature") == sig and \
-                    pf.get("cpsat_signature") == cs_sig and pf.get("value") == V and pf.get("witness") == wit:
+                    pf.get("cpsat_signature") == cs_sig and pf.get("value") == V and pf.get("witness") == wit and \
+                    pf.get("lower_bound") == LB and pf.get("lower_bounds") == lbj:
                 secs, cs_secs = pf["seconds"], pf["cpsat"]["seconds"]
             label = f"building {b}" + ("" if f is None else f", floor {f}")
             nodes_meta = []
@@ -616,7 +720,7 @@ def build(args) -> dict:
                 ("graph", gf),
                 ("round_robin", rr_m), ("greedy", gr_m),
                 ("value", V), ("lower_bound", LB), ("optimal", opt),
-                ("gap", V - LB), ("method", res["method"]), ("found_by", res["how"]),
+                ("gap", V - LB), ("lower_bounds", lbj), ("method", res["method"]), ("found_by", res["how"]),
                 ("witness", wit),
                 ("rds_attempts", [OrderedDict([("order", RDS_MODE_NAMES[a["mode"]]), ("status", a["status"]),
                                                ("value", a["value"]), ("suffix_bound", a["lb"]),
@@ -674,10 +778,11 @@ def build(args) -> dict:
                 if feasible:
                     ref["witness"] = wit
                 else:
-                    ref["proof"] = (f"Russian-doll branch and bound (solver/rds3.c, order "
-                                    f"'{RDS_MODE_NAMES[res['attempts'][-1]['mode']]}', "
-                                    f"{res['attempts'][-1]['nodes']} search nodes) proved that the minimum "
-                                    f"same-channel weight is {V} > budget {B}.")
+                    ph = res["proof_how"]
+                    ref["proof"] = ((f"{ph} proved that the minimum same-channel weight is {V} > budget {B}.")
+                                    if res["method"] == "russian-doll" else
+                                    (f"{ph[0].upper()}{ph[1:]}, so the minimum same-channel weight is {V} > budget "
+                                     f"{B}."))
                 ref["seconds"] = r6(secs)
                 ref["objective"] = "minimise the total weight of interference edges whose two APs share a channel"
                 ref["baselines"] = OrderedDict([
@@ -687,21 +792,30 @@ def build(args) -> dict:
                                             ("rule", "rank order; each AP takes the channel with the least weight "
                                                      "to APs already placed (ties: channel 1, then 6)")])),
                 ])
+                hint_is_wit = res.get("cpsat_hint_is_witness", True)
                 ref["crosscheck"] = OrderedDict([
                     ("solver", "OR-Tools CP-SAT"), ("status", cs["status"]), ("value", cs["value"]),
                     ("bound", cs["bound"]), ("seconds", r6(cs_secs)),
                     ("note", f"deterministic run (num_workers={CPSAT_WORKERS}, interleave_search, random_seed="
                              f"{CPSAT_SEED}, max_deterministic_time={CPSAT_DET_LIMIT:g}), hinted with "
-                             + ("the witness" if res.get("cpsat_hint_is_witness", True) else
-                                "the best Russian-doll / tabu plan (its own plan became the witness)")
-                             + "; its value is never below and its bound never above the reference value")])
-                if opt:
+                             + ("the witness, so its value equals the reference by construction and is not "
+                                "independent evidence; only its bound is a check (never above the reference value)"
+                                if hint_is_wit else
+                                "the best Russian-doll / tabu plan (its own improved plan became the witness); its "
+                                "bound is never above the reference value"))])
+                if opt and res["method"] == "russian-doll":
                     ref["notes"] = (f"Exact: {res['how']} proved the minimum ({res['attempts'][-1]['nodes']} search "
                                     f"nodes). Witness canonicalised so that the most-heard AP is on channel 1. "
                                     f"seconds = Russian-doll wall time on the build machine.")
+                elif opt:
+                    ref["notes"] = (f"Exact: best plan from {res['how']}; {res['proof_how']}. Witness canonicalised "
+                                    f"so that the most-heard AP is on channel 1. seconds = all solver wall time for "
+                                    f"this family.")
                 else:
-                    ref["notes"] = (f"Not proven optimal. Best plan from {res['how']}; lower bound = max(CP-SAT "
-                                    f"bound, Russian-doll suffix optimum + recursive prefix bound) = {LB}. "
+                    lbd = res["lb_detail"]
+                    ref["notes"] = (f"Not proven optimal. Best plan from {res['how']}; lower bound = max(Russian-doll "
+                                    f"suffix optimum + recursive prefix bound = {lbd['rds_suffix_prefix']}, CP-SAT "
+                                    f"bound = {lbd['cpsat']}, block-partition bound = {lbd['partition']}) = {LB}. "
                                     f"seconds = all solver wall time for this family.")
                 inst = OrderedDict([
                     ("schema", core.SCHEMA), ("id", f"telecom/{iid}"), ("template", "noClashWithin"),
@@ -728,6 +842,7 @@ def build(args) -> dict:
                                                ("fingerprints", int(scope.sum()))])),
                         ("selection", f"the {N} WAPs strongly heard (RSSI >= {THETA} dBm) in the most fingerprints "
                                       f"of {label} (ties: lower WAP number); node i = rank i"),
+                        ("rows", [waps[k] for k in sel]),
                         ("edges_rule", f"edge when both APs are heard at >= {THETA} dBm in at least {M_MIN} of "
                                        f"all {nF} fingerprints (both splits, all buildings, exact duplicate training "
                                        f"rows removed); w = min({W_MAX}, 1 + floor(log2(c / {M_MIN})))"),
@@ -756,7 +871,9 @@ def build(args) -> dict:
                     ("value", V), ("lower_bound", LB), ("method", res["method"]), ("seconds", ref["seconds"])]))
                 index_rows.append([inst["id"], f"instances/{fn}", fam["fid"], rung, b, "" if f is None else f, N,
                                    len(edges), gf["total_weight"], B, int(feasible), ref["status"], int(opt), V, LB,
-                                   res["method"]])
+                                   res["method"], " ".join(waps[k] for k in sel),
+                                   json.dumps(edges, separators=(",", ":")),
+                                   json.dumps(wit, separators=(",", ":")) if feasible else ""])
     finally:
         rds.close()
 
@@ -766,7 +883,7 @@ def build(args) -> dict:
          "cpsat_value", "cpsat_bound", "waps"], fam_rows)
     files["data/instances_index.csv"] = csv_bytes(
         ["id", "file", "family", "rung", "building", "floor", "N", "edges", "total_weight", "budget", "feasible",
-         "status", "optimal", "value", "lower_bound", "method"], index_rows)
+         "status", "optimal", "value", "lower_bound", "method", "waps", "edge_list", "witness"], index_rows)
 
     # ---------------------------------------------------------------- stats
     dets = R[heard]
@@ -907,7 +1024,8 @@ CSV_FIELDS = {
         ("cpsat_bound", "sc:Integer", "CP-SAT cross-check bound"),
         ("waps", "sc:Text", "the N WAPs in node order, space separated"),
     ]),
-    "data/instances_index.csv": ("instances_index", "One record per instance file.", "id", [
+    "data/instances_index.csv": ("instances_index", "One record per instance file, with its edges and witness (the "
+                                 "Hugging Face 'instances' config).", "id", [
         ("id", "sc:Text", "instance id"),
         ("file", "sc:Text", "path of the qtl.instance/v1 JSON file"),
         ("family", "sc:Text", "family id"),
@@ -924,8 +1042,28 @@ CSV_FIELDS = {
         ("value", "sc:Integer", "family minimum (or best known)"),
         ("lower_bound", "sc:Integer", "proven lower bound"),
         ("method", "sc:Text", "reference solver"),
+        ("waps", "sc:Text", "the N WAPs in node order, space separated"),
+        ("edge_list", "sc:Text", "data.edges as a JSON array of [i, j, w]"),
+        ("witness", "sc:Text", "reference.witness as a JSON array of trits (empty on infeasible rungs)"),
     ]),
 }
+
+# fields of the instance JSON files, for the Croissant record set over the FileSet "instance-files"
+INSTANCE_FIELDS = [
+    ("id", "sc:Text", "$.id", "instance id, telecom/<family>-<rung>"),
+    ("family", "sc:Text", "$.provenance.family", "family id"),
+    ("rung", "sc:Text", "$.provenance.rung", "loose / near / opt / best / infeasible"),
+    ("building", "sc:Integer", "$.provenance.scope.building", "BUILDINGID"),
+    ("n", "sc:Integer", "$.data.n", "access points = trits"),
+    ("budget", "sc:Integer", "$.data.budget", "budget B (same units as the edge weights)"),
+    ("feasible", "sc:Boolean", "$.reference.feasible", "a plan with weight <= B exists (witness given)"),
+    ("status", "sc:Text", "$.reference.status", "OPTIMAL, FEASIBLE or INFEASIBLE"),
+    ("optimal", "sc:Boolean", "$.reference.optimal", "the family minimum is proven"),
+    ("value", "sc:Integer", "$.reference.value", "family minimum (or best known) same-channel weight"),
+    ("lower_bound", "sc:Integer", "$.reference.lower_bound", "proven lower bound"),
+    ("method", "sc:Text", "$.reference.method", "reference solver"),
+    ("title", "sc:Text", "$.title", "one-line description"),
+]
 
 CROISSANT_CONTEXT = OrderedDict([
     ("@language", "en"), ("@vocab", "https://schema.org/"), ("sc", "https://schema.org/"),
@@ -933,8 +1071,10 @@ CROISSANT_CONTEXT = OrderedDict([
     ("dct", "http://purl.org/dc/terms/"), ("citeAs", "cr:citeAs"), ("column", "cr:column"),
     ("conformsTo", "dct:conformsTo"), ("data", OrderedDict([("@id", "cr:data"), ("@type", "@json")])),
     ("dataType", OrderedDict([("@id", "cr:dataType"), ("@type", "@vocab")])),
+    ("equivalentProperty", "cr:equivalentProperty"),
     ("examples", OrderedDict([("@id", "cr:examples"), ("@type", "@json")])),
-    ("extract", "cr:extract"), ("field", "cr:field"), ("fileObject", "cr:fileObject"), ("fileSet", "cr:fileSet"),
+    ("extract", "cr:extract"), ("field", "cr:field"), ("fileObject", "cr:fileObject"),
+    ("fileProperty", "cr:fileProperty"), ("fileSet", "cr:fileSet"),
     ("format", "cr:format"), ("includes", "cr:includes"), ("isLiveDataset", "cr:isLiveDataset"),
     ("jsonPath", "cr:jsonPath"), ("key", "cr:key"), ("md5", "cr:md5"), ("parentField", "cr:parentField"),
     ("path", "cr:path"), ("recordSet", "cr:recordSet"), ("references", "cr:references"), ("regex", "cr:regex"),
@@ -971,9 +1111,21 @@ def croissant(files: dict, stats: dict) -> bytes:
         ("encodingFormat", "application/json"), ("sha256", sha256_bytes(files["stats.json"]))]))
     dist.append(OrderedDict([
         ("@type", "cr:FileSet"), ("@id", "instance-files"), ("name", "instance-files"),
-        ("description", "qtl.instance/v1 JSON files (template noClashWithin), one per instance."),
+        ("description", "qtl.instance/v1 JSON files (template noClashWithin), one per instance. Besides the "
+                        "fields of the record set 'instances', each file holds data.edges ([i, j, w] lists), nodes "
+                        "(one object per access point), graph facts, provenance and, in reference, the witness "
+                        "(feasible rungs) or the proof (infeasible rungs), baselines and the CP-SAT crosscheck."),
         ("encodingFormat", "application/json"), ("includes", "instances/*.json")]))
-    rsets = []
+    rsets = [OrderedDict([
+        ("@type", "cr:RecordSet"), ("@id", "instances"), ("name", "instances"),
+        ("description", "One record per instance file (the scalar fields; see the FileSet description for the rest)."),
+        ("key", OrderedDict([("@id", "instances/id")])),
+        ("field", [OrderedDict([
+            ("@type", "cr:Field"), ("@id", f"instances/{name}"), ("name", name), ("description", d),
+            ("dataType", dt),
+            ("source", OrderedDict([("fileSet", OrderedDict([("@id", "instance-files")])),
+                                    ("extract", OrderedDict([("jsonPath", jp)]))]))])
+            for name, dt, jp, d in INSTANCE_FIELDS])])]
     for rel, (rid, desc, key, fields) in CSV_FIELDS.items():
         header = files[rel].split(b"\n", 1)[0].decode().split(",")
         assert header == [f[0] for f in fields], (rel, header)
@@ -997,6 +1149,7 @@ def croissant(files: dict, stats: dict) -> bytes:
                         f"edges from co-hearing at >= {THETA} dBm, with exact reference solutions or proven bounds."),
         ("license", "https://creativecommons.org/licenses/by/4.0/"),
         ("url", REPO_URL),
+        ("creator", OrderedDict([("@type", "sc:Organization"), ("name", "Quantum LEAN project"), ("url", REPO)])),
         ("version", "1.0.0"),
         ("datePublished", RETRIEVED),
         ("citeAs", CITE_UCI),
@@ -1014,6 +1167,17 @@ def md_table(header, rows) -> str:
     out = ["| " + " | ".join(header) + " |", "|" + "|".join("---" for _ in header) + "|"]
     out += ["| " + " | ".join(str(c) for c in r) + " |" for r in rows]
     return "\n".join(out)
+
+
+HF_SPLIT = "train"   # one split per config ("all" is reserved by the Hugging Face datasets library)
+
+
+def size_category(n: int) -> str:
+    """Hugging Face size_categories label for n records."""
+    for hi, lab in ((1_000, "n<1K"), (10_000, "1K<n<10K"), (100_000, "10K<n<100K"), (1_000_000, "100K<n<1M")):
+        if n < hi:
+            return lab
+    return "1M<n<10M"
 
 
 def readme(stats: dict, files: dict) -> bytes:
@@ -1044,25 +1208,29 @@ def readme(stats: dict, files: dict) -> bytes:
     bins = ", ".join(f"w={k + 1}: c in [{lo}, {hi}]" if hi else f"w={k + 1}: c >= {lo}"
                      for k, (lo, hi) in enumerate(rule["weight_bins"]))
     wh = ", ".join(f"w={k + 1}: {c}" for k, c in enumerate(gg["weight_histogram"]))
-    sizes = sorted({f["N"] for f in fams})
-    cfgs = ["instances", "waps", "cohearing_pairs", "families", "fingerprint_counts", "instances_index"]
-    cfg_paths = {"instances": "instances/*.json", "waps": "data/waps.csv", "cohearing_pairs": "data/cohearing_pairs.csv",
-                 "families": "data/families.csv", "fingerprint_counts": "data/fingerprint_counts.csv",
-                 "instances_index": "data/instances_index.csv"}
+    cfg_paths = OrderedDict([
+        ("instances", "data/instances_index.csv"), ("waps", "data/waps.csv"),
+        ("cohearing_pairs", "data/cohearing_pairs.csv"), ("families", "data/families.csv"),
+        ("fingerprint_counts", "data/fingerprint_counts.csv")])
+    cfg_rows = OrderedDict((c, len(list(csv.DictReader(io.StringIO(files[p].decode("utf-8"))))))
+                           for c, p in cfg_paths.items())
+    assert cfg_rows["instances"] == ins["count"]
+    biggest = max(cfg_rows, key=lambda c: cfg_rows[c])
+    size_cat = size_category(cfg_rows[biggest])
     fm = ["---",
           'pretty_name: "QTL Telecom: Wi-Fi channel plans (channels 1/6/11) from real UJIIndoorLoc fingerprints"',
           "license: cc-by-4.0",
           "source_datasets:",
           '  - "UCI Machine Learning Repository: UJIIndoorLoc (dataset 310, DOI 10.24432/C5MS59)"',
           "size_categories:",
-          "  - n<1K",
+          f"  - {size_cat}",
           "task_categories:",
           "  - other",
           "tags:"] + [f"  - {t}" for t in ["telecom", "wifi", "channel-assignment", "graph-coloring", "max-k-cut",
                                             "constraint-satisfaction", "ternary", "lean4", "benchmark",
                                             "quantum-lean"]] + ["configs:"]
-    for c in cfgs:
-        fm += [f"  - config_name: {c}", "    data_files:", "      - split: all", f'        path: "{cfg_paths[c]}"']
+    for c, path in cfg_paths.items():
+        fm += [f"  - config_name: {c}", "    data_files:", f"      - split: {HF_SPLIT}", f'        path: "{path}"']
     fm.append("---")
     lines = fm + [
         "",
@@ -1082,17 +1250,26 @@ def readme(stats: dict, files: dict) -> bytes:
         f"infeasible) in **{ins['families']} families**: {nb} whole-building families (N = "
         f"{', '.join(str(s) for s in BUILDING_SIZES)} per building) and {nfl} single-floor families (N = {FLOOR_SIZE}), "
         f"{ins['n_min']} to {ins['n_max']} trits and {ins['edges_min']} to {ins['edges_max']} interference edges.",
-        f"- Every family has a budget ladder: *loose* (what a round-robin plan achieves), *near* (minimum + 10 %), "
-        f"*opt* (the proven minimum) and *infeasible* (minimum - 1, no plan exists). The minimum is **proven for "
-        f"{prov_opt} of {ins['families']} families** by an exact Russian-doll branch and bound; for the other "
-        f"{len(unproven)} the top rung is *best* (best plan found) and the card gives a proven lower bound.",
+        f"- Every family has a budget ladder: *loose* (what a round-robin plan achieves), *near* (minimum, or best "
+        f"known, + 10 %), *opt* (the proven minimum) and *infeasible* (minimum - 1, no plan exists). The minimum is "
+        f"**proven for {prov_opt} of {ins['families']} families** by an exact Russian-doll branch and bound; for the "
+        f"other {len(unproven)} the top rung is *best* (best plan found), there is no infeasible rung, and the card "
+        f"gives a proven lower bound (gaps {min(f['gap'] for f in unproven) if unproven else 0} to "
+        f"{max(f['gap'] for f in unproven) if unproven else 0}).",
         f"- The interference graphs are dense (edge density {min(dens):.2f} to {max(dens):.2f}) and maximum cliques "
         f"have {min(cliques)} to {max(cliques)} APs. Any "
         "clique of 4 or more APs already proves that 3 channels cannot be clash-free, so a zero budget is never "
         "feasible here.",
-        f"- OR-Tools CP-SAT is run on every family as an independent cross-check; on its own (deterministic, "
-        f"{CPSAT_DET_LIMIT:g} deterministic-time units) it proves the minimum for "
-        f"{ins['families_cpsat_alone_proven']} of {ins['families']} families.",
+        f"- OR-Tools CP-SAT runs on every family, hinted with the reference plan, so its value equals the reference "
+        f"by construction and is not independent evidence; only its bound is a check (asserted never above the "
+        f"reference value). Within {CPSAT_DET_LIMIT:g} deterministic-time units it closes its own bound (proves the "
+        f"minimum) for {ins['families_cpsat_alone_proven']} of {ins['families']} families.",
+        f"- Hugging Face configs (all CSV, because the `datasets` library picks one reader for every config of a "
+        f"card): `instances` ({cfg_rows['instances']} rows, `data/instances_index.csv`: one row per instance with "
+        f"its edges and witness), "
+        + ", ".join(f"`{c}` ({cfg_rows[c]:,} rows)" for c in cfg_paths if c != "instances")
+        + f", each with the single split `{HF_SPLIT}`. `size_categories` ({size_cat}) counts the largest config, "
+        f"`{biggest}`; the instances number {ins['count']}.",
         "",
         "## Sources and licences",
         "",
@@ -1128,7 +1305,20 @@ def readme(stats: dict, files: dict) -> bytes:
         "",
         "## Processing",
         "",
-        "`python3 build.py` runs every step; `python3 build.py --check` rebuilds in memory and compares byte for byte.",
+        "`python3 build.py` runs every step; `python3 build.py --check` rebuilds in memory and compares byte for byte; "
+        "`python3 build.py --render` re-renders this card and `croissant.json` from the committed files.",
+        "",
+        "**Requirements:** Python 3 with numpy, pandas, networkx and ortools, plus any C compiler (cc, gcc or "
+        "clang) for `solver/rds3.c`. **Byte-identical rebuilds need the same software stack**, i.e. the versions "
+        f"recorded in `stats.json` → `software` (python {stats['software']['python']}, numpy "
+        f"{stats['software']['numpy']}, pandas {stats['software']['pandas']}, networkx "
+        f"{stats['software']['networkx']}, ortools {stats['software']['ortools']}). Other versions change "
+        "`stats.json` → `software` and through it `croissant.json` and this card; a different networkx may return a "
+        "different (equally large) maximum clique and a different ortools a different CP-SAT bound. `rds3.c` uses "
+        "integer arithmetic and node budgets only, so its results do not depend on the compiler or the machine. "
+        "Wall-clock seconds (`reference.seconds`, the `seconds` fields of `stats.json`) are measurements of the "
+        "machine that built the committed files; a rebuild carries them over whenever it reproduces the solver "
+        "results, and `--retime` stores new ones.",
         "",
         f"1. **Download and verify** `raw/ujiindoorloc.zip` and `raw/uci_api_dataset_310.json` against the sha256 "
         f"in `provenance.json` (`raw/` is git-ignored).",
@@ -1156,10 +1346,20 @@ def readme(stats: dict, files: dict) -> bytes:
         f"({', '.join(stats['software']['rds_orders'])}), each with a budget of {RDS_BUDGET:,} search nodes; "
         "node budgets (not clocks) make the result deterministic. Before each family it is checked against "
         "exhaustive enumeration of all 3^11 colourings of the first 12 APs. When no order finishes, a fixed-seed "
-        f"tabu search ({TABU_ITERS:,} moves) and CP-SAT give the best plan and the lower bound is the larger of "
-        "the CP-SAT bound and the Russian-doll suffix optimum plus a recursive bound on the remaining prefix. "
-        f"CP-SAT ({stats['software']['cpsat']}) runs on every family, hinted with the best plan known before it runs, as a cross-check: "
-        "the build asserts that its value is never below and its bound never above the reference value.",
+        f"tabu search ({TABU_ITERS:,} moves) and CP-SAT give the best plan, and the lower bound is the largest of "
+        "three valid bounds: (a) a Russian-doll suffix optimum plus a recursive bound on the remaining prefix; "
+        "(b) the CP-SAT bound; (c) a **block-partition bound**. For (c) the vertex order p grown from the front "
+        "(densest first) is cut into contiguous blocks and each block is solved exactly. Edges inside different "
+        "blocks are disjoint and all weights are non-negative, so the sum of the block optima is at most the "
+        "optimum. The candidates are every 2-block split whose two optima the Russian-doll runs already proved "
+        "(the run on p proves its suffixes, the run on p reversed its prefixes), a 3-block split with the middle "
+        "block solved when those do not meet, and front blocks grown one AP at a time past the proven ones "
+        f"(each solved with {BLOCK_BUDGET:,} nodes per order; growth stops at the first block that does not "
+        f"finish, or after {PART_MAX_GROW} steps). `stats.json` → `families[*].lower_bounds` records each bound, "
+        f"the chosen blocks and their optima. CP-SAT ({stats['software']['cpsat']}) runs on every family, "
+        "**hinted** with the best plan known before it runs: its value is therefore not independent evidence, "
+        "and only its bound is a check (the build asserts that the bound never exceeds the reference value and "
+        "that the CP-SAT value is never below it).",
         "7. **Ladder.** loose B = the round-robin plan's same-channel weight (trit_i = (i mod 3) - 1); near B = "
         "value + ceil(value / 10); opt B = value (or *best* when not proven); infeasible B = value - 1 when the "
         "minimum is proven (no witness; `reference.proof` states why). Every witness is checked with "
@@ -1184,19 +1384,28 @@ def readme(stats: dict, files: dict) -> bytes:
         "(mean LONGITUDE/LATITUDE of its strong detections, a rough location proxy, not a surveyed AP position).",
         "- `graph`: nodes, edges, total weight, max degree, density, components, an exact maximum clique and the "
         "fewest same-channel pairs that clique forces on 3 channels.",
-        "- `provenance`: family, rung, scope, selection and edge rules, licence.",
+        "- `provenance`: family, rung, scope, selection and edge rules, `rows` (the UJIIndoorLoc WAP columns in "
+        "node order, the same as `nodes[*].wap`), licence.",
         "- `reference`: `method`, `feasible`, `status` (OPTIMAL / FEASIBLE / INFEASIBLE), `optimal`, `value` (family "
         "minimum or best known), `lower_bound`, `witness` (feasible only), `proof` (infeasible only), `seconds`, "
         "`baselines` (round-robin and greedy plans with their weights) and `crosscheck` (CP-SAT).",
         "",
-        "Tables in `data/` (all CSV, described field by field in `croissant.json`): `waps.csv` (520 WAPs), "
+        "Tables in `data/` (the CSV files are described field by field in `croissant.json`): `waps.csv` (520 WAPs), "
         "`cohearing_pairs.csv` (every pair co-heard at ≥ -80 dBm, with counts at -70/-75/-80 dBm, Jaccard, median "
         "RSSI difference and the edge weight), `fingerprint_counts.csv`, `families.csv`, `instances_index.csv`. "
+        "`croissant.json` also describes the instance files (record set `instances`, fields read by JSONPath). "
         "`stats.json` holds every number quoted in this card.",
+        "",
+        "`data/instances_index.csv` is the Hugging Face `instances` config: one row per instance file with its "
+        "budget, reference status, value and bound, plus `waps` (node order), `edge_list` (the JSON array "
+        "`data.edges`) and `witness` (the JSON array `reference.witness`, empty on infeasible rungs). The instance "
+        "files themselves cannot serve as a config: Arrow cannot unify their `reference` objects, which hold "
+        "`witness` on feasible rungs and `proof` on infeasible ones.",
         "",
         "## Instances",
         "",
-        "Families (value = minimum same-channel weight; CP-SAT = cross-check value / bound):",
+        "Families (value = minimum same-channel weight, or best known with its proven lower bound lb and gap = "
+        "value - lb; CP-SAT = value / bound of the hinted CP-SAT run, where only the bound is a check):",
         "",
         md_table(["family", "scope", "N", "edges", "total w", "max deg", "max clique", "round-robin", "greedy",
                   "value", "status", "CP-SAT"], fam_rows),
@@ -1229,8 +1438,11 @@ def readme(stats: dict, files: dict) -> bytes:
         "the instances fix θ = -75 dBm, m = 5.",
         "- **Unproven families.** " + (
             f"{len(unproven)} large families ({', '.join(f['family'] for f in unproven)}) are not solved to proven "
-            "optimality; their top rung is the best plan found and the lower bound is reported. No infeasible rung is "
-            "given for them." if unproven else "None: every family minimum is proven."),
+            "optimality; their top rung is the best plan found and the lower bound is reported (gaps "
+            + ", ".join(f"{f['family']} {f['gap']}" for f in unproven)
+            + "). The bounds are valid but limited by what `rds3.c` can solve within its node budgets, so the true "
+            "gaps may be smaller. No infeasible rung is given for them." if unproven else
+            "None: every family minimum is proven."),
         "",
         "## Intended use",
         "",
@@ -1271,7 +1483,8 @@ def main() -> int:
     ap.add_argument("--render", action="store_true", help="re-render README.md and croissant.json only")
     args = ap.parse_args()
     if args.render:
-        files = {f"data/{p.name}": p.read_bytes() for p in sorted((HERE / "data").glob("*.csv"))}
+        files = {f"data/{p.name}": p.read_bytes() for p in sorted((HERE / "data").glob("*"))
+                 if p.suffix == ".csv"}
         files["stats.json"] = (HERE / "stats.json").read_bytes()
         stats = json.loads(files["stats.json"])
         out = {"croissant.json": croissant(files, stats), "README.md": readme(stats, files)}

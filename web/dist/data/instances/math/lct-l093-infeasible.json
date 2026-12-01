@@ -1,0 +1,246 @@
+{
+ "data": {
+  "digits": 1,
+  "exp": 1,
+  "field": "Q",
+  "goal": {
+   "lhs": [
+    [
+     3,
+     1,
+     {
+      "a": 1
+     }
+    ],
+    [
+     -3,
+     1,
+     {
+      "c": 1
+     }
+    ],
+    [
+     3,
+     1,
+     {
+      "d": 1
+     }
+    ],
+    [
+     6,
+     1,
+     {}
+    ]
+   ],
+   "rhs": [
+    [
+     -3,
+     1,
+     {
+      "a": 1
+     }
+    ],
+    [
+     2,
+     1,
+     {
+      "b": 1
+     }
+    ],
+    [
+     -1,
+     1,
+     {
+      "d": 1
+     }
+    ],
+    [
+     12,
+     1,
+     {}
+    ]
+   ]
+  },
+  "hyps": [
+   {
+    "lhs": [
+     [
+      1,
+      1,
+      {
+       "a": 1
+      }
+     ]
+    ],
+    "name": "h1",
+    "rhs": [
+     [
+      4,
+      1,
+      {}
+     ]
+    ]
+   },
+   {
+    "lhs": [
+     [
+      3,
+      1,
+      {}
+     ]
+    ],
+    "name": "h2",
+    "rhs": [
+     [
+      1,
+      1,
+      {
+       "b": 1
+      }
+     ]
+    ]
+   },
+   {
+    "lhs": [
+     [
+      3,
+      1,
+      {
+       "c": 1
+      }
+     ]
+    ],
+    "name": "h3",
+    "rhs": [
+     [
+      1,
+      1,
+      {
+       "d": 1
+      }
+     ]
+    ]
+   },
+   {
+    "lhs": [
+     [
+      -1,
+      1,
+      {
+       "d": 1
+      }
+     ]
+    ],
+    "name": "h4",
+    "rhs": [
+     [
+      1,
+      1,
+      {
+       "a": 1
+      }
+     ]
+    ]
+   }
+  ],
+  "multipliers": [
+   {},
+   {
+    "a": 1
+   },
+   {
+    "b": 1
+   },
+   {
+    "c": 1
+   },
+   {
+    "d": 1
+   }
+  ],
+  "ring": "ℚ",
+  "vars": [
+   "a",
+   "b",
+   "c",
+   "d"
+  ]
+ },
+ "domain": "math",
+ "id": "math/lct-l093-infeasible",
+ "provenance": {
+  "certificate_source": "mathlib",
+  "commit": "5780ca6d312a579165324de76d459a0a57651f4f",
+  "copyright": null,
+  "dataset": "qtl-math",
+  "digits_rule": "one digit fewer than the proven minimum",
+  "duplicates": [
+   {
+    "commit": "5780ca6d312a579165324de76d459a0a57651f4f",
+    "file": "MathlibTest/Tactic/LinearCombination.lean",
+    "goal": "6 - 3 * c + 3 * a + 3 * d = 2 * b - d + 12 - 3 * a",
+    "lines": [
+     277,
+     282
+    ],
+    "mathlib_certificate": "linear_combination (norm := ring_nf) 2 * h2; linear_combination (norm := ring_nf) -h3; linear_combination (norm := ring_nf) 3 * h1; linear_combination (norm := ring_nf) -3 * h4",
+    "ring": "ℚ",
+    "source_id": "lct"
+   }
+  ],
+  "family": "lct-l093",
+  "file": "MathlibTest/Tactic/LinearCombination.lean",
+  "flags": [],
+  "goal_text": "6 - 3 * c + 3 * a + 3 * d = 2 * b - d + 12 - 3 * a",
+  "hyps_text": [
+   "a = 4",
+   "3 = b",
+   "c * 3 = d",
+   "-d = a"
+  ],
+  "lean_source": "example (a b c d : ℚ) (h1 : a = 4) (h2 : 3 = b) (h3 : c * 3 = d) (h4 : -d = a) :\n    6 - 3 * c + 3 * a + 3 * d = 2 * b - d + 12 - 3 * a := by\n  linear_combination 2 * h2 - h3 + 3 * h1 - 3 * h4",
+  "licence": "Apache-2.0",
+  "licence_file": "LICENSE-mathlib.txt",
+  "lines": [
+   93,
+   95
+  ],
+  "mathlib_certificate": "linear_combination 2 * h2 - h3 + 3 * h1 - 3 * h4",
+  "multiplier_rule": "all monomials of degree <= 1 in the goal's and certificate's variables (a, b, c, d), graded order; capped at 64 trits by keeping the certificate's monomials and the first decoys",
+  "ring": "ℚ",
+  "rung": "infeasible",
+  "source": "Mathlib4",
+  "source_id": "lct",
+  "url": "https://github.com/leanprover-community/mathlib4/blob/5780ca6d312a579165324de76d459a0a57651f4f/MathlibTest/Tactic/LinearCombination.lean#L93-L95"
+ },
+ "reference": {
+  "deterministic_time": 0.005,
+  "digits_bound": 1,
+  "feasible": false,
+  "lower_bound": 2,
+  "method": "cp-sat",
+  "min_digits": 2,
+  "min_energy": 3,
+  "min_max_coef": 2,
+  "n_certificates": 0,
+  "n_certificates_capped": false,
+  "notes": "No certificate has all coefficients within +-1 (1 digit): the smallest achievable max |coefficient| is 2. value = lower_bound = the minimum number of non-zero residual monomials over all trit assignments; min_energy = the minimum compiled BEG energy (both proven optimal by CP-SAT).",
+  "optimal": true,
+  "proof": "CP-SAT returned INFEASIBLE for: exists integers c[j][m] in [-1, 1] with (goal)^exp = sum c[j][m] * m * hyp_j",
+  "seconds": 0.028,
+  "solver": "OR-Tools CP-SAT 9.15.6755 (num_workers=1, random_seed=0, max_deterministic_time=30 per call)",
+  "status": "INFEASIBLE",
+  "value": 2
+ },
+ "schema": "qtl.instance/v1",
+ "template": "lincomb",
+ "title": "6 - 3 * c + 3 * a + 3 * d = 2 * b - d + 12 - 3 * a from h1, h2, h3, h4 over ℚ (LinearCombination.lean:93); infeasible: 1 digit, 20 trits, proven infeasible",
+ "trit_meaning": {
+  "-1": "balanced-ternary digit -1",
+  "0": "balanced-ternary digit 0",
+  "1": "balanced-ternary digit +1"
+ },
+ "units": {
+  "coefficients": "integers, one balanced-ternary number of `digits` trits per (hypothesis, multiplier), least significant digit first"
+ }
+}

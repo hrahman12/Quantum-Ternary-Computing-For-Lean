@@ -360,3 +360,91 @@ def test_single_step_optima_independently():
     opt = insts["uci-peak-24-opt"]["reference"]["value"]
     assert feasible(opt)
     assert not any(feasible(v) for v in range(opt))
+
+
+def test_system_hourly_dst_rows():
+    """The two daylight-saving artifact hours are flagged, match stats.json, and are not the peak."""
+    stats = jload("stats.json")
+    sysh = read_csv("data/uci_2014_system_hourly.csv")
+    flagged = {r["hour_start"]: r for r in sysh if r["dst_note"]}
+    rows = stats["uci"]["dst_rows"]
+    assert set(flagged) == {v["hour_start"] for v in rows.values()}
+    pos = {r["hour_start"]: i for i, r in enumerate(sysh)}
+    for v in rows.values():
+        i = pos[v["hour_start"]]
+        assert sysh[i]["dst_note"] == v["note"] and int(sysh[i]["demand_W"]) == v["demand_W"]
+        assert int(sysh[i - 1]["demand_W"]) == v["previous_hour_W"] and int(sysh[i + 1]["demand_W"]) == v["next_hour_W"]
+    assert stats["uci"]["system_peak_hour"] not in flagged
+    u = stats["uci"]
+    assert u["n_complete_with_dst_zeros"] + u["n_complete_dst_constant"] + u["n_complete_dst_other"] == u["n_complete_2014"]
+
+
+def test_quoted_source_stats():
+    """Cross-check and quoted-fact numbers are internally consistent (and match raw/ when present)."""
+    b = jload("stats.json")["bdg2"]
+    cc = b["cleaned_check"]
+    assert cc["day_cells"] == b["n_selected"] * 24
+    assert cc["day_identical"] <= cc["day_same_W"] <= cc["day_kept"] <= cc["day_cells"]
+    assert cc["period_dropped"] <= cc["period_raw_readings"]
+    assert abs(cc["period_dropped_pct"] - 100 * cc["period_dropped"] / cc["period_raw_readings"]) < 0.01
+    readme = os.path.join(DS, "raw", "bdg2_README.md")
+    if os.path.exists(readme):
+        with open(readme, encoding="utf-8") as f:
+            text = f.read()
+        assert f"made up of {b['readme_n_meters']:,} energy meters from {b['readme_n_buildings']:,} buildings" in text
+        assert re.search(rf"from {b['readme_n_sites']} sites across\s+North America and Europe", text)
+
+
+def _half_even(x):
+    from decimal import ROUND_HALF_EVEN, Decimal
+
+    return int(x.quantize(Decimal(1), rounding=ROUND_HALF_EVEN))
+
+
+def test_bdg2_loads_exact_from_raw():
+    """Each BDG2 load equals kWh x 1000 of the raw source string, rounded half to even, exactly."""
+    from decimal import Decimal, localcontext
+
+    path = os.path.join(DS, "raw", "bdg2_electricity.csv")
+    if not os.path.exists(path):
+        pytest.skip("raw/ not downloaded (run build.py)")
+    inst = core.load(os.path.join(DS, "instances", "bdg2-panther-24x24h-opt.json"))
+    rows, day = inst["provenance"]["rows"], inst["provenance"]["day"]
+    with open(path) as f:
+        header = f.readline().rstrip("\n").split(",")
+        col = [header.index(b) for b in rows]
+        lines = [ln.rstrip("\n").split(",") for ln in f if ln.startswith(day)]
+    assert len(lines) == 24
+    with localcontext() as ctx:
+        ctx.prec = 60
+        got = [[_half_even(Decimal(ln[j]) * 1000) for ln in lines] for j in col]
+    assert got == inst["data"]["loads"]
+
+
+def test_uci_loads_exact_from_raw():
+    """Each UCI hourly load equals 250 x (sum of its four 15-min kW source strings), rounded half to
+    even, exactly; checked for every client of uci-24x24h on the peak day."""
+    import zipfile
+    from decimal import Decimal, localcontext
+
+    path = os.path.join(DS, "raw", "uci_electricityloaddiagrams20112014.zip")
+    if not os.path.exists(path):
+        pytest.skip("raw/ not downloaded (run build.py)")
+    inst = core.load(os.path.join(DS, "instances", "uci-24x24h-opt.json"))
+    rows, day = inst["provenance"]["rows"], inst["provenance"]["day"]
+    key = ('"' + day).encode()
+    with zipfile.ZipFile(path) as z, z.open("LD2011_2014.txt") as f:
+        header = [h.strip('"') for h in f.readline().decode().rstrip("\r\n").split(";")]
+        col = [header.index(c) for c in rows]
+        lines = []
+        for ln in f:
+            if ln.startswith(key):
+                lines.append(ln.decode().rstrip("\r\n").split(";"))
+            elif lines:
+                break
+    assert len(lines) == 96 and lines[0][0].strip('"').endswith("00:00:00")
+    with localcontext() as ctx:
+        ctx.prec = 60
+        got = [[_half_even(sum(Decimal(lines[4 * h + k][j].replace(",", ".")) for k in range(4)) * 250)
+                for h in range(24)] for j in col]
+    assert got == inst["data"]["loads"]

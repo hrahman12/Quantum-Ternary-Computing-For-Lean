@@ -4,7 +4,7 @@ license: cc-by-4.0
 source_datasets:
   - "UCI Machine Learning Repository: UJIIndoorLoc (dataset 310, DOI 10.24432/C5MS59)"
 size_categories:
-  - n<1K
+  - 10K<n<100K
 task_categories:
   - other
 tags:
@@ -21,28 +21,24 @@ tags:
 configs:
   - config_name: instances
     data_files:
-      - split: all
-        path: "instances/*.json"
+      - split: train
+        path: "data/instances_index.csv"
   - config_name: waps
     data_files:
-      - split: all
+      - split: train
         path: "data/waps.csv"
   - config_name: cohearing_pairs
     data_files:
-      - split: all
+      - split: train
         path: "data/cohearing_pairs.csv"
   - config_name: families
     data_files:
-      - split: all
+      - split: train
         path: "data/families.csv"
   - config_name: fingerprint_counts
     data_files:
-      - split: all
+      - split: train
         path: "data/fingerprint_counts.csv"
-  - config_name: instances_index
-    data_files:
-      - split: all
-        path: "data/instances_index.csv"
 ---
 
 # QTL Telecom (`qtl-telecom`)
@@ -54,16 +50,17 @@ configs:
 Real Wi-Fi measurements from the UJIIndoorLoc database (Universitat Jaume I) turned into **2.4 GHz channel planning** problems for Quantum LEAN (template `noClashWithin`). Each access point (AP) is one trit: **-1 = channel 1, 0 = channel 6, +1 = channel 11**, the three non-overlapping 2.4 GHz channels. Two APs interfere when phones heard both strongly in the same fingerprint; a plan is valid when the total weight of interfering pairs that share a channel is at most the budget B.
 
 - **95 instances** (75 feasible with a witness, 20 proven infeasible) in **25 families**: 12 whole-building families (N = 24, 30, 40, 60 per building) and 13 single-floor families (N = 24), 24 to 60 trits and 77 to 1169 interference edges.
-- Every family has a budget ladder: *loose* (what a round-robin plan achieves), *near* (minimum + 10 %), *opt* (the proven minimum) and *infeasible* (minimum - 1, no plan exists). The minimum is **proven for 20 of 25 families** by an exact Russian-doll branch and bound; for the other 5 the top rung is *best* (best plan found) and the card gives a proven lower bound.
+- Every family has a budget ladder: *loose* (what a round-robin plan achieves), *near* (minimum, or best known, + 10 %), *opt* (the proven minimum) and *infeasible* (minimum - 1, no plan exists). The minimum is **proven for 20 of 25 families** by an exact Russian-doll branch and bound; for the other 5 the top rung is *best* (best plan found), there is no infeasible rung, and the card gives a proven lower bound (gaps 14 to 520).
 - The interference graphs are dense (edge density 0.28 to 0.94) and maximum cliques have 8 to 33 APs. Any clique of 4 or more APs already proves that 3 channels cannot be clash-free, so a zero budget is never feasible here.
-- OR-Tools CP-SAT is run on every family as an independent cross-check; on its own (deterministic, 10 deterministic-time units) it proves the minimum for 2 of 25 families.
+- OR-Tools CP-SAT runs on every family, hinted with the reference plan, so its value equals the reference by construction and is not independent evidence; only its bound is a check (asserted never above the reference value). Within 10 deterministic-time units it closes its own bound (proves the minimum) for 2 of 25 families.
+- Hugging Face configs (all CSV, because the `datasets` library picks one reader for every config of a card): `instances` (95 rows, `data/instances_index.csv`: one row per instance with its edges and witness), `waps` (520 rows), `cohearing_pairs` (11,157 rows), `families` (25 rows), `fingerprint_counts` (13 rows), each with the single split `train`. `size_categories` (10K<n<100K) counts the largest config, `cohearing_pairs`; the instances number 95.
 
 ## Sources and licences
 
 | source | file | sha256 | licence |
 |---|---|---|---|
 | [ujiindoorloc](https://archive.ics.uci.edu/static/public/310/ujiindoorloc.zip) | `raw/ujiindoorloc.zip` | `893512b82dfd7a7c…` | CC-BY-4.0 |
-| [uci-metadata](https://archive.ics.uci.edu/api/dataset?id=310) | `raw/uci_api_dataset_310.json` | `c0c5115769cc9281…` | CC-BY-4.0 |
+| [uci-metadata](https://archive.ics.uci.edu/api/dataset?id=310) | `raw/uci_api_dataset_310.json` | `c0c5115769cc9281…` | not stated (UCI repository metadata, used here as evidence only; the dataset it describes is CC BY 4.0, see source ujiindoorloc) |
 
 - **UJIIndoorLoc** (UCI dataset 310, DOI [10.24432/C5MS59](https://doi.org/10.24432/C5MS59)), retrieved 2026-11-30. Licence **CC BY 4.0**: UCI dataset page https://archive.ics.uci.edu/dataset/310/ujiindoorloc (retrieved 2026-11-30), section 'License': 'This dataset is licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) license.' The page is rendered dynamically (its bytes differ between fetches), so the sentence is quoted here instead of hashing the page.
 - The UCI API metadata (`uci_api_dataset_310.json`) supplies the variable description and the citation quoted below; it carries no licence field.
@@ -94,14 +91,16 @@ In the files: 19,937 training rows (timestamps 2013-05-30 to 2013-06-20, UTC) an
 
 ## Processing
 
-`python3 build.py` runs every step; `python3 build.py --check` rebuilds in memory and compares byte for byte.
+`python3 build.py` runs every step; `python3 build.py --check` rebuilds in memory and compares byte for byte; `python3 build.py --render` re-renders this card and `croissant.json` from the committed files.
+
+**Requirements:** Python 3 with numpy, pandas, networkx and ortools, plus any C compiler (cc, gcc or clang) for `solver/rds3.c`. **Byte-identical rebuilds need the same software stack**, i.e. the versions recorded in `stats.json` → `software` (python 3.13.18, numpy 2.5.3, pandas 3.0.5, networkx 3.7, ortools 9.15.6755). Other versions change `stats.json` → `software` and through it `croissant.json` and this card; a different networkx may return a different (equally large) maximum clique and a different ortools a different CP-SAT bound. `rds3.c` uses integer arithmetic and node budgets only, so its results do not depend on the compiler or the machine. Wall-clock seconds (`reference.seconds`, the `seconds` fields of `stats.json`) are measurements of the machine that built the committed files; a rebuild carries them over whenever it reproduces the solver results, and `--retime` stores new ones.
 
 1. **Download and verify** `raw/ujiindoorloc.zip` and `raw/uci_api_dataset_310.json` against the sha256 in `provenance.json` (`raw/` is git-ignored).
 2. **Fingerprints.** 637 training rows are exact duplicates of an earlier row (all 529 columns, timestamp included) and are dropped; the validation file has 0. Both splits are then used together: **20,411 fingerprints**.
 3. **Strong hearing.** A WAP is strongly heard in a fingerprint when its RSSI is ≥ θ = **-75 dBm** (120,944 of 363,384 detections, 33.3 %). θ is the middle of the sensitivity grid [-70, -75, -80].
 4. **Interference graph.** c_ij = number of fingerprints in which WAPs i and j are both strongly heard. Edge when c_ij ≥ **m = 5** (a pair must be co-heard in at least 5 fingerprints, which drops one-off co-detections). Weight **w = min(5, 1 + floor(log2(c_ij / 5)))**, i.e. doubling bins: w=1: c in [5, 9], w=2: c in [10, 19], w=3: c in [20, 39], w=4: c in [40, 79], w=5: c >= 80. The global graph has 293 WAPs with at least one edge, 5,464 edges (weights w=1: 1098, w=2: 974, w=3: 810, w=4: 748, w=5: 1834), maximum degree 86, 1 connected component and a maximum clique of 42 WAPs.
 5. **Families.** For each building and N in [24, 30, 40, 60], and for each building floor with N = 24: the N WAPs strongly heard in the most fingerprints of that scope (ties: lower WAP number). Node i is the WAP of rank i; the edges are the global edges among the selected WAPs.
-6. **Reference solution.** `solver/rds3.c` (compiled by build.py with the system C compiler) is an exact Russian-doll branch and bound for minimum same-channel weight (Verfaillie, Lemaître and Schiex, AAAI 1996): it solves the sub-problems on ever longer suffixes of a static vertex order and uses their optima as bounds, with colour symmetry broken. Three orders are tried in turn (greedy max weight to the prefix, greedy max weight to the suffix, decreasing weighted degree), each with a budget of 600,000,000 search nodes; node budgets (not clocks) make the result deterministic. Before each family it is checked against exhaustive enumeration of all 3^11 colourings of the first 12 APs. When no order finishes, a fixed-seed tabu search (200,000 moves) and CP-SAT give the best plan and the lower bound is the larger of the CP-SAT bound and the Russian-doll suffix optimum plus a recursive bound on the remaining prefix. CP-SAT (num_workers=4, interleave_search=true, random_seed=0, max_deterministic_time=10) runs on every family, hinted with the best plan known before it runs, as a cross-check: the build asserts that its value is never below and its bound never above the reference value.
+6. **Reference solution.** `solver/rds3.c` (compiled by build.py with the system C compiler) is an exact Russian-doll branch and bound for minimum same-channel weight (Verfaillie, Lemaître and Schiex, AAAI 1996): it solves the sub-problems on ever longer suffixes of a static vertex order and uses their optima as bounds, with colour symmetry broken. Three orders are tried in turn (greedy max weight to the prefix, greedy max weight to the suffix, decreasing weighted degree), each with a budget of 600,000,000 search nodes; node budgets (not clocks) make the result deterministic. Before each family it is checked against exhaustive enumeration of all 3^11 colourings of the first 12 APs. When no order finishes, a fixed-seed tabu search (200,000 moves) and CP-SAT give the best plan, and the lower bound is the largest of three valid bounds: (a) a Russian-doll suffix optimum plus a recursive bound on the remaining prefix; (b) the CP-SAT bound; (c) a **block-partition bound**. For (c) the vertex order p grown from the front (densest first) is cut into contiguous blocks and each block is solved exactly. Edges inside different blocks are disjoint and all weights are non-negative, so the sum of the block optima is at most the optimum. The candidates are every 2-block split whose two optima the Russian-doll runs already proved (the run on p proves its suffixes, the run on p reversed its prefixes), a 3-block split with the middle block solved when those do not meet, and front blocks grown one AP at a time past the proven ones (each solved with 600,000,000 nodes per order; growth stops at the first block that does not finish, or after 12 steps). `stats.json` → `families[*].lower_bounds` records each bound, the chosen blocks and their optima. CP-SAT (num_workers=4, interleave_search=true, random_seed=0, max_deterministic_time=10) runs on every family, **hinted** with the best plan known before it runs: its value is therefore not independent evidence, and only its bound is a check (the build asserts that the bound never exceeds the reference value and that the CP-SAT value is never below it).
 7. **Ladder.** loose B = the round-robin plan's same-channel weight (trit_i = (i mod 3) - 1); near B = value + ceil(value / 10); opt B = value (or *best* when not proven); infeasible B = value - 1 when the minimum is proven (no witness; `reference.proof` states why). Every witness is checked with `qflux.core.check` before it is written.
 
 ### Sensitivity of the graph to θ and m
@@ -128,28 +127,30 @@ Each `instances/*.json` file follows `qtl.instance/v1` (SPEC.md §3), template `
 - `trit_meaning`: -1 = channel 1, 0 = channel 6, 1 = channel 11. `units`: weight rule and coordinates.
 - `nodes[i]`: `wap` (UJIIndoorLoc column), `strong_in_scope` (fingerprints of the scope with RSSI ≥ θ, the ranking key), `strong_75` (all fingerprints), `median_rssi_dbm`, `home_building`, `home_floor`, `x`, `y` (mean LONGITUDE/LATITUDE of its strong detections, a rough location proxy, not a surveyed AP position).
 - `graph`: nodes, edges, total weight, max degree, density, components, an exact maximum clique and the fewest same-channel pairs that clique forces on 3 channels.
-- `provenance`: family, rung, scope, selection and edge rules, licence.
+- `provenance`: family, rung, scope, selection and edge rules, `rows` (the UJIIndoorLoc WAP columns in node order, the same as `nodes[*].wap`), licence.
 - `reference`: `method`, `feasible`, `status` (OPTIMAL / FEASIBLE / INFEASIBLE), `optimal`, `value` (family minimum or best known), `lower_bound`, `witness` (feasible only), `proof` (infeasible only), `seconds`, `baselines` (round-robin and greedy plans with their weights) and `crosscheck` (CP-SAT).
 
-Tables in `data/` (all CSV, described field by field in `croissant.json`): `waps.csv` (520 WAPs), `cohearing_pairs.csv` (every pair co-heard at ≥ -80 dBm, with counts at -70/-75/-80 dBm, Jaccard, median RSSI difference and the edge weight), `fingerprint_counts.csv`, `families.csv`, `instances_index.csv`. `stats.json` holds every number quoted in this card.
+Tables in `data/` (the CSV files are described field by field in `croissant.json`): `waps.csv` (520 WAPs), `cohearing_pairs.csv` (every pair co-heard at ≥ -80 dBm, with counts at -70/-75/-80 dBm, Jaccard, median RSSI difference and the edge weight), `fingerprint_counts.csv`, `families.csv`, `instances_index.csv`. `croissant.json` also describes the instance files (record set `instances`, fields read by JSONPath). `stats.json` holds every number quoted in this card.
+
+`data/instances_index.csv` is the Hugging Face `instances` config: one row per instance file with its budget, reference status, value and bound, plus `waps` (node order), `edge_list` (the JSON array `data.edges`) and `witness` (the JSON array `reference.witness`, empty on infeasible rungs). The instance files themselves cannot serve as a config: Arrow cannot unify their `reference` objects, which hold `witness` on feasible rungs and `proof` on infeasible ones.
 
 ## Instances
 
-Families (value = minimum same-channel weight; CP-SAT = cross-check value / bound):
+Families (value = minimum same-channel weight, or best known with its proven lower bound lb and gap = value - lb; CP-SAT = value / bound of the hinted CP-SAT run, where only the bound is a check):
 
 | family | scope | N | edges | total w | max deg | max clique | round-robin | greedy | value | status | CP-SAT |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | `uji-b0-n24` | building 0 | 24 | 166 | 695 | 21 | 12 | 202 | 188 | **180** | proven | 180 / 100 |
 | `uji-b0-n30` | building 0 | 30 | 256 | 1052 | 26 | 15 | 318 | 294 | **268** | proven | 268 / 160 |
-| `uji-b0-n40` | building 0 | 40 | 428 | 1767 | 32 | 18 | 560 | 508 | **453** (lb 342) | gap 111 | 453 / 195 |
-| `uji-b0-n60` | building 0 | 60 | 912 | 3327 | 48 | 21 | 1091 | 975 | **808** (lb 617) | gap 191 | 808 / 235 |
+| `uji-b0-n40` | building 0 | 40 | 428 | 1767 | 32 | 18 | 560 | 508 | **453** (lb 439) | gap 14 | 453 / 195 |
+| `uji-b0-n60` | building 0 | 60 | 912 | 3327 | 48 | 21 | 1091 | 975 | **808** (lb 679) | gap 129 | 808 / 235 |
 | `uji-b1-n24` | building 1 | 24 | 142 | 524 | 18 | 14 | 151 | 138 | **117** | proven | 117 / 71 |
 | `uji-b1-n30` | building 1 | 30 | 197 | 733 | 22 | 14 | 206 | 193 | **169** | proven | 169 / 75 |
 | `uji-b1-n40` | building 1 | 40 | 344 | 1280 | 28 | 17 | 386 | 339 | **307** | proven | 307 / 125 |
 | `uji-b1-n60` | building 1 | 60 | 828 | 3410 | 45 | 33 | 1066 | 1002 | **928** (lb 511) | gap 417 | 928 / 255 |
 | `uji-b2-n24` | building 2 | 24 | 239 | 977 | 23 | 16 | 292 | 266 | **238** | proven | 238 / 85 |
 | `uji-b2-n30` | building 2 | 30 | 365 | 1499 | 29 | 18 | 460 | 410 | **369** | proven | 369 / 125 |
-| `uji-b2-n40` | building 2 | 40 | 649 | 2555 | 39 | 25 | 793 | 732 | **656** (lb 426) | gap 230 | 656 / 165 |
+| `uji-b2-n40` | building 2 | 40 | 649 | 2555 | 39 | 25 | 793 | 732 | **656** (lb 442) | gap 214 | 656 / 165 |
 | `uji-b2-n60` | building 2 | 60 | 1169 | 4245 | 59 | 27 | 1327 | 1228 | **1090** (lb 570) | gap 520 | 1090 / 280 |
 | `uji-b0f0-n24` | building 0, floor 0 | 24 | 144 | 635 | 15 | 12 | 196 | 170 | **157** | proven | 157 / 85 |
 | `uji-b0f1-n24` | building 0, floor 1 | 24 | 144 | 651 | 17 | 12 | 179 | 178 | **161** | proven | 161 / 115 |
@@ -177,12 +178,12 @@ All instance files:
 | `uji-b0-n30-near` | 30 | 256 | 295 | near | yes | OPTIMAL | 268 | 268 | russian-doll |
 | `uji-b0-n30-opt` | 30 | 256 | 268 | opt | yes | OPTIMAL | 268 | 268 | russian-doll |
 | `uji-b0-n30-infeasible` | 30 | 256 | 267 | infeasible | **no** | INFEASIBLE | 268 | 268 | russian-doll |
-| `uji-b0-n40-loose` | 40 | 428 | 560 | loose | yes | FEASIBLE | 453 | 342 | russian-doll+tabu+cp-sat |
-| `uji-b0-n40-near` | 40 | 428 | 499 | near | yes | FEASIBLE | 453 | 342 | russian-doll+tabu+cp-sat |
-| `uji-b0-n40-best` | 40 | 428 | 453 | best | yes | FEASIBLE | 453 | 342 | russian-doll+tabu+cp-sat |
-| `uji-b0-n60-loose` | 60 | 912 | 1091 | loose | yes | FEASIBLE | 808 | 617 | russian-doll+tabu+cp-sat |
-| `uji-b0-n60-near` | 60 | 912 | 889 | near | yes | FEASIBLE | 808 | 617 | russian-doll+tabu+cp-sat |
-| `uji-b0-n60-best` | 60 | 912 | 808 | best | yes | FEASIBLE | 808 | 617 | russian-doll+tabu+cp-sat |
+| `uji-b0-n40-loose` | 40 | 428 | 560 | loose | yes | FEASIBLE | 453 | 439 | russian-doll+tabu+cp-sat |
+| `uji-b0-n40-near` | 40 | 428 | 499 | near | yes | FEASIBLE | 453 | 439 | russian-doll+tabu+cp-sat |
+| `uji-b0-n40-best` | 40 | 428 | 453 | best | yes | FEASIBLE | 453 | 439 | russian-doll+tabu+cp-sat |
+| `uji-b0-n60-loose` | 60 | 912 | 1091 | loose | yes | FEASIBLE | 808 | 679 | russian-doll+tabu+cp-sat |
+| `uji-b0-n60-near` | 60 | 912 | 889 | near | yes | FEASIBLE | 808 | 679 | russian-doll+tabu+cp-sat |
+| `uji-b0-n60-best` | 60 | 912 | 808 | best | yes | FEASIBLE | 808 | 679 | russian-doll+tabu+cp-sat |
 | `uji-b1-n24-loose` | 24 | 142 | 151 | loose | yes | OPTIMAL | 117 | 117 | russian-doll |
 | `uji-b1-n24-near` | 24 | 142 | 129 | near | yes | OPTIMAL | 117 | 117 | russian-doll |
 | `uji-b1-n24-opt` | 24 | 142 | 117 | opt | yes | OPTIMAL | 117 | 117 | russian-doll |
@@ -206,9 +207,9 @@ All instance files:
 | `uji-b2-n30-near` | 30 | 365 | 406 | near | yes | OPTIMAL | 369 | 369 | russian-doll |
 | `uji-b2-n30-opt` | 30 | 365 | 369 | opt | yes | OPTIMAL | 369 | 369 | russian-doll |
 | `uji-b2-n30-infeasible` | 30 | 365 | 368 | infeasible | **no** | INFEASIBLE | 369 | 369 | russian-doll |
-| `uji-b2-n40-loose` | 40 | 649 | 793 | loose | yes | FEASIBLE | 656 | 426 | russian-doll+tabu+cp-sat |
-| `uji-b2-n40-near` | 40 | 649 | 722 | near | yes | FEASIBLE | 656 | 426 | russian-doll+tabu+cp-sat |
-| `uji-b2-n40-best` | 40 | 649 | 656 | best | yes | FEASIBLE | 656 | 426 | russian-doll+tabu+cp-sat |
+| `uji-b2-n40-loose` | 40 | 649 | 793 | loose | yes | FEASIBLE | 656 | 442 | russian-doll+tabu+cp-sat |
+| `uji-b2-n40-near` | 40 | 649 | 722 | near | yes | FEASIBLE | 656 | 442 | russian-doll+tabu+cp-sat |
+| `uji-b2-n40-best` | 40 | 649 | 656 | best | yes | FEASIBLE | 656 | 442 | russian-doll+tabu+cp-sat |
 | `uji-b2-n60-loose` | 60 | 1169 | 1327 | loose | yes | FEASIBLE | 1090 | 570 | russian-doll+tabu+cp-sat |
 | `uji-b2-n60-near` | 60 | 1169 | 1199 | near | yes | FEASIBLE | 1090 | 570 | russian-doll+tabu+cp-sat |
 | `uji-b2-n60-best` | 60 | 1169 | 1090 | best | yes | FEASIBLE | 1090 | 570 | russian-doll+tabu+cp-sat |
@@ -273,7 +274,7 @@ All instance files:
 - **Sampling bias.** Counts depend on where and how often people walked: floors and spaces with more fingerprints produce larger c_ij. 637 duplicated training rows were removed; nothing else was filtered or reweighted. Readings of exactly 0 dBm (137) are kept as published.
 - **Selection.** Each family keeps only the N most-heard WAPs of its scope; interference from the others is ignored. Floor families use edges counted over all fingerprints (all floors), not only that floor.
 - **Thresholds are choices.** θ, m and the bucketing change the graph a lot (see the sensitivity table); the instances fix θ = -75 dBm, m = 5.
-- **Unproven families.** 5 large families (uji-b0-n40, uji-b0-n60, uji-b1-n60, uji-b2-n40, uji-b2-n60) are not solved to proven optimality; their top rung is the best plan found and the lower bound is reported. No infeasible rung is given for them.
+- **Unproven families.** 5 large families (uji-b0-n40, uji-b0-n60, uji-b1-n60, uji-b2-n40, uji-b2-n60) are not solved to proven optimality; their top rung is the best plan found and the lower bound is reported (gaps uji-b0-n40 14, uji-b0-n60 129, uji-b1-n60 417, uji-b2-n40 214, uji-b2-n60 520). The bounds are valid but limited by what `rds3.c` can solve within its node budgets, so the true gaps may be smaller. No infeasible rung is given for them.
 
 ## Intended use
 

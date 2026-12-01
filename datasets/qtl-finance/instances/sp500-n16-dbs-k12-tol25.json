@@ -214,7 +214,7 @@
   "provenance": {
     "dataset": "qtl-finance",
     "source": "plotly/datasets all_stocks_5yr.csv (daily S&P 500 OHLCV 2013-02-08..2018-02-07) + datasets/s-and-p-500-companies constituents.csv (GICS sector, CIK)",
-    "selection": "top 16 by 2016 average daily dollar volume (close*volume) among the 493 names with complete 2016 closes whose ticker is in constituents.csv, one ticker per CIK",
+    "selection": "top 16 by 2016 average daily dollar volume (close*volume) among the 493 names with complete 2016 closes whose ticker is in constituents.csv (row not flagged by the constituent check), one ticker per CIK",
     "rows": "close prices 2015-12-31..2016-12-30 (252 daily returns per name); market = equal-weighted mean of 493 names; beta by OLS",
     "family": "dbs"
   },
@@ -222,13 +222,14 @@
     "method": "exhaustive",
     "feasible": false,
     "status": "INFEASIBLE",
-    "optimal": true,
+    "optimal": false,
     "value": null,
     "lower_bound": null,
     "witness": null,
-    "seconds": 2.543071,
+    "seconds": 1.38104,
     "objective": "min |beta exposure| s.t. dollars (and sectors) within tol, >= k open",
-    "notes": "No book satisfies the non-beta constraints with k open positions (even the loosest beta tolerance cannot help); CP-SAT proves INFEASIBLE and the exhaustive count over all 3^16 books is 0.",
+    "notes": "Infeasible at ANY beta tolerance (marked at the loosest rung, tol 25); the beta constraint plays no part. Dollar neutrality (#long = #short) makes the number of open positions even, and every sector (tol 0) must be half long and half short, so a sector of n names holds at most n - (n mod 2) open positions. Sector sizes (Communication Services 3, Consumer Discretionary 1, Consumer Staples 1, Energy 1, Financials 4, Health Care 3, Industrials 1, Information Technology 2) allow at most 10 open positions, fewer than k = 12. CP-SAT proves INFEASIBLE and the exhaustive count over all 3^16 books is 0. The objective has no feasible point, so value is null and optimal is false.",
+    "parity_bound": 10,
     "count": 0
   }
 }

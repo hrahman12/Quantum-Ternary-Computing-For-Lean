@@ -1,0 +1,83 @@
+{
+ "data": {
+  "factors": [
+   {
+    "coef": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "lambda": 100,
+    "name": "dollars",
+    "tol": 0
+   },
+   {
+    "coef": [
+     106,
+     114,
+     87,
+     99,
+     77,
+     97,
+     87,
+     73
+    ],
+    "lambda": 1,
+    "name": "beta",
+    "tol": 0
+   }
+  ],
+  "k": 8,
+  "mu": 100,
+  "tickers": [
+   "FX0",
+   "FX1",
+   "FX2",
+   "FX3",
+   "FX4",
+   "FX5",
+   "FX6",
+   "FX7"
+  ]
+ },
+ "domain": "finance",
+ "fixture": true,
+ "id": "finance/fixture-n8-k8-tol0",
+ "provenance": {
+  "dataset": "web-fixtures",
+  "seed": 13,
+  "source": "synthetic dev fixture from web/make_fixtures.py (random.Random seed in 'seed'); NOT real data"
+ },
+ "reference": {
+  "feasible": true,
+  "lower_bound": 0,
+  "method": "exhaustive",
+  "optimal": true,
+  "status": "OPTIMAL",
+  "value": 0,
+  "witness": [
+   -1,
+   -1,
+   1,
+   1,
+   -1,
+   1,
+   1,
+   -1
+  ]
+ },
+ "schema": "qtl.instance/v1",
+ "template": "hedgedWithin",
+ "title": "FIXTURE: 8 synthetic betas, dollar + beta neutral, >= 8 open, beta tol 0",
+ "trit_meaning": {
+  "-1": "short",
+  "0": "flat",
+  "1": "long"
+ },
+ "units": {}
+}

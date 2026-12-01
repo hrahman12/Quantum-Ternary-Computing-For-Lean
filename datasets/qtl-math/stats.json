@@ -1,26 +1,26 @@
 {
  "counts": {
   "declarations": 173,
-  "duplicates": 31,
-  "families": 31,
+  "duplicates": 32,
+  "families": 32,
   "families_by_certificate_source": {
    "cp-sat": 1,
-   "mathlib": 24,
+   "mathlib": 25,
    "polyrith-recorded": 6
   },
   "families_with_unique_certificate": 26,
-  "feasible": 31,
+  "feasible": 32,
   "goal_only": 1,
   "infeasible": 9,
-  "instances": 40,
+  "instances": 41,
   "mathlib_not_minimal": 0,
   "rungs": {
    "infeasible": 9,
-   "mathlib": 30,
+   "mathlib": 31,
    "opt": 1
   },
-  "skipped": 111,
-  "with_certificate": 61
+  "skipped": 109,
+  "with_certificate": 63
  },
  "dataset": "qtl-math",
  "families": {
@@ -342,7 +342,7 @@
   },
   "lct-l093": {
    "certificate_source": "mathlib",
-   "duplicates": 0,
+   "duplicates": 1,
    "exp": 1,
    "lines": [
     93,
@@ -593,6 +593,28 @@
      "digits": 2,
      "feasible": true,
      "n_trits": 64
+    }
+   },
+   "source_id": "lct"
+  },
+  "lct-l483": {
+   "certificate_source": "mathlib",
+   "duplicates": 0,
+   "exp": 1,
+   "lines": [
+    483,
+    485
+   ],
+   "min_digits": 1,
+   "min_max_coef": 1,
+   "n_hyps": 2,
+   "n_multipliers": 5,
+   "ring": "ℤ (ℕ variables cast to ℤ)",
+   "rungs": {
+    "mathlib": {
+     "digits": 1,
+     "feasible": true,
+     "n_trits": 10
     }
    },
    "source_id": "lct"
@@ -1687,6 +1709,36 @@
    "certificate_source": "mathlib",
    "digits": 1,
    "exp": 1,
+   "family": "lct-l483",
+   "feasible": true,
+   "file": "MathlibTest/Tactic/LinearCombination.lean",
+   "goal": "r * s = (a + 1 : ℤ) * (b + 1)",
+   "id": "math/lct-l483-mathlib",
+   "lean_certificate": "linear_combination (↑b + 1) * h₁ + ↑r * h₂",
+   "line": 483,
+   "lower_bound": 0,
+   "mathlib_certificate": "linear_combination (↑b + 1) * h₁ + ↑r * h₂",
+   "max_coef": 1,
+   "min_energy": 0,
+   "min_max_coef": 1,
+   "n_certificates": 2,
+   "n_certificates_capped": false,
+   "n_hyps": 2,
+   "n_multipliers": 5,
+   "n_trits": 10,
+   "optimal": true,
+   "ring": "ℤ (ℕ variables cast to ℤ)",
+   "rung": "mathlib",
+   "seconds": 0.001,
+   "source_id": "lct",
+   "status": "OPTIMAL",
+   "value": 0,
+   "witness_source": "mathlib"
+  },
+  {
+   "certificate_source": "mathlib",
+   "digits": 1,
+   "exp": 1,
    "family": "lcdoc-l238",
    "feasible": true,
    "file": "Mathlib/Tactic/LinearCombination.lean",
@@ -1962,72 +2014,137 @@
  },
  "retrieved": "2026-11-30",
  "skip_reasons": {
-  "division": {
-   "count": 1,
-   "meaning": "division by a non-constant, or division in a ring that is not a field"
-  },
   "expected_failure": {
-   "count": 7,
+   "by_source": {
+    "lct": 11,
+    "timeout": 1
+   },
+   "count": 12,
    "meaning": "a negative test: #guard_msgs records an error, the proof is meant to fail"
   },
   "incomplete": {
-   "count": 3,
-   "meaning": "the certificate leaves a goal open (norm := ring_nf with nothing after it)"
+   "by_source": {
+    "lcdoc": 1
+   },
+   "count": 1,
+   "meaning": "the last step uses norm := ring_nf and the summed certificate leaves a non-zero residual, so a goal stays open"
   },
   "inequality": {
-   "count": 33,
+   "by_source": {
+    "lcdoc": 3,
+    "lct": 28
+   },
+   "count": 31,
    "meaning": "goal or hypothesis is an inequality (linear_combination over ordered fields)"
   },
   "mixed_types": {
+   "by_source": {
+    "lct": 1
+   },
    "count": 1,
    "meaning": "hypotheses live in more than one carrier type"
   },
   "module": {
+   "by_source": {
+    "lcdoc": 1,
+    "lct": 5
+   },
    "count": 6,
    "meaning": "goal lives in a module or additive group (•, abel, module, match_scalars)"
   },
   "no_certificate": {
+   "by_source": {
+    "grobner": 26
+   },
    "count": 26,
-   "meaning": "proved by another tactic (grobner, nlinarith); the source gives no certificate"
+   "meaning": "the source gives no certificate: the goal is closed by a tactic that prints none (grobner)"
   },
   "no_hypotheses": {
-   "count": 4,
-   "meaning": "no hypotheses: a pure ring identity, so the instance would have 0 trits"
-  },
-  "non_polynomial": {
-   "count": 1,
-   "meaning": "a term is not a polynomial (user function, ⁻¹, non-numeral exponent, ...)"
+   "by_source": {
+    "lct": 2
+   },
+   "count": 2,
+   "meaning": "no hypotheses and a certificate that names no proof: a pure ring identity, so the instance would have 0 trits"
   },
   "not_equation": {
-   "count": 2,
+   "by_source": {
+    "timeout": 1
+   },
+   "count": 1,
    "meaning": "the goal is not an equation (True, a conjunction, ...)"
   },
   "other_tactic": {
+   "by_source": {
+    "grobner": 4,
+    "lct": 4
+   },
    "count": 8,
    "meaning": "the proof uses tactics besides linear_combination/ring (dsimp, simp, have, field_simp, ...)"
   },
   "proof_term": {
-   "count": 3,
+   "by_source": {
+    "lct": 2,
+    "polyrith": 3
+   },
+   "count": 5,
    "meaning": "certificate uses a proof term other than a hypothesis name (∀-instance or axiom)"
   },
   "rational_certificate": {
-   "count": 7,
+   "by_source": {
+    "lcdoc": 1,
+    "lct": 4,
+    "polyrith": 3
+   },
+   "count": 8,
    "meaning": "a certificate coefficient is a non-integer rational after collecting terms"
   },
   "semiring_nat": {
-   "count": 7,
-   "meaning": "carrier is ℕ, a semiring with truncated subtraction, not a commutative ring"
+   "by_source": {
+    "lct": 6
+   },
+   "count": 6,
+   "meaning": "the equations live in ℕ (no ascription or cast to a ring), a semiring with truncated subtraction"
   },
   "sorry": {
+   "by_source": {
+    "lct": 1
+   },
    "count": 1,
    "meaning": "the proof is closed by a sorry-like axiom, so the certificate is not checked by Lean"
   },
   "subgoal": {
+   "by_source": {
+    "polyrith": 1
+   },
    "count": 1,
    "meaning": "certificate for a subgoal inside have/contrapose/rw, whose context is not stated in the source"
   }
  },
  "solver": "OR-Tools CP-SAT 9.15.6755 (num_workers=1, random_seed=0, max_deterministic_time=30 per call)",
+ "source_certificates": {
+  "by_certificate_source": {
+   "mathlib": 41,
+   "polyrith-recorded": 22
+  },
+  "by_certificate_source_and_status": {
+   "mathlib": {
+    "duplicate": 16,
+    "instance": 25
+   },
+   "polyrith-recorded": {
+    "duplicate": 16,
+    "instance": 6
+   }
+  },
+  "by_status": {
+   "duplicate": 32,
+   "instance": 31
+  },
+  "checked": 63,
+  "checker": "qflux.core.check_lincomb",
+  "file": "data/source_certificates.jsonl",
+  "valid": 63
+ },
  "sources": {
   "grobner": {
    "commit": "5780ca6d312a579165324de76d459a0a57651f4f",
@@ -2062,27 +2179,24 @@
   "lct": {
    "commit": "5780ca6d312a579165324de76d459a0a57651f4f",
    "declarations": 103,
-   "duplicates": 15,
-   "families": 22,
+   "duplicates": 16,
+   "families": 23,
    "file": "MathlibTest/Tactic/LinearCombination.lean",
    "goal_only": 0,
    "skip_reasons": {
-    "division": 1,
-    "expected_failure": 7,
-    "incomplete": 2,
-    "inequality": 30,
+    "expected_failure": 11,
+    "inequality": 28,
     "mixed_types": 1,
     "module": 5,
-    "no_hypotheses": 3,
-    "non_polynomial": 1,
+    "no_hypotheses": 2,
     "other_tactic": 4,
-    "proof_term": 1,
-    "rational_certificate": 3,
-    "semiring_nat": 7,
+    "proof_term": 2,
+    "rational_certificate": 4,
+    "semiring_nat": 6,
     "sorry": 1
    },
-   "skipped": 66,
-   "with_certificate": 37
+   "skipped": 64,
+   "with_certificate": 39
   },
   "polyrith": {
    "commit": "37df177aaa770670452312393d4e84aaad56e7b6",
@@ -2092,8 +2206,7 @@
    "file": "MathlibTest/polyrith.lean",
    "goal_only": 0,
    "skip_reasons": {
-    "no_hypotheses": 1,
-    "proof_term": 2,
+    "proof_term": 3,
     "rational_certificate": 3,
     "subgoal": 1
    },
@@ -2108,7 +2221,8 @@
    "file": "MathlibTest/TacticTimeout.lean",
    "goal_only": 1,
    "skip_reasons": {
-    "not_equation": 2
+    "expected_failure": 1,
+    "not_equation": 1
    },
    "skipped": 2,
    "with_certificate": 0
@@ -2116,8 +2230,8 @@
  },
  "trits": {
   "max": 64,
-  "median": 8.0,
+  "median": 8,
   "min": 1,
-  "total": 564
+  "total": 574
  }
 }

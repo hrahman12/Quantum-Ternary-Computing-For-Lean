@@ -1,0 +1,86 @@
+{
+ "data": {
+  "loads": [
+   [
+    67202,
+    40257,
+    74354,
+    50847
+   ],
+   [
+    23690,
+    55022,
+    6423,
+    54119
+   ],
+   [
+    68247,
+    40920,
+    89332,
+    65321
+   ],
+   [
+    83834,
+    34837,
+    78163,
+    5218
+   ],
+   [
+    86819,
+    24045,
+    62678,
+    53189
+   ],
+   [
+    26268,
+    49522,
+    32558,
+    12710
+   ],
+   [
+    80525,
+    31166,
+    14779,
+    72308
+   ]
+  ],
+  "tol": 141488
+ },
+ "domain": "energy",
+ "fixture": true,
+ "id": "energy/fixture-7x4h-loose",
+ "provenance": {
+  "dataset": "web-fixtures",
+  "seed": 12,
+  "source": "synthetic dev fixture from web/make_fixtures.py (random.Random seed in 'seed'); NOT real data"
+ },
+ "reference": {
+  "feasible": true,
+  "lower_bound": 70744,
+  "method": "exhaustive",
+  "optimal": true,
+  "status": "OPTIMAL",
+  "value": 70744,
+  "witness": [
+   -1,
+   0,
+   -1,
+   1,
+   0,
+   0,
+   1
+  ]
+ },
+ "schema": "qtl.instance/v1",
+ "template": "balancedWithin",
+ "title": "FIXTURE: 7 synthetic loads x 4 hours, tol 141488 W",
+ "trit_meaning": {
+  "-1": "phase A",
+  "0": "phase B",
+  "1": "phase C"
+ },
+ "units": {
+  "loads": "W",
+  "tol": "W"
+ }
+}

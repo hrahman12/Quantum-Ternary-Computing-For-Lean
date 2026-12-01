@@ -129,6 +129,7 @@
  "provenance": {
   "certificate_source": "mathlib",
   "commit": "5780ca6d312a579165324de76d459a0a57651f4f",
+  "copyright": null,
   "dataset": "qtl-math",
   "digits_rule": "one digit fewer than the proven minimum",
   "duplicates": [
@@ -155,6 +156,7 @@
   ],
   "lean_source": "example (x y z : ℚ) (h : x = y) (h2 : x * y = 0) : x + y*z = 0 := by\n  linear_combination (exp := 2) (-y * z ^ 2 + x) * h + (z ^ 2 + 2 * z + 1) * h2",
   "licence": "Apache-2.0",
+  "licence_file": "LICENSE-mathlib.txt",
   "lines": [
    358,
    359

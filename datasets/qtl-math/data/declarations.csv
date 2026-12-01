@@ -22,7 +22,7 @@ lct,MathlibTest/Tactic/LinearCombination.lean,85,87,example,,linear_combination,
 lct,MathlibTest/Tactic/LinearCombination.lean,89,91,example,,linear_combination,instance,,lct-l089,,ℚ,4,1,2 * a - 3 + 9 * c + 3 * d = 8 - b + 3 * d - 3 * a,linear_combination 2 * h1 - 1 * h2 + 3 * h3 - 3 * h4
 lct,MathlibTest/Tactic/LinearCombination.lean,93,95,example,,linear_combination,instance,,lct-l093,,ℚ,4,1,6 - 3 * c + 3 * a + 3 * d = 2 * b - d + 12 - 3 * a,linear_combination 2 * h2 - h3 + 3 * h1 - 3 * h4
 lct,MathlibTest/Tactic/LinearCombination.lean,102,103,example,,linear_combination,skipped,proof_term,,,,,,3 * a + qc = 3 * b + 2 * qc,linear_combination 3 * h a b + hqc
-lct,MathlibTest/Tactic/LinearCombination.lean,107,107,example,,linear_combination,skipped,no_hypotheses,,,,,,a + b ^ 3 = 0,linear_combination bad a + b * bad (b * b)
+lct,MathlibTest/Tactic/LinearCombination.lean,107,107,example,,linear_combination,skipped,proof_term,,,,,,a + b ^ 3 = 0,linear_combination bad a + b * bad (b * b)
 lct,MathlibTest/Tactic/LinearCombination.lean,111,111,example,,linear_combination,instance,,lct-l111,,ℤ,1,1,a * a = a * b,linear_combination a * h
 lct,MathlibTest/Tactic/LinearCombination.lean,113,113,example,,linear_combination,instance,,lct-l113,,ℤ,1,1,a * c = b * c,linear_combination c * h
 lct,MathlibTest/Tactic/LinearCombination.lean,115,116,example,,linear_combination,instance,,lct-l115,,ℤ,2,1,c * a + b = c * b + 1,linear_combination c * h1 + h2
@@ -47,7 +47,7 @@ lct,MathlibTest/Tactic/LinearCombination.lean,213,214,example,,linear_combinatio
 lct,MathlibTest/Tactic/LinearCombination.lean,224,225,example,,,skipped,expected_failure,,,,,,,
 lct,MathlibTest/Tactic/LinearCombination.lean,229,230,example,,linear_combination,duplicate,,,lct-l045,ℚ,2,1,-11 * y + 1 = 11 + 1,linear_combination (norm := ring) 2 * h1 - 3 * h2
 lct,MathlibTest/Tactic/LinearCombination.lean,232,233,example,,linear_combination,duplicate,,,lct-l045,ℚ,2,1,-11 * y + 1 = 11 + 1,linear_combination (norm := ring1) 2 * h1 + -3 * h2
-lct,MathlibTest/Tactic/LinearCombination.lean,235,236,example,,linear_combination,skipped,incomplete,,,,,,b = 2 / 3,
+lct,MathlibTest/Tactic/LinearCombination.lean,235,236,example,,linear_combination,skipped,rational_certificate,,,ℝ,2,1,b = 2 / 3,linear_combination (norm := ring_nf) 1 / 6 * ha + 1 / 3 * hab
 lct,MathlibTest/Tactic/LinearCombination.lean,238,240,example,,linear_combination,duplicate,,,lct-l021,ℤ,1,1,3 * x + 2 * y = 10,linear_combination (norm := skip) h1
 lct,MathlibTest/Tactic/LinearCombination.lean,244,246,example,,linear_combination,skipped,other_tactic,,,,,,b = 2 / 3,
 lct,MathlibTest/Tactic/LinearCombination.lean,248,250,example,,linear_combination,instance,,lct-l248,,ℤ,2,1,2 * x = -6,linear_combination (norm := skip) 2 * h1
@@ -56,7 +56,7 @@ lct,MathlibTest/Tactic/LinearCombination.lean,258,258,example,,linear_combinatio
 lct,MathlibTest/Tactic/LinearCombination.lean,261,264,example,,linear_combination,skipped,other_tactic,,,,,,z + w = w + z,
 lct,MathlibTest/Tactic/LinearCombination.lean,266,267,example,,linear_combination,skipped,other_tactic,,,,,,z + w = w + z,
 lct,MathlibTest/Tactic/LinearCombination.lean,271,275,example,,linear_combination,duplicate,,,lct-l118,ℚ,2,1,x * x * y + y * x * y + 6 * x = 3 * x * y + 14,linear_combination (norm := ring_nf) x * y * h1 + h2; linear_combination h2
-lct,MathlibTest/Tactic/LinearCombination.lean,277,282,example,,linear_combination,skipped,incomplete,,,,,,6 - 3 * c + 3 * a + 3 * d = 2 * b - d + 12 - 3 * a,
+lct,MathlibTest/Tactic/LinearCombination.lean,277,282,example,,linear_combination,duplicate,,,lct-l093,ℚ,4,1,6 - 3 * c + 3 * a + 3 * d = 2 * b - d + 12 - 3 * a,linear_combination (norm := ring_nf) 2 * h2; linear_combination (norm := ring_nf) -h3; linear_combination (norm := ring_nf) 3 * h1; linear_combination (norm := ring_nf) -3 * h4
 lct,MathlibTest/Tactic/LinearCombination.lean,284,286,example,,linear_combination,duplicate,,,lct-l030,ℤ,2,1,x * y = -2 * y + 1,linear_combination (norm := ring_nf); linear_combination h1 - 2 * h2
 lct,MathlibTest/Tactic/LinearCombination.lean,288,290,example,,,skipped,module,,,,,,2 • x = 2 • (8 • z),
 lct,MathlibTest/Tactic/LinearCombination.lean,301,301,example,,,skipped,expected_failure,,,,,,,
@@ -65,8 +65,8 @@ lct,MathlibTest/Tactic/LinearCombination.lean,327,328,example,,,skipped,expected
 lct,MathlibTest/Tactic/LinearCombination.lean,331,333,example,,linear_combination,skipped,mixed_types,,,,,,2 * x = 2 * y,linear_combination 2 * hxy
 lct,MathlibTest/Tactic/LinearCombination.lean,339,340,example,,linear_combination,duplicate,,,lct-l021,ℤ,1,1,3 * x + 2 * y = 10,linear_combination h1 + 3
 lct,MathlibTest/Tactic/LinearCombination.lean,346,346,example,,linear_combination,skipped,no_hypotheses,,,,,,x ^ 2 = x ^ 2,linear_combination x ^ 2
-lct,MathlibTest/Tactic/LinearCombination.lean,350,350,example,,linear_combination,skipped,non_polynomial,,,ℤ,1,1,x ^ 2 = y ^ 2,linear_combination h * h
-lct,MathlibTest/Tactic/LinearCombination.lean,354,354,example,,linear_combination,skipped,division,,,ℤ,,,3 / x = 3 / y,linear_combination 3 / h
+lct,MathlibTest/Tactic/LinearCombination.lean,350,350,example,,,skipped,expected_failure,,,,,,,
+lct,MathlibTest/Tactic/LinearCombination.lean,354,354,example,,,skipped,expected_failure,,,,,,,
 lct,MathlibTest/Tactic/LinearCombination.lean,358,359,example,,linear_combination,instance,,lct-l358,,ℚ,2,2,x + y*z = 0,linear_combination (exp := 2) (-y * z ^ 2 + x) * h + (z ^ 2 + 2 * z + 1) * h2
 lct,MathlibTest/Tactic/LinearCombination.lean,361,363,example,,linear_combination,duplicate,,,lct-l358,ℚ,2,2,y*z = -x,linear_combination (norm := skip) (exp := 2) (-y * z ^ 2 + x) * h + (z ^ 2 + 2 * z + 1) * h2
 lct,MathlibTest/Tactic/LinearCombination.lean,365,375,example,,linear_combination,skipped,rational_certificate,,,"K with [Field, CharZero]",4,6,x = 0,linear_combination (exp := 6) 2 * y * z ^ 2 * h₂ / 7 + (x ^ 3 - y ^ 2 * z / 7) * h₁ - x * y * z * h₀ + y * z * h / 7
@@ -88,10 +88,10 @@ lct,MathlibTest/Tactic/LinearCombination.lean,405,412,example,,,skipped,inequali
 lct,MathlibTest/Tactic/LinearCombination.lean,414,421,example,,,skipped,inequality,,,,,,a < 1,
 lct,MathlibTest/Tactic/LinearCombination.lean,431,431,example,,,skipped,expected_failure,,,,,,,
 lct,MathlibTest/Tactic/LinearCombination.lean,441,441,example,,,skipped,expected_failure,,,,,,,
-lct,MathlibTest/Tactic/LinearCombination.lean,445,445,example,,,skipped,inequality,,,,,,-x ≤ -y,
+lct,MathlibTest/Tactic/LinearCombination.lean,445,445,example,,,skipped,expected_failure,,,,,,,
 lct,MathlibTest/Tactic/LinearCombination.lean,449,449,example,,,skipped,inequality,,,,,,a * b ≤ a,
 lct,MathlibTest/Tactic/LinearCombination.lean,450,450,example,,,skipped,inequality,,,,,,a * b ≤ a,
-lct,MathlibTest/Tactic/LinearCombination.lean,454,454,example,,,skipped,inequality,,,,,,a * b ≤ a,
+lct,MathlibTest/Tactic/LinearCombination.lean,454,454,example,,,skipped,expected_failure,,,,,,,
 lct,MathlibTest/Tactic/LinearCombination.lean,456,459,example,,,skipped,inequality,,,,,,u * y + v * x + u * v < 3 * A * B,
 lct,MathlibTest/Tactic/LinearCombination.lean,461,461,example,,,skipped,inequality,,,,,,t ^ 2 - 3 * t - 17 ≥ 5,
 lct,MathlibTest/Tactic/LinearCombination.lean,463,463,example,,,skipped,inequality,,,,,,n ^ 2 > 2 * n + 11,
@@ -99,7 +99,7 @@ lct,MathlibTest/Tactic/LinearCombination.lean,465,465,example,,,skipped,inequali
 lct,MathlibTest/Tactic/LinearCombination.lean,467,470,example,,,skipped,inequality,,,,,,a * b * c ≤ (a ^ 3 + b ^ 3 + c ^ 3) / 3,
 lct,MathlibTest/Tactic/LinearCombination.lean,472,473,example,,,skipped,inequality,,,,,,b ^ 2 ≥ 4 * a * c,
 lct,MathlibTest/Tactic/LinearCombination.lean,479,481,example,,linear_combination,skipped,other_tactic,,,,,,a ^ 4 = b ^ 4,
-lct,MathlibTest/Tactic/LinearCombination.lean,483,485,example,,linear_combination,skipped,semiring_nat,,,,,,r * s = (a + 1 : ℤ) * (b + 1),linear_combination (↑b + 1) * h₁ + ↑r * h₂
+lct,MathlibTest/Tactic/LinearCombination.lean,483,485,example,,linear_combination,instance,,lct-l483,,ℤ (ℕ variables cast to ℤ),2,1,r * s = (a + 1 : ℤ) * (b + 1),linear_combination (↑b + 1) * h₁ + ↑r * h₂
 lct,MathlibTest/Tactic/LinearCombination.lean,490,522,example,,linear_combination,skipped,sorry,,,,,,((27 * q ^ 2 + 4 * p ^ 3) * x) ^ 4 = 0,
 lct,MathlibTest/Tactic/LinearCombination.lean,530,532,example,,,skipped,inequality,,,,,,0 < b - a,
 lcdoc,Mathlib/Tactic/LinearCombination.lean,229,230,example,,linear_combination,skipped,rational_certificate,,,ℚ,2,1,(a + b) / 2 = 2,linear_combination (h1 + h2) / 2
@@ -109,7 +109,7 @@ lcdoc,Mathlib/Tactic/LinearCombination.lean,238,240,example,,linear_combination,
 lcdoc,Mathlib/Tactic/LinearCombination.lean,242,243,example,,,skipped,inequality,,,,,,x ^ 2 > 2 * x + 11,
 lcdoc,Mathlib/Tactic/LinearCombination.lean,245,246,example,,linear_combination,instance,,lcdoc-l245,,R with [CommRing],1,1,a ^ 2 = b ^ 2,linear_combination (a + b) * h
 lcdoc,Mathlib/Tactic/LinearCombination.lean,248,251,example,,,skipped,module,,,,,,2 • x = 2 • (8 • z),
-lcdoc,Mathlib/Tactic/LinearCombination.lean,253,255,example,,linear_combination,skipped,incomplete,,,,,,x * y = -2 * y + 1,
+lcdoc,Mathlib/Tactic/LinearCombination.lean,253,255,example,,linear_combination,skipped,incomplete,,,ℤ,2,1,x * y = -2 * y + 1,linear_combination (norm := ring_nf) -2 * h2
 polyrith,MathlibTest/polyrith.lean,103,106,example,,polyrith_test,duplicate,,,lct-l030,ℚ,2,1,x*y = -2*y + 1,linear_combination h1 - 2 * h2
 polyrith,MathlibTest/polyrith.lean,108,112,example,,polyrith_test,duplicate,,,lct-l081,ℝ,3,1,x + 2.2*y + 2*z - 5*w = -8.5,linear_combination 2 * h1 + h2 - 2 * h3
 polyrith,MathlibTest/polyrith.lean,118,127,example,,polyrith_test,duplicate,,,lct-l021,ℤ,1,1,3*x + 2*y = 10,linear_combination h1
@@ -128,7 +128,7 @@ polyrith,MathlibTest/polyrith.lean,256,264,example,,polyrith_test,duplicate,,,lc
 polyrith,MathlibTest/polyrith.lean,268,277,example,,polyrith_test,skipped,rational_certificate,,,ℝ,3,1,b = 2 / 3,linear_combination ha / 6 + hab / 3
 polyrith,MathlibTest/polyrith.lean,281,289,example,,polyrith_test,skipped,proof_term,,,ℚ,2,1,a + b + c + d = 0,linear_combination term c d + h
 polyrith,MathlibTest/polyrith.lean,293,301,example,,polyrith_test,skipped,proof_term,,,,,,3*a + qc = 3*b + 2*qc,linear_combination 3 * h a b + hqc
-polyrith,MathlibTest/polyrith.lean,305,313,example,,polyrith_test,skipped,no_hypotheses,,,,,,a + b^3 = 0,linear_combination bad a + b * bad (b ^ 2)
+polyrith,MathlibTest/polyrith.lean,305,313,example,,polyrith_test,skipped,proof_term,,,,,,a + b^3 = 0,linear_combination bad a + b * bad (b ^ 2)
 polyrith,MathlibTest/polyrith.lean,317,326,example,,polyrith_test,duplicate,,,lct-l122,α with [CommRing],2,1,c * (a*f - b*e) = 0,linear_combination e * h1 + a * h2
 polyrith,MathlibTest/polyrith.lean,328,369,example,,linear_combination,skipped,subgoal,,,,,,x ^ 3 + 3 * p * x - 2 * q = (x - (s - t)) * (x - (s * ω - t * ω ^ 2)) * (x - (s * ω ^ 2 - t * ω)),
 polyrith,MathlibTest/polyrith.lean,374,382,example,,polyrith_test,skipped,rational_certificate,,,"K with [Field, CharZero]",1,1,s = 1,linear_combination hs / 3
@@ -169,6 +169,6 @@ grobner,MathlibTest/Tactic/Grind/Grobner.lean,127,127,example,,grobner,skipped,n
 grobner,MathlibTest/Tactic/Grind/Grobner.lean,133,133,example,,grobner,skipped,no_certificate,,,,,,x + y*z = 0,
 grobner,MathlibTest/Tactic/Grind/Grobner.lean,135,143,example,,grobner,skipped,no_certificate,,,,,,x = 0,
 grobner,MathlibTest/Tactic/Grind/Grobner.lean,145,146,example,,grobner,skipped,no_certificate,,,,,,a ^ k * y = 0,
-timeout,MathlibTest/TacticTimeout.lean,56,59,example,,,skipped,not_equation,,,,,,True,
+timeout,MathlibTest/TacticTimeout.lean,56,59,example,,,skipped,expected_failure,,,,,,,
 timeout,MathlibTest/TacticTimeout.lean,61,64,example,,,skipped,not_equation,,,,,,True,
 timeout,MathlibTest/TacticTimeout.lean,86,99,theorem,linear_combination_with_10_terms,nlinarith,instance,,timeout-l086,,ℤ,10,1,-2*a + b + 2*c + d + -3*f + -g + 3*h + -3*i = 0,
