@@ -15,7 +15,7 @@
   var elCode = $('.cs-lean code'), elCta = $('.cs-cta'), elCount = $('.cs-count');
   var btnPrev = $('.cs-prev'), btnNext = $('.cs-next');
   var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var MODEL_URL = 'assets/qfx1_assembly.glb';
+  var MODEL_URL = 'assets/qfx1_assembly.b64.txt'; // the binary glTF model as base64 text (a file type every host serves)
 
   /* ---- which nodes of the model belong to which part ---- */
   var PORTS = ['sma_connectors', 'connector_pins', 'connector_ptfe', 'smp_connectors', 'solder_joints', 'wirebonds_signal', 'wirebonds_ground'];
@@ -48,7 +48,7 @@
     'stainless': [0xaeb4bb, 0.78, 0.33], 'ptfe': [0xeeeee8, 0, 0.6], 'solder': [0xbfc4c8, 0.7, 0.38], 'gold_plated_copper': [0xc2962f, 0.64, 0.4]
   };
   var NODE_LOOK = { 'die_Al_bottom': [0x2f5fd0, 0.25, 0.4], 'die_Al_top': [0x1c2740, 0.3, 0.35], 'die_airbridge_feet': [0x9fd0ae, 0.6, 0.34], 'die_airbridge_spans': [0xd7dfea, 0.7, 0.3] };
-  var GHOST = 0x5f8fd3, GHOST_FILL = 0.013, GHOST_LINE = 0.62;
+  var GHOST = 0x5f8fd3, GHOST_FILL = 0.005, GHOST_LINE = 0.62;
 
   /* ---- the beats ---- */
   var BEATS = [
@@ -296,7 +296,7 @@
         mat.color.copy(cGhost).lerp(u.col, na);
         mat.metalness = u.metal * na; mat.roughness = 0.9 + (u.rough - 0.9) * na;
         var op = (GHOST_FILL + (1 - GHOST_FILL) * na) * nv;
-        mat.opacity = op; mat.transparent = op < 0.995; mat.depthWrite = na > 0.6 && nv > 0.6; m.visible = op > 0.004;
+        mat.opacity = op; mat.transparent = op < 0.995; mat.depthWrite = na > 0.6 && nv > 0.6; m.visible = nv > 0.01;
         if (u.edges) { var eo = (1 - na) * GHOST_LINE * nv; u.edges.material.opacity = eo; u.edges.visible = eo > 0.01; }
       });
       camPos.lerp(wantPos, k); camTgt.lerp(wantTgt, k);
@@ -363,7 +363,7 @@
     }
 
     loadEl.textContent = 'Loading the chip model…';
-    new T.GLTFLoader().load(MODEL_URL, function (gltf) {
+    function onModel(gltf) {
       var cuLayers = {};
       gltf.scene.traverse(function (o) {
         if (!o.isMesh) return;
@@ -398,9 +398,12 @@
       camPos.copy(wantPos); camTgt.copy(wantTgt);
       window.QLChip.ready = true; window.QLChip.mode = '3d';
       kick(); setTimeout(buildEdges, 200);
-    }, function (ev) {
-      if (ev && ev.lengthComputable && ev.total) loadEl.textContent = 'Loading the chip model… ' + Math.round(100 * ev.loaded / ev.total) + '%';
-    }, function () { fallback('model'); });
+    }
+    fetch(MODEL_URL).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.text(); }).then(function (b64) {
+      var bin = atob(b64.replace(/\s+/g, '')), n = bin.length, u8 = new Uint8Array(n);
+      for (var i = 0; i < n; i++) u8[i] = bin.charCodeAt(i);
+      new T.GLTFLoader().parse(u8.buffer, '', onModel, function () { fallback('model'); });
+    }).catch(function () { fallback('model'); });
 
     // drag to turn
     var drag = null;

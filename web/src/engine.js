@@ -267,7 +267,7 @@ export function solve(inst, opts = {}, onEvent = () => {}) {
   const better = (a, b) => !b || (a.valid !== b.valid ? a.valid : a.energy < b.energy);
   const trace = [], tries = [];
   let best = null, totalSweeps = 0, totalSlips = 0, totalTun = 0;
-  const tick = Math.max(1, Math.floor(S / 48));
+  const tick = opts.tick > 0 ? Math.floor(opts.tick) : Math.max(1, Math.floor(S / 48)); // sweeps between progress events
 
   for (let tr = 0; tr < o.restarts; tr++) {
     for (let q = 0; q < R * n; q++) x[q] = trit(rngRun);
@@ -319,8 +319,8 @@ export function solve(inst, opts = {}, onEvent = () => {}) {
         }
       }
       // fresh fields every sweep (no float drift), trace = lowest replica energy
-      let lo = Infinity;
-      for (let r = 0; r < R; r++) { fields(m, x, r * n, F, G); const e = energyFromFields(m, x, r * n, F, G); if (e < lo) lo = e; }
+      let lo = Infinity, loR = 0;
+      for (let r = 0; r < R; r++) { fields(m, x, r * n, F, G); const e = energyFromFields(m, x, r * n, F, G); if (e < lo) { lo = e; loR = r; } }
       trySlips += slipsSweep; tryTun += slipsSweep * fq; trySweeps = k + 1;
       totalSlips += slipsSweep; totalTun += slipsSweep * fq;
       trace.push(lo * m.scale); chunk.push(lo * m.scale);
@@ -345,7 +345,9 @@ export function solve(inst, opts = {}, onEvent = () => {}) {
         }
       }
       if ((k + 1) % tick === 0 || k === S - 1 || stop) {
-        onEvent({ type: "progress", try: tr + 1, sweep: k + 1, sweeps: S, s, beta, v, slips: totalSlips, tunnelled: totalTun, points: chunk });
+        // `state` is the lowest-energy replica as it is now (unread, unchecked): for display only
+        onEvent({ type: "progress", try: tr + 1, sweep: k + 1, sweeps: S, s, beta, v, slips: totalSlips, tunnelled: totalTun, points: chunk,
+                  state: Array.from(x.subarray(loR * n, loR * n + n)) });
         chunk = [];
       }
     }
